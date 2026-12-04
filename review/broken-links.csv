@@ -1,9 +1,7 @@
 person,kind,address,problem,checked
 Saint Clodo,website,http://pollyvelvet.bandcamp.com,The read operation timed out,2026-12-04
 Tim Fabian,instagram,http://www.instagram.com/pittsburghpanoramas,profile not found,2026-12-04
-Tikoi Kuitenbrouwer,website,https://artistikoi.com/,[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ,2026-12-04
 Felix Rothschild,website,https://bit.ly/38rIhMg,HTTP 404,2026-12-04
-Mario Viele,website,https://charitycult.bandcamp.com/,The read operation timed out,2026-12-04
 Akira Ohiso,instagram,https://instagram.com/akiraohiso/,profile not found,2026-12-04
 Andrew Kotlinski,instagram,https://instagram.com/andykotlinski,profile not found,2026-12-04
 Data_m0sh,instagram,https://instagram.com/data_m0sh/,profile not found,2026-12-04
@@ -21,7 +19,6 @@ Vibeke Kidmose,instagram,https://instagram.com/vkidmose,profile not found,2026-1
 M. Ismet Arca,website,https://linktr.ee/arcami/,HTTP 404,2026-12-04
 exhibition: Cyberiana,exhibition page,https://techspressionism.com/cyberiana/,HTTP 404,2026-12-04
 Dana Jones,website,https://www.artfullyjonesy.us,[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:101,2026-12-04
-Ben Red,website,https://www.ben-red.com,The read operation timed out,2026-12-04
 Ellen K. Levy,website,https://www.complexityart.com,[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expi,2026-12-04
 Francene Levinson,website,https://www.francenelevinsondigitalart.com/,HTTP 404,2026-12-04
 Prïnce Magnølïa,instagram,https://www.instagram.com/999prince_magnolia999/,profile not found,2026-12-04

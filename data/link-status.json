@@ -667,8 +667,8 @@
  },
  "https://artistikoi.com/": {
   "checked": "2026-12-04",
-  "detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
-  "status": "broken",
+  "detail": "HTTP 200",
+  "status": "ok",
   "v": 3
  },
  "https://artistken.wixsite.com/artistken": {
@@ -751,8 +751,8 @@
  },
  "https://charitycult.bandcamp.com/": {
   "checked": "2026-12-04",
-  "detail": "The read operation timed out",
-  "status": "broken",
+  "detail": "HTTP 200",
+  "status": "ok",
   "v": 3
  },
  "https://chrisbly.com": {
@@ -4363,8 +4363,8 @@
  },
  "https://www.ben-red.com": {
   "checked": "2026-12-04",
-  "detail": "The read operation timed out",
-  "status": "broken",
+  "detail": "HTTP 200",
+  "status": "ok",
   "v": 3
  },
  "https://www.bethgiacummo.com/": {
