@@ -45,6 +45,125 @@
  },
  "people": [
   {
+   "id": "anisha-prakash",
+   "name": "Anisha Prakash",
+   "aliases": [],
+   "location": "Kolkata, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "bhrigu-bhattacharya",
+   "name": "Bhrigu Bhattacharya",
+   "aliases": [],
+   "location": "Kolkata, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "chie-yasue",
+   "name": "Chie Yasue",
+   "aliases": [],
+   "location": "Gurgaon, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "keosha-saha",
+   "name": "Keosha Saha",
+   "aliases": [],
+   "location": "Kolkata, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "mahi-argade",
+   "name": "Mahi Argade",
+   "aliases": [],
+   "location": "Ahmedabad, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "pallavi-subhash",
+   "name": "Pallavi Subhash",
+   "aliases": [],
+   "location": "Mumbai, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "prajukta-mahapatra-gm",
+   "name": "Prajukta Mahapatra GM",
+   "aliases": [
+    "Prajukta Mahapatra"
+   ],
+   "location": "Kolkata, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "preya-talati",
+   "name": "Preya Talati",
+   "aliases": [],
+   "location": "Ahmedabad, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "skyla-nazir",
+   "name": "Skyla Nazir",
+   "aliases": [],
+   "location": "Kolkata, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "sudipta-modi",
+   "name": "Sudipta Modi",
+   "aliases": [],
+   "location": "London, UK",
+   "links": {
+    "website": [
+     "https://www.sudiptamodi.com/"
+    ],
+    "instagram": [
+     "https://www.instagram.com/sudiptamodistudio/"
+    ]
+   },
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
+   "id": "ved-sutariya",
+   "name": "Ved Sutariya",
+   "aliases": [],
+   "location": "Bangalore, India",
+   "links": {},
+   "ts_profile": "",
+   "exhibitions": {},
+   "reels": []
+  },
+  {
    "id": "w-v-rogers-stellarfire",
    "name": "W.V. Rogers \"Stellarfire\"",
    "aliases": [],
@@ -2421,7 +2540,11 @@
    "name": "Malcolm Fernandes",
    "aliases": [],
    "location": "Bangalore, India",
-   "links": {},
+   "links": {
+    "instagram": [
+     "https://www.instagram.com/malcolmfernandes.art/"
+    ]
+   },
    "ts_profile": "",
    "exhibitions": {},
    "reels": []

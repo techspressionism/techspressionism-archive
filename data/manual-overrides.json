@@ -97,5 +97,103 @@
     ],
     "source": "date: Salon 112 graphic ('THURSDAY NOVEMBER 5, 2026', SALON_112_HD.jpg), the video description ('Recorded November 5, 2026') and the Zoom recording's own timestamp (GMT20261105); moderator: the video description ('Moderated by Lee Schnaiberg'), written mid-sentence so Stage 1 does not parse it, and she runs the session (Zoom transcript); speakers: the description's index, with 'KE Visuals' (Keana Sears's studio name) dropped from the country field it was parsed into; audio_shared_as_presenter: Lee Schnaiberg plays Karen LaFleur's pre-recorded presentation and her own videos through her screen share, so Zoom labels them 'Audio shared by Lee Schnaiberg' -- they are attributed to the presenter whose slot (video description times) they fall in",
     "audio_shared_as_presenter": true
+  },
+  "pwuo5O7wiQk": {
+    "date_recorded": "2026-12-03",
+    "session_title": "India",
+    "moderator": "Malavika Mandal Andrew",
+    "speakers": [
+      {
+        "name": "Mahi Argade",
+        "country": "Ahmedabad, India",
+        "start_seconds": 436,
+        "start_display": "00:07:16"
+      },
+      {
+        "name": "Chie Yasue",
+        "country": "Gurgaon, India",
+        "start_seconds": 456,
+        "start_display": "00:07:36"
+      },
+      {
+        "name": "Ved Sutariya",
+        "country": "Bangalore, India",
+        "start_seconds": 835,
+        "start_display": "00:13:55"
+      },
+      {
+        "name": "Anisha Prakash",
+        "country": "Kolkata, India",
+        "start_seconds": 949,
+        "start_display": "00:15:49"
+      },
+      {
+        "name": "Skyla Nazir",
+        "country": "Kolkata, India",
+        "start_seconds": 1331,
+        "start_display": "00:22:11"
+      },
+      {
+        "name": "Keosha Saha",
+        "country": "Kolkata, India",
+        "start_seconds": 1496,
+        "start_display": "00:24:56"
+      },
+      {
+        "name": "Preya Talati",
+        "country": "Ahmedabad, India",
+        "start_seconds": 1553,
+        "start_display": "00:25:53"
+      },
+      {
+        "name": "Bhrigu Bhattacharya",
+        "country": "Kolkata, India",
+        "start_seconds": 1918,
+        "start_display": "00:31:58"
+      },
+      {
+        "name": "Prajukta Mahapatra GM",
+        "country": "Kolkata, India",
+        "start_seconds": 2111,
+        "start_display": "00:35:11"
+      },
+      {
+        "name": "Sudipta Modi",
+        "country": "London, UK",
+        "start_seconds": 2831,
+        "start_display": "00:47:11"
+      },
+      {
+        "name": "R. Gopakumar",
+        "country": "Bahrain",
+        "start_seconds": 3658,
+        "start_display": "01:00:58"
+      },
+      {
+        "name": "Pallavi Subhash",
+        "country": "Mumbai, India",
+        "start_seconds": 4127,
+        "start_display": "01:08:47"
+      },
+      {
+        "name": "Malcolm Fernandes",
+        "country": "Bangalore, India",
+        "start_seconds": 4421,
+        "start_display": "01:13:41"
+      },
+      {
+        "name": "Malavika Mandal Andrew",
+        "country": "Mumbai, India",
+        "start_seconds": 5040,
+        "start_display": "01:24:00"
+      }
+    ],
+    "source": "date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out",
+    "omit_spans": [
+      [
+        728,
+        741
+      ]
+    ]
   }
 }

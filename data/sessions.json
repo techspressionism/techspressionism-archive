@@ -5433,6 +5433,127 @@
     }
   },
   {
+    "video_id": "pwuo5O7wiQk",
+    "url": "https://www.youtube.com/watch?v=pwuo5O7wiQk",
+    "type": "salon",
+    "number": 113,
+    "title_raw": "Digital Art from India: Student & Professional Artists | Techspressionist Salon 113",
+    "session_title": "India",
+    "date_recorded": "2026-12-03",
+    "date_published": "2026-12-04",
+    "duration_seconds": 5504,
+    "thumbnail": "https://i.ytimg.com/vi/pwuo5O7wiQk/maxresdefault.jpg",
+    "moderator": "Malavika Mandal Andrew",
+    "speakers": [
+      {
+        "name": "Mahi Argade",
+        "country": "Ahmedabad, India",
+        "start_seconds": 436,
+        "start_display": "00:07:16"
+      },
+      {
+        "name": "Chie Yasue",
+        "country": "Gurgaon, India",
+        "start_seconds": 456,
+        "start_display": "00:07:36"
+      },
+      {
+        "name": "Ved Sutariya",
+        "country": "Bangalore, India",
+        "start_seconds": 835,
+        "start_display": "00:13:55"
+      },
+      {
+        "name": "Anisha Prakash",
+        "country": "Kolkata, India",
+        "start_seconds": 949,
+        "start_display": "00:15:49"
+      },
+      {
+        "name": "Skyla Nazir",
+        "country": "Kolkata, India",
+        "start_seconds": 1331,
+        "start_display": "00:22:11"
+      },
+      {
+        "name": "Keosha Saha",
+        "country": "Kolkata, India",
+        "start_seconds": 1496,
+        "start_display": "00:24:56"
+      },
+      {
+        "name": "Preya Talati",
+        "country": "Ahmedabad, India",
+        "start_seconds": 1553,
+        "start_display": "00:25:53"
+      },
+      {
+        "name": "Bhrigu Bhattacharya",
+        "country": "Kolkata, India",
+        "start_seconds": 1918,
+        "start_display": "00:31:58"
+      },
+      {
+        "name": "Prajukta Mahapatra GM",
+        "country": "Kolkata, India",
+        "start_seconds": 2111,
+        "start_display": "00:35:11"
+      },
+      {
+        "name": "Sudipta Modi",
+        "country": "London, UK",
+        "start_seconds": 2831,
+        "start_display": "00:47:11"
+      },
+      {
+        "name": "R. Gopakumar",
+        "country": "Bahrain",
+        "start_seconds": 3658,
+        "start_display": "01:00:58"
+      },
+      {
+        "name": "Pallavi Subhash",
+        "country": "Mumbai, India",
+        "start_seconds": 4127,
+        "start_display": "01:08:47"
+      },
+      {
+        "name": "Malcolm Fernandes",
+        "country": "Bangalore, India",
+        "start_seconds": 4421,
+        "start_display": "01:13:41"
+      },
+      {
+        "name": "Malavika Mandal Andrew",
+        "country": "Mumbai, India",
+        "start_seconds": 5040,
+        "start_display": "01:24:00"
+      }
+    ],
+    "transcript_source": "zoom-transcript",
+    "flags": [],
+    "notes": [
+      "date_recorded_manually_overridden:date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out",
+      "session_title_manually_overridden:date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out",
+      "moderator_manually_overridden:date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out",
+      "speakers_manually_overridden:date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out",
+      "omit_spans_manually_overridden:date: Salon page and the Zoom recording's timestamp (GMT20261203); title and moderator: techspressionism.com/salon/ (Salon 113: India, moderated by Malavika Mandal Andrew); speakers: start times from the Zoom transcript. Pallavi Subhash did not join: Malavika Mandal Andrew read the artist's statement and showed the work. Shreni Sanghvi was listed but did not present; omit_spans: the music in Mahi Argade's stop-motion video was transcribed as speech (a commercial song's lyrics), so those lines are left out"
+    ],
+    "omit_spans": [
+      [
+        728,
+        741
+      ]
+    ],
+    "transcript_quality": {
+      "word_count": 9512,
+      "duration_seconds": 5504,
+      "words_per_minute": 103.7,
+      "bracket_marker_count": 0,
+      "low_confidence_flag": false
+    }
+  },
+  {
     "video_id": "JZFDck9gwH8",
     "url": "https://www.youtube.com/watch?v=JZFDck9gwH8",
     "type": "interview",

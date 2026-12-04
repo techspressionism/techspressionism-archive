@@ -2117,6 +2117,18 @@
           "kind": "transcript"
         },
         {
+          "path": "SALON_112/RECORDINGS/GMT20261105-170945_Recording_2560x1440.mp4",
+          "ext": "mp4",
+          "size_bytes": 1431386206,
+          "kind": null
+        },
+        {
+          "path": "SALON_112/RECORDINGS/GMT20261105-170945_Recording_gallery_2560x1440.mp4",
+          "ext": "mp4",
+          "size_bytes": 1025198130,
+          "kind": null
+        },
+        {
           "path": "SALON_112/RECORDINGS/GMT20261105-170945_RecordingnewChat.txt",
           "ext": "txt",
           "size_bytes": 12629,
@@ -2157,6 +2169,50 @@
           "ext": "pdf",
           "size_bytes": 9442386,
           "kind": null
+        }
+      ],
+      "has_transcript": true,
+      "has_closed_captions": true,
+      "has_chat_log": true
+    },
+    "113": {
+      "dir_name": "SALON_113",
+      "files": [
+        {
+          "path": "SALON_113/GMT20261203-171940_Recording.cc.vtt",
+          "ext": "vtt",
+          "size_bytes": 73356,
+          "kind": "closed_captions"
+        },
+        {
+          "path": "SALON_113/GMT20261203-171940_Recording.m4a",
+          "ext": "m4a",
+          "size_bytes": 55099637,
+          "kind": null
+        },
+        {
+          "path": "SALON_113/GMT20261203-171940_Recording.transcript.vtt",
+          "ext": "vtt",
+          "size_bytes": 88629,
+          "kind": "transcript"
+        },
+        {
+          "path": "SALON_113/GMT20261203-171940_Recording_1920x1080.mp4",
+          "ext": "mp4",
+          "size_bytes": 503086354,
+          "kind": null
+        },
+        {
+          "path": "SALON_113/GMT20261203-171940_Recording_gallery_1920x1080.mp4",
+          "ext": "mp4",
+          "size_bytes": 407888643,
+          "kind": null
+        },
+        {
+          "path": "SALON_113/GMT20261203-171940_RecordingnewChat.txt",
+          "ext": "txt",
+          "size_bytes": 11649,
+          "kind": "chat_log"
         }
       ],
       "has_transcript": true,

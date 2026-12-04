@@ -292668,6 +292668,2781 @@
     ]
   },
   {
+    "type": "salon",
+    "number": 113,
+    "session_title": "India",
+    "date_recorded": "2026-12-03",
+    "date_published": "2026-12-04",
+    "video_id": "pwuo5O7wiQk",
+    "url": "https://www.youtube.com/watch?v=pwuo5O7wiQk",
+    "duration_seconds": 5504,
+    "moderator": "Malavika Mandal Andrew",
+    "transcript_source": "zoom-transcript",
+    "flags": [],
+    "speakers": [
+      {
+        "name": "Mahi Argade",
+        "location": "Ahmedabad, India",
+        "country": "India",
+        "start": 436
+      },
+      {
+        "name": "Chie Yasue",
+        "location": "Gurgaon, India",
+        "country": "India",
+        "start": 456
+      },
+      {
+        "name": "Ved Sutariya",
+        "location": "Bangalore, India",
+        "country": "India",
+        "start": 835
+      },
+      {
+        "name": "Anisha Prakash",
+        "location": "Kolkata, India",
+        "country": "India",
+        "start": 949
+      },
+      {
+        "name": "Skyla Nazir",
+        "location": "Kolkata, India",
+        "country": "India",
+        "start": 1331
+      },
+      {
+        "name": "Keosha Saha",
+        "location": "Kolkata, India",
+        "country": "India",
+        "start": 1496
+      },
+      {
+        "name": "Preya Talati",
+        "location": "Ahmedabad, India",
+        "country": "India",
+        "start": 1553
+      },
+      {
+        "name": "Bhrigu Bhattacharya",
+        "location": "Kolkata, India",
+        "country": "India",
+        "start": 1918
+      },
+      {
+        "name": "Prajukta Mahapatra GM",
+        "location": "Kolkata, India",
+        "country": "India",
+        "start": 2111
+      },
+      {
+        "name": "Sudipta Modi",
+        "location": "London, UK",
+        "country": "United Kingdom",
+        "start": 2831
+      },
+      {
+        "name": "R. Gopakumar",
+        "location": "Bahrain",
+        "country": "India",
+        "start": 3658
+      },
+      {
+        "name": "Pallavi Subhash",
+        "location": "Mumbai, India",
+        "country": "India",
+        "start": 4127
+      },
+      {
+        "name": "Malcolm Fernandes",
+        "location": "Bangalore, India",
+        "country": "India",
+        "start": 4421
+      },
+      {
+        "name": "Malavika Mandal Andrew",
+        "location": "Mumbai, India",
+        "country": "India",
+        "start": 5040
+      }
+    ],
+    "languages": [
+      "en"
+    ],
+    "segments": [
+      {
+        "speaker": "Colin Goldberg",
+        "start": 2.93,
+        "end": 72.91,
+        "text": "Hi, everyone. My name is Colin Goldberg, and today is Thursday, December 3rd, 2026, and welcome to Techspressionist SALON number 113. Today's salon is, titled India, and it brings together, student artists from India as well as professional artists, and it is moderated by Malavika Mandal Andrew, who is one of our longtime, community members here. And she's been with us, from the beginning, I believe back in 2020, and has participated in a lot of exhibitions, Malavika's also a Pollock-Krasner Grant recipient, which is something that she and I have in common, and you know, has been a very, active member of the community, organizing a lot of these different student shows in India, and bringing, Techspressionism to India, and also helping to formulate the… India node of the community. So, with, without further ado, I'm going to hand the microphone off to Malavika. Take it away.",
+        "para_starts": [
+          2.93
+        ],
+        "sentence_times": [
+          [
+            2.93,
+            4.3,
+            16.44,
+            33.94,
+            64.34,
+            66.36,
+            72.0
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 75.02,
+        "end": 264.76,
+        "text": "Hello, everyone. I'm Malavika Mandal Andrew, joining from Mumbai, India. And, I'm happy to share today's, SALON's and, right now, here, it is 10.30 PM. And, so, as mentioned by Colin, that today's art topic is India, exploring the contemporary landscape of digital art in India. I still remember the pandemic when I came across the term Techspressionism. It gave me a new direction, a new identity to my digital art practice, and to me as a Techspressionist.\n\nArtist Colin Goldberg coined the Techspressionism in 2011. And, I feel before going further, I… I… let me, explain one time what Techspressionism means. Techspressionism is an artistic approach and 21st Century Movement, in which technology is used, utilized as a means to express emotional experiences. The Techspressionism India Node was established, On December 15, 2022, as a geographically localized group of artists within the wider Techspressionism movement.\n\nToday, salons bring together young artists from collaborative art space. And established as professional Artist to explore the evolving, landscape of digital art in India. Collaborative Artspace presents the best day, the fifth edition of Interschool Techspressionist Collaborative art project. The project brought together two artists, aged 14 to 18, from different institutions to create collaborative and individual artworks inspired by the theme, The Best Day.\n\nToday I'm happy to share the… that the virtual exhibition, The Best Day, is launched on the Kunstmatrix platform. Before taking to the exhibition, let me tell you, it is one of the beautiful exhibition virtual platform. And, I think once I take it for a glimpse, you will understand how, the displays, the clarity, the information, everything is available on this platform.\n\nSo, we get a,.\n\nIs it visible to everyone?",
+        "para_starts": [
+          75.02,
+          119.64,
+          166.34,
+          209.08,
+          256.35,
+          262.92
+        ],
+        "sentence_times": [
+          [
+            75.02,
+            76.57,
+            81.91,
+            91.11,
+            101.76,
+            109.36
+          ],
+          [
+            119.64,
+            126.75,
+            130.09,
+            130.36,
+            135.23,
+            151.28
+          ],
+          [
+            166.34,
+            174.03,
+            184.65,
+            193.9
+          ],
+          [
+            209.08,
+            211.27,
+            217.63,
+            226.82
+          ],
+          [
+            256.35
+          ],
+          [
+            262.92
+          ]
+        ]
+      },
+      {
+        "speaker": "Colin Goldberg",
+        "start": 268.77,
+        "end": 269.72,
+        "text": "Good to see it.",
+        "para_starts": [
+          268.77
+        ],
+        "sentence_times": [
+          [
+            268.77
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 269.99,
+        "end": 412.35,
+        "text": "Okay, so you get the different navigation information on top, And….\n\nThank you. So… This is odd. First image talking about the exhibition, The Best Day by Collaborative Art Space. And this gives the information about the participant, and from which school they are, and where it is.\n\nSo….\n\nOnce we want to see What about, I mean, the different artworks? And, about who has done… so, we have to just click on the eye icon. And we get to see all the details.\n\nSo, I'll not take time much on this, so that we can start our presentation of the student. So, this is the, basically, the full view.\n\nI'll share the exhibition link in the chat, so that you can explore the artwork as per your convenience. Now, let me start with our group presentation. Let's begin with group 1. I invite Chie Yasue and Mahi Argade to present their work. To talk on their work, I'll be the present… the PPT? Let me open.\n\nIs it visible? That work? Oops.",
+        "para_starts": [
+          269.99,
+          287.51,
+          311.21,
+          316.4,
+          342.5,
+          365.43,
+          408.83
+        ],
+        "sentence_times": [
+          [
+            269.99
+          ],
+          [
+            287.51,
+            289.56,
+            290.25,
+            292.54,
+            300.4
+          ],
+          [
+            311.21
+          ],
+          [
+            316.4,
+            323.03,
+            327.21,
+            330.98
+          ],
+          [
+            342.5,
+            348.55
+          ],
+          [
+            365.43,
+            374.31,
+            380.4,
+            383.1,
+            389.08,
+            393.01,
+            393.82
+          ],
+          [
+            408.83,
+            410.79,
+            411.86
+          ]
+        ]
+      },
+      {
+        "speaker": "R. Gopakumar",
+        "start": 413.82,
+        "end": 414.85,
+        "text": "Yes, yes.",
+        "para_starts": [
+          413.82
+        ],
+        "sentence_times": [
+          [
+            413.82
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 415.52,
+        "end": 424.7,
+        "text": "Okay, Chie and… yes, Chie and, Chie and, Mahi, are you there?",
+        "para_starts": [
+          415.52
+        ],
+        "sentence_times": [
+          [
+            415.52,
+            417.93
+          ]
+        ]
+      },
+      {
+        "speaker": "Chie Yasue",
+        "start": 425.76,
+        "end": 426.52,
+        "text": "Yes.",
+        "para_starts": [
+          425.76
+        ],
+        "sentence_times": [
+          [
+            425.76
+          ]
+        ]
+      },
+      {
+        "speaker": "Mahi Argade",
+        "start": 426.78,
+        "end": 428.23,
+        "text": "Yes, I'm here.",
+        "para_starts": [
+          426.78
+        ],
+        "sentence_times": [
+          [
+            426.78
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 429.0,
+        "end": 434.25,
+        "text": "Please, please introduce yourself, and then start talking.",
+        "para_starts": [
+          429.0
+        ],
+        "sentence_times": [
+          [
+            429.0
+          ]
+        ]
+      },
+      {
+        "speaker": "Mahi Argade",
+        "start": 436.65,
+        "end": 451.95,
+        "text": "Okay, I'll go first. Hello everyone, I'm Mahi. I'm from India, Gujarat, Ahmedabad. I'm currently in 10th grade, I'm 15 years old. And I studied in Zydus School for Excellence, Godhavi.",
+        "para_starts": [
+          436.65
+        ],
+        "sentence_times": [
+          [
+            436.65,
+            438.61,
+            441.03,
+            444.38,
+            448.98
+          ]
+        ]
+      },
+      {
+        "speaker": "Chie Yasue",
+        "start": 456.47,
+        "end": 469.22,
+        "text": "So, good evening, everyone. My name is Chie Yasue, and I'm in… currently at IBDP student at Pathways World School, Gurgaon, India, and I'm, 12th grade.",
+        "para_starts": [
+          456.47
+        ],
+        "sentence_times": [
+          [
+            456.47,
+            458.83,
+            461.79
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 473.68,
+        "end": 479.28,
+        "text": "Do you have… would you like to say something? This is your work, so you started first.",
+        "para_starts": [
+          473.68
+        ],
+        "sentence_times": [
+          [
+            473.68,
+            474.53,
+            476.68
+          ]
+        ]
+      },
+      {
+        "speaker": "Chie Yasue",
+        "start": 480.05,
+        "end": 545.12,
+        "text": "Okay. So, for our collaborative project, the day was the best day. We explore the idea that the best day could be the day when someone's childhood dream finally becomes reality. The right side shows that her aChieving her dreams and bringing smiles to children. And… right, yeah. And the left side of the artwork shows a young girl dreaming of becoming a doctor. So the contrast between the monochromatic pencil drawing and the colorful digital illustration represents the transition from imagination to reality.\n\nWhile creating the digital illustrations, I focus on colors, lighting. Shadows and facial expressions to express the happiness, hope, and sense of aChievement. Yep.",
+        "para_starts": [
+          480.05,
+          529.44
+        ],
+        "sentence_times": [
+          [
+            480.05,
+            482.31,
+            487.32,
+            495.58,
+            505.84,
+            508.68,
+            509.77,
+            517.21
+          ],
+          [
+            529.44,
+            535.28,
+            544.51
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 546.99,
+        "end": 560.11,
+        "text": "So, if I'm not wrong, this previous one, you have sent to Mahi, right?\n\nAnd Mahi has added this, am I right?",
+        "para_starts": [
+          546.99,
+          556.54
+        ],
+        "sentence_times": [
+          [
+            546.99
+          ],
+          [
+            556.54
+          ]
+        ]
+      },
+      {
+        "speaker": "Mahi Argade",
+        "start": 560.66,
+        "end": 561.44,
+        "text": "Yes.",
+        "para_starts": [
+          560.66
+        ],
+        "sentence_times": [
+          [
+            560.66
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 563.55,
+        "end": 566.91,
+        "text": "So, Mahi's work is on the left side, right?",
+        "para_starts": [
+          563.55
+        ],
+        "sentence_times": [
+          [
+            563.55
+          ]
+        ]
+      },
+      {
+        "speaker": "Mahi Argade",
+        "start": 566.91,
+        "end": 567.68,
+        "text": "Yes. Thank you.",
+        "para_starts": [
+          566.91
+        ],
+        "sentence_times": [
+          [
+            566.91,
+            567.17
+          ]
+        ]
+      },
+      {
+        "speaker": "Chie Yasue",
+        "start": 567.68,
+        "end": 568.76,
+        "text": "Yes, yes.",
+        "para_starts": [
+          567.68
+        ],
+        "sentence_times": [
+          [
+            567.68
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 568.98,
+        "end": 577.2,
+        "text": "Okay, okay.\n\nYes, this is your individual works, Chie.",
+        "para_starts": [
+          568.98,
+          574.28
+        ],
+        "sentence_times": [
+          [
+            568.98
+          ],
+          [
+            574.28
+          ]
+        ]
+      },
+      {
+        "speaker": "Chie Yasue",
+        "start": 579.29,
+        "end": 644.5,
+        "text": "Of… for… In my individual artwork. Instead of, I wanted to explore a different meaning of the best day. Instead of aChieving a big dream or experiencing something extraordinary, I wanted to show that the best day could simply be spending time with the people we love. As Japanese culture is an important part of my identity, I incorporated traditional Japanese clothing and Japanese-inspired landscape. The family members holding hands represents their connections, while the warm golden light and the natural… Scenery creates a peaceful and nostalgic atmosphere.\n\nThrough this artwork, I wanted to express the happiness and warmth that can be found in the ordinary moments.",
+        "para_starts": [
+          579.29,
+          636.14
+        ],
+        "sentence_times": [
+          [
+            579.29,
+            580.04,
+            580.97,
+            586.07,
+            592.76,
+            604.97,
+            617.62,
+            628.17
+          ],
+          [
+            636.14
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 653.76,
+        "end": 655.76,
+        "text": "It's my peace. It's tough.",
+        "para_starts": [
+          653.76
+        ],
+        "sentence_times": [
+          [
+            653.76,
+            655.25
+          ]
+        ]
+      },
+      {
+        "speaker": "Mahi Argade",
+        "start": 655.76,
+        "end": 784.23,
+        "text": "Pierre? So, for this artwork, I really, like, I chose the theme nostalgia. I believe that nostalgia is a powerful weapon, because it allows us to revisit moments and emotions that we can truly never experience in the same way again. I wanted to portray the innocence of childhood, a time where our biggest Concerns were often the smallest things. Like, when we were little, we didn't have responsibilities. We simply live the moment, finding happiness in simple things. However, as we grow older, the carefree nature of our childhood slowly fades away, so I wanted to portray that.\n\nAlso, I'm, like, new to digital artwork. I'm a traditional artist, who enjoys sketching anime, particularly. So, I did the sketch on the left-hand side, and then my partner, like, showed the time skip. And, she incorporated her emotions and feelings on the right-hand side.\n\nSo this was my individual artwork. I connected The original theme, which was the best day, by explore… by exploring a few different topics, and I landed upon, Alysa Liu's Olympic performance. I'm pretty sure everybody has, like, heard about Alysa Liu. It was, like, going viral, like, all over the world. So I really, liked that idea, and I decided to incorporate it through, stop motion, I, like, individually sketched each frame of the performance and combined it, and made it in video.\n\nSo yeah.",
+        "para_starts": [
+          655.76,
+          698.65,
+          741.5,
+          783.33
+        ],
+        "sentence_times": [
+          [
+            655.76,
+            656.56,
+            661.63,
+            673.6,
+            682.42,
+            686.28,
+            690.74
+          ],
+          [
+            698.65,
+            701.77,
+            706.95,
+            714.38
+          ],
+          [
+            741.5,
+            745.66,
+            751.75,
+            759.16,
+            763.46,
+            767.23
+          ],
+          [
+            783.33
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 786.12,
+        "end": 833.63,
+        "text": "So lovely work both of you have created. Thank you, Group 1. Now… Thank you. Let's move to group number 2. The group number two is a trial group. We had odd number of participants. I am happy to share that these three young artists took the… took on the challenge of working together in a team. I invite Ved Sutariya. Anisha Prakash, and Skyla Nazir to present their artwork, to talk on their artwork, so….\n\nVed you're there?",
+        "para_starts": [
+          786.12,
+          832.15
+        ],
+        "sentence_times": [
+          [
+            786.12,
+            790.46,
+            792.62,
+            793.18,
+            794.85,
+            798.27,
+            801.39,
+            804.18,
+            809.06,
+            813.53,
+            817.16
+          ],
+          [
+            832.15
+          ]
+        ]
+      },
+      {
+        "speaker": "Ved Sutariya",
+        "start": 835.21,
+        "end": 940.36,
+        "text": "Yes, ma'am. So, I'm Ved, I'm from Sarala Birla Academy, Bangalore. So, this artwork, you really see, what you see is, I wanted to show 3 best days, and not just one. We were a group of 3, and I wanted to have 3 best days in a single artwork. So, you see this composition? So, I had to put in a lot of thought that whether or not to make it symmetrical, whether or not all the three pieces have to be same, whether or not, I keep the background plain, or many other questions like that.\n\nSo, as in how I, encountered those, I came up with explanations to why or why not should I go with that. So, one example I would like to give you is the symmetry itself. If I would have made, A very simple symmetrical line in the middle, then it would clearly make it a comparative kind of a composition that I would need to compare the left side with the right side, because… but I did not want that, so the first question was gone. Making the pieces identical. So, I did not want it all the three best days to be similar, so I kept them differently.\n\nOf different shapes, but then they still belong to the same composition. And the temple which you see is the best day for me. When I visited Hampi, it's, Hampi, the Sun Cherry Temple. This is a place in India, Karnataka, and I wanted to show that, the trip to there, as my best trip. Thank you, everyone.",
+        "para_starts": [
+          835.21,
+          873.81,
+          915.01
+        ],
+        "sentence_times": [
+          [
+            835.21,
+            836.28,
+            841.17,
+            850.83,
+            856.72,
+            858.81
+          ],
+          [
+            873.81,
+            882.59,
+            887.16,
+            900.81,
+            905.07,
+            907.41
+          ],
+          [
+            915.01,
+            920.77,
+            924.76,
+            929.13,
+            939.26
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 943.35,
+        "end": 948.98,
+        "text": "So, in this last one, all of three… okay, fine, fine. Please proceed.",
+        "para_starts": [
+          943.35
+        ],
+        "sentence_times": [
+          [
+            943.35,
+            946.29,
+            947.76
+          ]
+        ]
+      },
+      {
+        "speaker": "Anisha Prakash",
+        "start": 949.36,
+        "end": 1039.6,
+        "text": "Hi everyone, I'm Anisha Prakash, and I'm currently in grade 9, Modern High School International for Girls, and I'm from West Bengal, Kolkata, India. So for this artwork, the three of us collaborated to create a puzzle representing what we imagined a perfect day would look like. We each contributed a different puzzle piece, with each one of us representing a part of our ideal day. One depicts a beautiful sunset by the beach. This… the first puzzle piece was done by Skyla, which is about how, her best day would probably be just chilling by the beach. Then the middle one is, like Ved said, for him, the best day would be to go to the temp… like he said. And the last one was how my best day would be, ideally, going scuba diving with my family, and being by the beach, and being by the sea, because it provides me with a sense of tranquility.\n\nSo the idea behind using the puzzle pieces was to show how three different perspectives and ideas could come together to form one complete picture. Even though we each had our own interpretation of a perfect day, we were able to combine it into one cohesive artwork. And we also wanted the puzzle concept to symbolize collaboration itself. How every individual contribution matters, and how different creative ideas can fit together to create something bigger and meaningful. Thank you.",
+        "para_starts": [
+          949.36,
+          1009.42
+        ],
+        "sentence_times": [
+          [
+            949.36,
+            958.85,
+            967.14,
+            974.08,
+            977.42,
+            977.86,
+            986.84,
+            993.44,
+            994.55
+          ],
+          [
+            1009.42,
+            1018.56,
+            1025.91,
+            1030.42,
+            1038.97
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1047.5,
+        "end": 1051.7,
+        "text": "Ved would you like to say something on your individual work?",
+        "para_starts": [
+          1047.5
+        ],
+        "sentence_times": [
+          [
+            1047.5
+          ]
+        ]
+      },
+      {
+        "speaker": "Ved Sutariya",
+        "start": 1052.83,
+        "end": 1127.21,
+        "text": "Yes, thank you. So… One more thing that we, like… Misinterpret is that you always remember your best day. Sometimes there have… there are instances when you don't really remember your best day exactly. You slightly… you have a vanished memory of it. You have an impression of it. You don't have the exact thing in your mind, but then you definitely remember it. So, the cube here, right here, which you see. Shows the memory in my hand. This, the picture, the boy that you see is… I used my friend, asked him to hold a cube in his hand with a hoodie on, and then I used his picture as a reference, and then grew this.\n\nAnd then the… the scene inside, you see, is of the temple Ulun Danu. It's in Bali. So, when I went to the trip, I… definitely, it was a really memorable trip, but then, when I came back, the memory was not exactly how I wanted it to be. The memory has slowly faded because of the fast-moving life we all are into right now. So, this was the thought that I wanted to convey in the drawing, almost forgotten.",
+        "para_starts": [
+          1052.83,
+          1098.53
+        ],
+        "sentence_times": [
+          [
+            1052.83,
+            1054.71,
+            1055.18,
+            1059.28,
+            1063.24,
+            1064.55,
+            1069.34,
+            1070.34,
+            1072.75,
+            1075.04,
+            1079.92,
+            1084.11,
+            1086.28,
+            1090.01
+          ],
+          [
+            1098.53,
+            1099.64,
+            1104.02,
+            1105.14,
+            1107.86,
+            1115.8,
+            1121.92
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1128.5,
+        "end": 1138.1,
+        "text": "Thank you. Me?\n\nAnisha?",
+        "para_starts": [
+          1128.5,
+          1137.34
+        ],
+        "sentence_times": [
+          [
+            1128.5,
+            1130.0
+          ],
+          [
+            1137.34
+          ]
+        ]
+      },
+      {
+        "speaker": "Anisha Prakash",
+        "start": 1138.1,
+        "end": 1259.66,
+        "text": "True. For this artwork. This was initially the first stage of the artwork which was drawn by me. For this collaborative artwork titled Bubble Dreams Beneath the Sea, the three of us wanted to explore the idea that Best Day doesn't necessarily have to involve something extravagant, expensive, or extraordinary. Some days the best day can simply be about experiencing something new, feeling free, and enjoying the little things. When we were brainstorming ideas, we thought about what a perfect day might look like through the eyes of a child. We imagined a child underwater, surrounded by colorful, marine life, blowing bubbles, and simply enjoying the beauty of the underwater world.\n\nWe chose an underwater setting because there's something so magical and unexplored about the ocean, and it also makes someone so happy. The bubbles represent the child's excitement, curiosity, and imagination. So, initially, what we were planning to do is that inside the bubbles, we were planning to make some objects or something that would symbolize our best day, but we decided to not do that because we wanted to keep it open to interpretation.\n\nA person who looks at this artwork can interpret that, and inside the bubbles, they can imagine what their best day would look like, possibly. So, the sea rep… so, while the colorful corals, flowers, and sea plants bring life and vibrancy to the scene, we also use different shades of blue to create a calm and peaceful atmosphere. The child smiling and blowing the bubbles represents being completely carefree, living in the moment, and finding happiness in something as simple as exploring a new world.\n\nAs three artists, we wanted to bring together our creative perspectives to communicate one shared idea, that your best day doesn't have to be perfect, or… Planned. It can just be a day filled with imagination, freedom, curiosity, and the joy of discovering something beautiful while still keeping the child in you alive.",
+        "para_starts": [
+          1138.1,
+          1179.98,
+          1207.36,
+          1239.05
+        ],
+        "sentence_times": [
+          [
+            1138.1,
+            1139.03,
+            1140.92,
+            1145.41,
+            1158.56,
+            1166.07,
+            1172.21
+          ],
+          [
+            1179.98,
+            1188.3,
+            1192.82
+          ],
+          [
+            1207.36,
+            1216.16,
+            1217.24,
+            1228.1
+          ],
+          [
+            1239.05,
+            1249.48,
+            1250.03
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1262.91,
+        "end": 1264.57,
+        "text": "Going to your individual.",
+        "para_starts": [
+          1262.91
+        ],
+        "sentence_times": [
+          [
+            1262.91
+          ]
+        ]
+      },
+      {
+        "speaker": "Anisha Prakash",
+        "start": 1265.64,
+        "end": 1318.09,
+        "text": "This is my individual artwork. I chose to create this artwork because my idea of a perfect day or a best day represents freedom, happiness, and inner peace. The ocean is something I feel like I truly connect with, and so, for me, it symbolizes endless possibilities and escape, while the flowers represent growth and the beauty of life. The tennis is one of the sports I've been playing since childhood, and it is something where I can… whenever I play tennis, I feel like I'm right where I wanna be, and.\n\nAnd connection, and living in the moment. And the little cabin represents comfort and a sense of belonging. Together, these elements reflect my idea for a day where I can escape everyday pressures and truly appreciate life the way I like it.",
+        "para_starts": [
+          1265.64,
+          1303.08
+        ],
+        "sentence_times": [
+          [
+            1265.64,
+            1267.75,
+            1276.32,
+            1288.29,
+            1294.56
+          ],
+          [
+            1303.08,
+            1305.7,
+            1309.81
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1321.28,
+        "end": 1325.3,
+        "text": "Thank you, Anisha. Is, Skyla there?",
+        "para_starts": [
+          1321.28
+        ],
+        "sentence_times": [
+          [
+            1321.28,
+            1323.45
+          ]
+        ]
+      },
+      {
+        "speaker": "Skyla Nazir",
+        "start": 1326.81,
+        "end": 1328.36,
+        "text": "Yeah, I'm here.",
+        "para_starts": [
+          1326.81
+        ],
+        "sentence_times": [
+          [
+            1326.81
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1328.36,
+        "end": 1330.42,
+        "text": "Okay, thank you, Skyla.",
+        "para_starts": [
+          1328.36
+        ],
+        "sentence_times": [
+          [
+            1328.36
+          ]
+        ]
+      },
+      {
+        "speaker": "Skyla Nazir",
+        "start": 1331.77,
+        "end": 1414.79,
+        "text": "So basically, this, hi, I'm Skyla. I, I'm from Kolkata, West Bengal, and, I'm from Calcutta International School, and, I mean, IB2, like, in grade 12. So I'm… so this artwork that I initially created was of a couple, as you can see, and, it was just basically… my thought behind this was… I was just scrolling through, Pinterest at one point. I was looking through, like, some ideas to create, like, say, safety and security between two people. Not necessarily romantic feelings.\n\nBut it's just the same… it's just the comfort you have in another person's presence, which I usually have with, like, say, one of my friends. So, according to me, that would be the best… that would be a best day. And, another thing I would like to add is that this was initially, inspired by, the movie, I think, 100 Days of Summer, 500 Days of Summer, that Anisha can tell you more about. But, it was just basically, just that, and I also enjoy music in general, and Anisha, added the background of the music, with the… with the album covers and all.\n\nAnd then I had redone the… background, and then Ved had, did the, The thought bubble. So, I think that's, basically…",
+        "para_starts": [
+          1331.77,
+          1369.9,
+          1403.77
+        ],
+        "sentence_times": [
+          [
+            1331.77,
+            1336.2,
+            1346.66,
+            1347.23,
+            1354.45,
+            1356.44,
+            1360.26,
+            1367.49
+          ],
+          [
+            1369.9,
+            1371.12,
+            1377.11,
+            1379.39,
+            1380.87,
+            1393.49,
+            1401.85
+          ],
+          [
+            1403.77,
+            1407.58,
+            1412.47
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1420.51,
+        "end": 1423.07,
+        "text": "Can you say something about your individual artwork?",
+        "para_starts": [
+          1420.51
+        ],
+        "sentence_times": [
+          [
+            1420.51
+          ]
+        ]
+      },
+      {
+        "speaker": "Skyla Nazir",
+        "start": 1423.63,
+        "end": 1468.33,
+        "text": "Yeah, sure. So basically, this is, my dad, and that's me as a child. So, this was, like, one of the really old pictures that I had taken. That my mom must have been… must have taken a long time back when I was a child. So, to me, the best day would be was with my dad, because I mean, he is, like, one of my safe… like, a safe place for me, and he means a lot to me in general, so that's why I chose him as my main subject. And the reason I chose blue, to paint him blue rather than a regular skin color, was because I… often associate him with calmness, and, that's mostly why I decided to do with this. And, yeah.\n\nOkay, cute.",
+        "para_starts": [
+          1423.63,
+          1467.36
+        ],
+        "sentence_times": [
+          [
+            1423.63,
+            1424.53,
+            1428.81,
+            1433.98,
+            1435.66,
+            1438.85,
+            1444.6,
+            1451.35,
+            1457.41,
+            1465.18
+          ],
+          [
+            1467.36
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1468.33,
+        "end": 1492.54,
+        "text": "Thank you, all the three explanations was so beautiful, and your works are really mesmerizing. Now let me, go ahead and, now let me welcome Group 3. I invite Keosha Saha and Preya Talati to present their collaborative and individual artwork.",
+        "para_starts": [
+          1468.33
+        ],
+        "sentence_times": [
+          [
+            1468.33,
+            1477.65,
+            1485.5
+          ]
+        ]
+      },
+      {
+        "speaker": "Keosha Saha",
+        "start": 1496.77,
+        "end": 1546.72,
+        "text": "Hello, my name is Keosha, I'm from Calcutta International School. It's nice to see so many of my friends here. Actually, this piece, I had made it. Like, right after my vacation, like, to the hills. We had gone to a really nice location. The only thing I really regret about this is that I didn't have a lot more time to spend to texture it. I really wanted to go for the same theme for all three of my works, to go in this more comic style. And Preya managed and, like, added the figure, and made the bows a lot more dynamic and expressive. I really liked that.\n\nBecause I was, like, very confused on how I could pause it so that she would, like. So I'm glad she added that. Preya? Over to you.",
+        "para_starts": [
+          1496.77,
+          1535.23
+        ],
+        "sentence_times": [
+          [
+            1496.77,
+            1500.69,
+            1503.64,
+            1508.36,
+            1513.38,
+            1515.76,
+            1522.1,
+            1528.2,
+            1534.05
+          ],
+          [
+            1535.23,
+            1540.44,
+            1543.82,
+            1545.65
+          ]
+        ]
+      },
+      {
+        "speaker": "Preya Talati",
+        "start": 1547.3,
+        "end": 1547.96,
+        "text": "Yes.",
+        "para_starts": [
+          1547.3
+        ],
+        "sentence_times": [
+          [
+            1547.3
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1549.27,
+        "end": 1552.09,
+        "text": "Okay, sorry, sorry, sorry. You want to talk?",
+        "para_starts": [
+          1549.27
+        ],
+        "sentence_times": [
+          [
+            1549.27,
+            1551.0
+          ]
+        ]
+      },
+      {
+        "speaker": "Preya Talati",
+        "start": 1553.35,
+        "end": 1580.26,
+        "text": "Yeah, so I added the girl, because, like, she already gave me the map, so it was really easy for me to add the girl. And plus, I really like the texture she has used in the bushes, and all the things she has done with such delicacy and efforts. It makes the painting look really cool without, like, any… like, expensive things, like, it makes the painting look… cool, so I really liked it.",
+        "para_starts": [
+          1553.35
+        ],
+        "sentence_times": [
+          [
+            1553.35,
+            1561.09,
+            1569.59,
+            1574.91,
+            1578.49
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1581.82,
+        "end": 1583.05,
+        "text": "Those nice…",
+        "para_starts": [
+          1581.82
+        ],
+        "sentence_times": [
+          [
+            1581.82
+          ]
+        ]
+      },
+      {
+        "speaker": "Keosha Saha",
+        "start": 1585.87,
+        "end": 1647.63,
+        "text": "This, for my individual piece, I had actually, like, wanted to relax and, like, chill, and the best place that I regularly go to is a cafe called Etle, so we get these really sweet, nice treats over there. And so I had been making this, after me… like, me, Prajukta, we were actually on the same design team for one of our events at school, so I was really stressed, so this drawing exercise allowed me to really let loose. So… it was nice to do it. And I also tried to keep the comic theme going, as you can see, like.\n\nReally get the… Sketchy feeling of it, like, conveyed in all three pieces. I like the textures I did here, but I do think, like, looking back on it a bit, like, half a year later, I think I could have done a bit better with the colors. Like, I could have unified it a bit more. That's it.",
+        "para_starts": [
+          1585.87,
+          1625.36
+        ],
+        "sentence_times": [
+          [
+            1585.87,
+            1602.51,
+            1607.11,
+            1618.1,
+            1619.62,
+            1620.96
+          ],
+          [
+            1625.36,
+            1627.35,
+            1631.13,
+            1643.06,
+            1646.6
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1648.57,
+        "end": 1671.94,
+        "text": "Thank you. Thank you for all the detailed explanation. Now, we will proceed to… our last group, group number 4, I invite Prajukta, Mahapatra, and Bhrigu Bhattacharya to share their artworks view. Both of you are there?",
+        "para_starts": [
+          1648.57
+        ],
+        "sentence_times": [
+          [
+            1648.57,
+            1649.21,
+            1652.58,
+            1658.88,
+            1669.82
+          ]
+        ]
+      },
+      {
+        "speaker": "Bhrigu Bhattacharya",
+        "start": 1674.19,
+        "end": 1674.94,
+        "text": "Yes, ma'am.",
+        "para_starts": [
+          1674.19
+        ],
+        "sentence_times": [
+          [
+            1674.19
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1676.22,
+        "end": 1681.54,
+        "text": "Oh, one minute. One minute, one minute, I think…",
+        "para_starts": [
+          1676.22
+        ],
+        "sentence_times": [
+          [
+            1676.22,
+            1678.67
+          ]
+        ]
+      },
+      {
+        "speaker": "Keosha Saha",
+        "start": 1683.64,
+        "end": 1685.44,
+        "text": "Our second piece…",
+        "para_starts": [
+          1683.64
+        ],
+        "sentence_times": [
+          [
+            1683.64
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1686.8,
+        "end": 1721.84,
+        "text": "I think I did something. I skipped one of them a lot. But… Okay, please, use… proceed, I will just… Take the next one.\n\nPrajukta? Is there?\n\nSorry, Preya, so I'm very sorry I forgot to take your… Yeah, please. Preya?",
+        "para_starts": [
+          1686.8,
+          1706.43,
+          1712.68
+        ],
+        "sentence_times": [
+          [
+            1686.8,
+            1690.98,
+            1694.02,
+            1694.7,
+            1697.29,
+            1700.29
+          ],
+          [
+            1706.43,
+            1707.73
+          ],
+          [
+            1712.68,
+            1719.27,
+            1721.16
+          ]
+        ]
+      },
+      {
+        "speaker": "Preya Talati",
+        "start": 1722.01,
+        "end": 1769.84,
+        "text": "Yes, ma'am. Yeah, so, hello everyone. No, no, ma'am, it's fine. Hello everyone, my name is Preya Talati, I am from Ahmedabad, and I'm really grateful to be a part of this exhibition, and I, in this painting. I wanted to show the vibrant colors of the sunset. I am someone who enjoys expressing my thoughts and emotions through art, and I believe that sometimes even the simplest moments can become the best, best day of your life, and… The theme I've worked on this is my best day, and for me, a best day does not necessarily involve going out or having a grand celebration. It also simply means that when I can feel peaceful at my house, and I can see the sunset.",
+        "para_starts": [
+          1722.01
+        ],
+        "sentence_times": [
+          [
+            1722.01,
+            1722.84,
+            1724.63,
+            1726.42,
+            1736.44,
+            1739.91,
+            1751.96,
+            1762.86
+          ]
+        ]
+      },
+      {
+        "speaker": "Keosha Saha",
+        "start": 1774.09,
+        "end": 1826.98,
+        "text": "For this piece, I also tried to work and develop, like, what was done in Preya's composition, because she really had a striking balance between the sunset and the ocean, so I wanted to keep that equivalence while also adding my own touch, The thing is that I also grew up… when I was very young, I used to live in Indonesia, so I used to see a lot of ocean scenes, so Preya's artwork really spoke to me. So I tried to convey, like, an abstract, more comic style.\n\nAnd I tried to make it… A lot more, like, abstract and geometrical, because, like, she had kept the lines, so I wanted to evolve them into, sort of, like, irregular, these polygons. And, like, irregular shapes. And make it a lot more, like… like, a lot more, like, expressive and dynamic.\n\nThat's it.",
+        "para_starts": [
+          1774.09,
+          1802.27,
+          1825.86
+        ],
+        "sentence_times": [
+          [
+            1774.09,
+            1791.04,
+            1798.71
+          ],
+          [
+            1802.27,
+            1803.97,
+            1813.51,
+            1816.26,
+            1819.86
+          ],
+          [
+            1825.86
+          ]
+        ]
+      },
+      {
+        "speaker": "Preya Talati",
+        "start": 1830.02,
+        "end": 1870.96,
+        "text": "Yes, so, for this painting. I imagined a peaceful morning, or else evening, afternoon at my home, where I sit near my window with my Chai and with my journal. And after a very, like, long day in school. The best day of my… best part of my day is just sitting near the sunset and having a cup of chai, so that makes me really… and also, I wanted to show something as simple as sitting by a window, watching the world outside, feeling the sunlight, and writing a journal can become a very beautiful experience, and can also make us feel very peaceful and calm.",
+        "para_starts": [
+          1830.02
+        ],
+        "sentence_times": [
+          [
+            1830.02,
+            1832.76,
+            1843.43,
+            1847.0,
+            1848.4,
+            1855.62
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 1873.08,
+        "end": 1918.15,
+        "text": "Thank you, Preya, for understanding. I missed your work. Now, let me call the group number 4, Prajukta, Mahapatra, and Bhrigu Bhattacharya.\n\nIs, Prajukta there?\n\nSo, Bhrigu, you would like to say something when you received the… this is the first Keisha Prajukta, and how you thought of you, adding and all?",
+        "para_starts": [
+          1873.08,
+          1899.7,
+          1907.92
+        ],
+        "sentence_times": [
+          [
+            1873.08,
+            1877.64,
+            1881.01
+          ],
+          [
+            1899.7
+          ],
+          [
+            1907.92,
+            1912.65
+          ]
+        ]
+      },
+      {
+        "speaker": "Bhrigu Bhattacharya",
+        "start": 1918.63,
+        "end": 2099.69,
+        "text": "Yes, ma'am. So, I will just, speak about my, like, my finished version, and when she comes back, she can say about… Okay. Good morning. Actually, for all of you, it's probably good morning. For me, it's good evening. Good evening, everyone. I'm Bhrigu Bhattacharya. I'm from class 11, and I share in Don Bosco School Park Circus. So, when I had first received the picture, the unfinished version that Prajukta had given me. One of the first challenges that I had faced when making this was actually trying to really understand my partner's artistic direction.\n\nTrying to really, understand the stylized… the stylization that she had used, using a more cel-shaded architecture. And so, instead of just forcing my own style on this, I really tried to use her style, which I was actually quite, unfamiliar with, because I'm not used to using a very cel-shaded style. I'm used to a bit more using watercolor and blended styles. But still, I've tried to do my best here. To restrict myself, I have used Max2Max, 4 distinct tones, that is the highlight, light tone, mid tone, and dark.\n\nAnd I have created a separation between the tones as well, that means I have not blended them in. For the background, if you can see, I have taken photo clippings from real-life images to create a hybrid visualization, which uses the stylized illustration format for the characters, but a bit more realistic icons for the background. That is why I have used very realistic brick wall texture. And I've even used a realistic window frame, which is highlighted so it can properly guide the viewer's eyes.\n\nThen, if you will look inside the… if you will look inside the… yes, ma'am, sorry. If you will look inside the window frame. You will notice that, it's using mainly a lot of cool colors, that is, like, purple, a bit of grayish, blue, and blacks also, whereas the rest of the composition is a lot more warm color tone-based, using a lot of bright red, yellows, and oranges. So, it also is able to create that contrast, and is able to attract the viewer's attention.\n\nI've even added a few pink sparks. Above the girl's head. And, you know, as my art teacher would always say. Try to always do more with less. So, I have tried to not use any speech bubble or thought bubble, but instead trying to use the illustration itself to interpret, or to help the viewer interpret, the emotions or thoughts that are going through the characters' minds at this particular moment. Thank.",
+        "para_starts": [
+          1918.63,
+          1961.58,
+          1999.45,
+          2038.91,
+          2071.98
+        ],
+        "sentence_times": [
+          [
+            1918.63,
+            1919.42,
+            1926.58,
+            1927.62,
+            1928.49,
+            1931.85,
+            1933.53,
+            1935.02,
+            1936.58,
+            1941.33,
+            1949.92
+          ],
+          [
+            1961.58,
+            1965.14,
+            1971.27,
+            1984.3,
+            1988.71,
+            1991.66
+          ],
+          [
+            1999.45,
+            2006.35,
+            2026.06,
+            2030.49
+          ],
+          [
+            2038.91,
+            2042.81,
+            2044.62,
+            2045.8,
+            2048.42,
+            2066.36
+          ],
+          [
+            2071.98,
+            2074.75,
+            2076.45,
+            2080.2,
+            2082.26,
+            2099.11
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2101.06,
+        "end": 2107.35,
+        "text": "Great. Thank you. This is, a project that's individual work.",
+        "para_starts": [
+          2101.06
+        ],
+        "sentence_times": [
+          [
+            2101.06,
+            2102.1,
+            2103.47
+          ]
+        ]
+      },
+      {
+        "speaker": "Prajukta Mahapatra GM",
+        "start": 2108.11,
+        "end": 2109.22,
+        "text": "Yes, hello?",
+        "para_starts": [
+          2108.11
+        ],
+        "sentence_times": [
+          [
+            2108.11
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2109.65,
+        "end": 2111.7,
+        "text": "Yeah, are you there? Oh.",
+        "para_starts": [
+          2109.65
+        ],
+        "sentence_times": [
+          [
+            2109.65,
+            2111.44
+          ]
+        ]
+      },
+      {
+        "speaker": "Prajukta Mahapatra GM",
+        "start": 2111.94,
+        "end": 2233.31,
+        "text": "Yeah, I'm really sorry about that. I'm Prajukta, I'm from Calcutta International School, I'm from 12… I'm in 12th grade, and I study IB Visual Arts. So, this, I notice people define the best day, like, really easily. Like, it's one single day. I actually wanted to broaden that perspective. According to me. It's not really one day, it's many, because we just, basically slap a label on a good day, and those are the days that actually make life meaningful. So, for my artwork, I set it in… Library of albums, each one as a best day. So, if you look at the artwork on the side in, like.\n\nAnd the… so, it's set in a library, and the perspective is a top-down perspective, where we see a child going through an album, a photo album, with the best days, and she has more next to her, as if she's going to add more. And the whole shelves of the library are full of such picture books, and there are a few empty places as well. Because there are more, best days to come. That was my impression on the, topic that was given to me, the best day.\n\nAnd I wanted to use the lighting and the digital artwork to complement my idea, so I, went with a warm glow… glowing light, so it felt more comforting. And I left the shelves half-full on purpose because it means there are more best days still to come. Yeah, that's it.",
+        "para_starts": [
+          2111.94,
+          2165.92,
+          2205.57
+        ],
+        "sentence_times": [
+          [
+            2111.94,
+            2114.65,
+            2119.85,
+            2124.13,
+            2131.52,
+            2136.58,
+            2139.8,
+            2141.84,
+            2153.74,
+            2156.57,
+            2160.67
+          ],
+          [
+            2165.92,
+            2167.38,
+            2183.46,
+            2191.98,
+            2196.78
+          ],
+          [
+            2205.57,
+            2217.98,
+            2221.4,
+            2231.95
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2237.93,
+        "end": 2238.48,
+        "text": "Bhrigu?",
+        "para_starts": [
+          2237.93
+        ],
+        "sentence_times": [
+          [
+            2237.93
+          ]
+        ]
+      },
+      {
+        "speaker": "Bhrigu Bhattacharya",
+        "start": 2239.01,
+        "end": 2385.32,
+        "text": "Yes, ma'am. So, this is the art piece that I had, conceptualized, and that was finished by Prajukta in the end. So, in this, I basically am trying to tell a story through my artwork. And in this case, the story, I guess I'm trying to interpret is, it's this person who lives in this really… Dystopian and rundown world that is, filled with gray pipes and industrial pipes and pollution, and it's really dark and grim environment. And it seems like one day he comes across these goggles that just allow him to look through it and just see this whole other world that he could have probably lived in. It's filled with green pastures and wooden sheds and etc. And it almost is not rather reimagining the scene, but as we see, the landscape almost continues, so it almost converts everything it sees into a better and more eco-friendly environment.\n\nAnd this is a deliberate juxtaposition that I have tried to do, and trying to bring the contrast between these two environments that we can see. And this illustration also has an underlying message that is basically, again, referencing to climate change and how we treat our environment, and what impacts this can have on us and our society as a whole. But just a few things that I would like to see on the finishing done by Prajukta. I think that she's done a really good job. She's able to have some really subtle coloring that she's done, and still she's able to bring out the stark contrast between the two environments.\n\nAnd one more thing, I would just like to point out a few minute details that might go unnoticed, but it's really what brings this whole composition together. It's that if you notice in the top right corner, there are some sun rays falling down, and those actually go through into the goggles as well. And it almost shows that it doesn't really imagine its own landscape, but rather continues it. And sort of, like, converts everything into what could have… what it could have been. Yeah, thank you.",
+        "para_starts": [
+          2239.01,
+          2306.78,
+          2353.05
+        ],
+        "sentence_times": [
+          [
+            2239.01,
+            2242.06,
+            2250.75,
+            2255.43,
+            2262.55,
+            2272.6,
+            2285.25
+          ],
+          [
+            2306.78,
+            2318.19,
+            2334.9,
+            2340.34,
+            2343.2
+          ],
+          [
+            2353.05,
+            2362.52,
+            2371.17,
+            2378.6,
+            2382.62,
+            2384.27
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2394.98,
+        "end": 2400.0,
+        "text": "This is Bhrigu's, this is your individual work, right?",
+        "para_starts": [
+          2394.98
+        ],
+        "sentence_times": [
+          [
+            2394.98
+          ]
+        ]
+      },
+      {
+        "speaker": "Bhrigu Bhattacharya",
+        "start": 2401.51,
+        "end": 2568.1,
+        "text": "Yes, ma'am. So, this piece, depicts a sadhu. And in keeping with the theme of the best day, this is his best day, which is the day that he attains moksha. And moksha in Hindu philosophy and in religion, it is depicted as to gain liberation from the endless cycle of birth, death, and then rebirth again. And it's… in Hindu philosophy, it is what is called samsara. It is the destination that most sadhus work towards in their whole life, which is a very beautiful paradox in itself, because moksha is a freedom from time itself. So, in the way, his best day is the day he stops counting his days on this earth.\n\nNow, a few details that I would like to point out about this illustration as well. If you look at this sadhu, he's, like, he's barely dressed, he doesn't have many clothes, his beard is unkempt, his body is covered with ash. Now, sadhus in Hindu philosophy, they try to let go of all materialistic things. They step away from wealth, status, and all such things. And the ash that he has on his body is actually the ash that comes from burnt cow dung.\n\nWhich is actually, he's trying to imitate Lord Shiva, who is also traditionally imagined as having ash-white skin. You can see he's smoking what's called a Chilam in Hindi, or in English, I guess you would call it pot. This too has a significance in Hindu culture. Essentially, this is a sacrament that is offered to Shiva with the call Bam Bhole, and it is used to quiet the mind during any spiritual or ritual practices. Looking at the background, the bright colors are meant to show the world through the Sadhu's own eyes, and how he perceives life in this heightened sense of mind.\n\nThis also connects to maya, which is the veil of illusion, and makes the world of forms, desires, and identity seem final. It shows colors and all of these vibrant shapes all mesh together into one. Something so uncontrollable by human nature. But yet, it creates something so beautiful. And it genuinely shows us how there is perfection in imperfection. Next, notice the eye in the top right of the image. Sorry, I didn't…",
+        "para_starts": [
+          2401.51,
+          2455.23,
+          2490.2,
+          2532.08
+        ],
+        "sentence_times": [
+          [
+            2401.51,
+            2403.7,
+            2407.52,
+            2417.71,
+            2430.61,
+            2431.26,
+            2434.75,
+            2448.02
+          ],
+          [
+            2455.23,
+            2461.58,
+            2473.03,
+            2478.66,
+            2482.91
+          ],
+          [
+            2490.2,
+            2499.72,
+            2506.36,
+            2510.38,
+            2521.4
+          ],
+          [
+            2532.08,
+            2541.24,
+            2547.56,
+            2551.62,
+            2555.18,
+            2560.89,
+            2567.18
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2568.93,
+        "end": 2572.51,
+        "text": "Sorry, sorry. You have to finish now, huh?",
+        "para_starts": [
+          2568.93
+        ],
+        "sentence_times": [
+          [
+            2568.93,
+            2570.12
+          ]
+        ]
+      },
+      {
+        "speaker": "Bhrigu Bhattacharya",
+        "start": 2573.32,
+        "end": 2603.49,
+        "text": "Yes, ma'am, I'll just wrap up quick. The eye in the top corner can be depicted as the third eye of Lord Shiva. Also known as the All-Seeing Third Eye. And, essentially, this piece tries to bring together many themes of modernism with the wires on the sadhu's head, materialistic wealth, etc. And also living a very noble lifestyle, away from all of these things, and trying to just get away from our modern attachments. Okay, thank you.",
+        "para_starts": [
+          2573.32
+        ],
+        "sentence_times": [
+          [
+            2573.32,
+            2575.58,
+            2580.25,
+            2582.97,
+            2602.43
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2604.98,
+        "end": 2639.34,
+        "text": "Thank you, Bhrigu. I'm so sorry that I have to interrupt in between because of the time, but, I mean, so much detailed work you have done, so much, thought process you have gone through. So now, I'm stopping the sharing, and I would like to invite all of you, all the Salon participants and, artists, to share, any questions or comments. Please feel free to unmute yourself and ask.",
+        "para_starts": [
+          2604.98
+        ],
+        "sentence_times": [
+          [
+            2604.98,
+            2606.33,
+            2618.96,
+            2636.5
+          ]
+        ]
+      },
+      {
+        "speaker": "Colin Goldberg",
+        "start": 2653.55,
+        "end": 2708.8,
+        "text": "I just want to say, I'm really impressed with the quality of work, the level of work, from these students, and I think it's also interesting how A lot of it, in fact, I think the majority of it really has a very handmade feeling to it, that… you know, speaks to, traditional media, like drawing, you know, especially some of the initial work that I saw, with pencil drawings and things like that. It's nice to see work that's done by hand, but also digital work that doesn't really have a digital aesthetic to it, in terms of a stereotypical digital aesthetic to it, and feels a lot more like traditional media. So, very, you know, impressed with the level of skill and draftsmanship in this work. So, kudos to you guys, and thanks, Malavika, for organizing.",
+        "para_starts": [
+          2653.55
+        ],
+        "sentence_times": [
+          [
+            2653.55,
+            2672.82,
+            2684.58,
+            2699.35,
+            2704.92
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2714.42,
+        "end": 2731.0,
+        "text": "Okay, thank you, Colin, and, thank you for all the comments in the chat box. I'm sure they… they will get encouraged. Vish Yeah, please…",
+        "para_starts": [
+          2714.42
+        ],
+        "sentence_times": [
+          [
+            2714.42,
+            2722.92,
+            2724.48,
+            2728.72
+          ]
+        ]
+      },
+      {
+        "speaker": "Roz Dimon",
+        "start": 2731.62,
+        "end": 2807.48,
+        "text": "Roz. I wrote this in the chat. I was very impressed with, how the students spoke about their work. And like I said in the chat, you always want an artwork to live on its own without explanation, but it really is helpful to hear the thoughts of the artist. And I thought for such a young age, these artists, I felt you really… when I made my comment, I wasn't talking to any one person. I think overall, the way that you presented your work and spoke about it was really compelling, and I was very impressed with your concepts in the work.\n\nPersonally, I kind of like seeing the digital, like, why do you use one medium over another? So, my comment might be a little different than Colin's. I kind of like, seeing… Digital is part of our world, and I don't know, I like seeing the marks that digital make that is… that are different than traditional media, but we all have different opinions about these things, but that's just my own. I like seeing the pieces, particularly, that kind of went beyond the… how can I say it? Illustrative, even though I really admire drawing and painting in the way that I think Colin's talking about. So… and thank you all, really. Thank you so much.",
+        "para_starts": [
+          2731.62,
+          2769.95
+        ],
+        "sentence_times": [
+          [
+            2731.62,
+            2732.12,
+            2734.71,
+            2741.7,
+            2750.61,
+            2755.29,
+            2759.31
+          ],
+          [
+            2769.95,
+            2775.96,
+            2779.64,
+            2781.18,
+            2786.49,
+            2793.02,
+            2796.78,
+            2797.87,
+            2804.52,
+            2804.76,
+            2806.39
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2810.94,
+        "end": 2876.05,
+        "text": "Thanks, Roz. Maybe the, our young artist will leave, so please don't mind, because they have the… have school tomorrow. So, let me, go ahead with the others, and thank you, all our young artists, for sharing your wonderful work with us. Now let me move on to the presentation of our professional artists. Their practice explores digital technologies. New media and different creative approaches, expanding the possibility of contemporary art in India.\n\nOur first Indian artist is, Sudipta Modi. She is joining from London, UK. Sudipta? Over to you. I think it's better you describe about yourselves.\n\nSudipta.",
+        "para_starts": [
+          2810.94,
+          2848.95,
+          2874.96
+        ],
+        "sentence_times": [
+          [
+            2810.94,
+            2812.0,
+            2819.14,
+            2820.85,
+            2830.77,
+            2837.03,
+            2841.32
+          ],
+          [
+            2848.95,
+            2853.76,
+            2857.38,
+            2860.12,
+            2861.03
+          ],
+          [
+            2874.96
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 2876.05,
+        "end": 2877.47,
+        "text": "Hello,",
+        "para_starts": [
+          2876.05
+        ],
+        "sentence_times": [
+          [
+            2876.05
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 2877.47,
+        "end": 2877.99,
+        "text": "Yeah.",
+        "para_starts": [
+          2877.47
+        ],
+        "sentence_times": [
+          [
+            2877.47
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 2879.65,
+        "end": 3424.83,
+        "text": "Hello, everyone. Hi, I am Sudipta. I divide my time between India and UK. In India, I'm based in, Calcutta, Kolkata, sorry, it's an old term, which comes always, and, Bangalore. And here, I'm based in, London, so I divide my time, I go a few months in there, and come back here, and I teach, in between, The, higher education and, Loss of, done lots of facilitation, teaching from long time, teaching art from a really long time. Now, I want to present my recent work, the series I'm making on, which is, just let me share the screen… hmm.\n\nYeah.\n\nRight, so this is… I am sharing one of my… where I have started to work with technology, and this is… I would share one of my catalogue of old, solo exhibition, which I did in India. That was presented, and it was… I tried to bring a lot of technological idea into traditional painting. So these paintings are mixed media work. And this mixed media work I did, to explore the, satellite. Visual noise, that visual noise aesthetics, play with the psychological, landscape of human being. So because we all, you know, increasingly connecting with the technology, living with that, and that was my first attempt to use technology in the traditional art in painting. So you see that the stripes are significant of that, and here you can see that hang on, I just need to move it there.\n\nYou can see this, work, and I have been very intrigued to work with the psychoanalysis quite a long time now, and this is, as well, this is about the question about outer world and inner… inner world, and how the psychological, Techno… or technologic interfering with that. So these are more abstract figurative, and these all… all of the paintings were collected. It's a… Worked with texture, worked with… figure drawings and architectural references. This has been, doing quite a… I did, at that time, probably, like, 25 pieces of artwork. And then I used… quickly, I'm going through, there's a time and space, which is metaphysics.\n\nAnd, as well, this is how… I can see that the traditions of India, which is, sort of interfering with the new modernity, and what remains, and how it sort of blurs the boundary between these two traditions. And this was, as well, this was kind of like the… the ideas of the terror images. It appears often in the, media, visual media, so this was all done. And… the installation I did at that time Using the, kinetic laser, lights. And while it has been kind of significant in my work as a sort of interconnectedness and modernity, which is sort of, used as a sedations of human nerve, and… human body.\n\nThe surface, outer skins, all kind of things. And that was my first attempt to work with technology. Before, I was working with very much gender-based paintings. And… but this was in Nurture, and I started to work with these ideas on 2000… 2008, 9, this kind of time, and nurturing that, how I could bring that… these ideas into my art. And, during this time, I did lots of work, about, painting portraiture, human portraiture. And that was my artwork.\n\nEvolved from that. And I would like to show you some clips from that, and it's also sort of coming different imagery. So these are the ideas when I was… although I was teaching, teaching for animation, teaching drawings for animation that time, and my school. Regularly working with digital ideas, but not exactly putting directly into digital painting, or rather, I would use that these are the ideas of the new media. Yeah, and then this one, interactive installation, at that time, and it went very popular.\n\nIn the gallery. I would like to share now how I arrived from that. Just a quick… give me one second….\n\nI'm just trying to bring the, file out. I don't know why it's got stuck, because of the….\n\nRight, I just need to share that, yes.\n\nNow, I'm sharing that another art piece, which was, about, installation, and that installation was about… The idea of a subject, theater subject, of an Indian epic called Mahabharata. And at that time, I did the work, installation, to represent the installation. And that has been quite, well received in a quite famous, art show. These are all exhibited and represented in the gallery. And it was called… Intervening the installation through performance.\n\nAnd from that time, I try to bridge the idea about technology and human interference, how we are interfering, how from the traditions and the modernity blurring our life. Next art project, I would go to, my, photo series I did. And that photo series is, one of the kind of, like, I have… when I have created, I had no idea that it will be extremely popular. And I… when I created, it was… it was a… from my travel experience. And that travel experience while I was traveling in the, between Alsace Mountain Range in Europe.\n\nAnd that time, I come across a Nazi camp, Memorial? And that time, I really… it was quite haunting to me, because, you know, the outer… the area was so vividly beautiful, and it was autumn time, and it has this beautiful… beautiful landscape, I mean, breathtaking landscape.",
+        "para_starts": [
+          2879.65,
+          2943.09,
+          2956.18,
+          3033.63,
+          3090.88,
+          3154.94,
+          3196.14,
+          3242.29,
+          3277.42,
+          3293.38,
+          3301.64,
+          3349.67,
+          3400.07
+        ],
+        "sentence_times": [
+          [
+            2879.65,
+            2881.88,
+            2884.24,
+            2889.53,
+            2900.49,
+            2930.12,
+            2941.7
+          ],
+          [
+            2943.09
+          ],
+          [
+            2956.18,
+            2957.84,
+            2959.93,
+            2965.09,
+            2973.65,
+            2976.57,
+            2983.43,
+            2990.43,
+            2997.74,
+            3008.98,
+            3024.14
+          ],
+          [
+            3033.63,
+            3050.83,
+            3054.88,
+            3058.03,
+            3062.5,
+            3065.89,
+            3066.65,
+            3070.08,
+            3074.83,
+            3077.81,
+            3083.88,
+            3085.08
+          ],
+          [
+            3090.88,
+            3095.27,
+            3112.54,
+            3116.72,
+            3119.39,
+            3125.73,
+            3126.44,
+            3136.71,
+            3152.64
+          ],
+          [
+            3154.94,
+            3158.03,
+            3161.72,
+            3166.04,
+            3166.54,
+            3173.87,
+            3181.1,
+            3183.95,
+            3192.16
+          ],
+          [
+            3196.14,
+            3198.69,
+            3206.77,
+            3209.67,
+            3217.82,
+            3232.15
+          ],
+          [
+            3242.29,
+            3244.21,
+            3250.41,
+            3252.11
+          ],
+          [
+            3277.42,
+            3280.22
+          ],
+          [
+            3293.38
+          ],
+          [
+            3301.64,
+            3311.5,
+            3318.88,
+            3326.6,
+            3334.29,
+            3340.54,
+            3342.94
+          ],
+          [
+            3349.67,
+            3365.74,
+            3373.84,
+            3378.34,
+            3384.35,
+            3385.08,
+            3387.57,
+            3388.6,
+            3392.01
+          ],
+          [
+            3400.07,
+            3407.1,
+            3409.21,
+            3414.18,
+            3421.99
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3424.83,
+        "end": 3427.46,
+        "text": "One minute, Maura, Sudipta, please.",
+        "para_starts": [
+          3424.83
+        ],
+        "sentence_times": [
+          [
+            3424.83
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 3427.46,
+        "end": 3428.24,
+        "text": "Sorry?",
+        "para_starts": [
+          3427.46
+        ],
+        "sentence_times": [
+          [
+            3427.46
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3428.52,
+        "end": 3430.2,
+        "text": "Please wrap up with one.",
+        "para_starts": [
+          3428.52
+        ],
+        "sentence_times": [
+          [
+            3428.52
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 3431.24,
+        "end": 3432.42,
+        "text": "I'm good.",
+        "para_starts": [
+          3431.24
+        ],
+        "sentence_times": [
+          [
+            3431.24
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3432.42,
+        "end": 3435.55,
+        "text": "Initiative, because… so that next can present.",
+        "para_starts": [
+          3432.42
+        ],
+        "sentence_times": [
+          [
+            3432.42,
+            3433.85
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 3435.88,
+        "end": 3645.43,
+        "text": "Yes, so that time it, it, it, I responded to that when I found out, quite a lot of, incident, about… which is, I'm not represented in the, kind of, like, the memo… as a memorial form, and, for instance, the… one of the tragedy, Bhopal gas tragedy, and one… another one is the Vietnam War. There's a series of things, and which has not represented, not told, not documented what happened to those, victims. It was… lots of thoughts just came in my mind. So when I started doing that, and I came across one really iconic photograph. Of course, it's forgotten now, but that… once it was really, really powerful and, you know, so, that encounter emerged from that, my art piece, although this art piece, I didn't want to use that for… represent all those… the visual traumatic memory, rather than I would represent it to my reflections.\n\nYeah, and that is, extend… I'm extending now in my new art piece. Which is… I would… I have named that Immersive Adventures, and that is… I'm… Representing the idea of the interconnectedness, crossing the geographical borders, using that satellite navigation systems, bringing lots of ideas into it. And at the same time, I'm… thinking that in the idea of. The rise of the AI, where actually the first time we can… we see that the… where the human, creativity, or the human authorities, under the challenge, you know, that's quite haunted again. So I started responding to that, and but I had long-time idea about that, that how I could bring that idea. These are the digital artwork.\n\nBut that digital, too, I'm kind of returning to analog, so these are the pieces of digital collage, digital photograph. And it's a lengthy process to re-edit, edit, collage, compose. Again, color balance, color, you know, it's… it took me probably 3 years to do that, and it's under the process because I'm just applying realism to it. So, these are the digital work. It's a combination about the digital technology and the human approach. I… that's, my present work.\n\nAnd, yeah, that's what it is. It's exhibiting now worldwide, so it's very well received, and I hope it will… allow people to think about that, how we could use technology, and how we could sustain our… Society, our individual authority in creation. All kinds of things. Thank you very much.",
+        "para_starts": [
+          3435.88,
+          3512.91,
+          3580.48,
+          3619.3
+        ],
+        "sentence_times": [
+          [
+            3435.88,
+            3448.12,
+            3457.77,
+            3461.84,
+            3465.37,
+            3467.67,
+            3476.1,
+            3476.68,
+            3479.93,
+            3486.29,
+            3489.49,
+            3504.05,
+            3505.83
+          ],
+          [
+            3512.91,
+            3516.42,
+            3522.02,
+            3523.26,
+            3524.36,
+            3530.9,
+            3532.58,
+            3544.32,
+            3546.91,
+            3552.65,
+            3556.85,
+            3558.07,
+            3569.82,
+            3578.1
+          ],
+          [
+            3580.48,
+            3590.31,
+            3596.88,
+            3601.39,
+            3609.21,
+            3611.53,
+            3616.74,
+            3616.96
+          ],
+          [
+            3619.3,
+            3622.29,
+            3630.4,
+            3638.0,
+            3642.9,
+            3644.2
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3652.68,
+        "end": 3662.79,
+        "text": "Thank you, Sudipta, for sharing your work with us. And, now, Gopakumar, are you there?",
+        "para_starts": [
+          3652.68
+        ],
+        "sentence_times": [
+          [
+            3652.68,
+            3657.15
+          ]
+        ]
+      },
+      {
+        "speaker": "Sudipta Modi",
+        "start": 3665.3,
+        "end": 3666.56,
+        "text": "I've been to Caps?",
+        "para_starts": [
+          3665.3
+        ],
+        "sentence_times": [
+          [
+            3665.3
+          ]
+        ]
+      },
+      {
+        "speaker": "R. Gopakumar",
+        "start": 3667.24,
+        "end": 3668.04,
+        "text": "Yes.",
+        "para_starts": [
+          3667.24
+        ],
+        "sentence_times": [
+          [
+            3667.24
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3668.63,
+        "end": 3682.08,
+        "text": "You, share your work. So I, moving to our next artist, R. Gopakumar, who is joining from Bahrain. Please, proceed. Gopakumar.",
+        "para_starts": [
+          3668.63
+        ],
+        "sentence_times": [
+          [
+            3668.63,
+            3670.7,
+            3674.09,
+            3678.73,
+            3681.47
+          ]
+        ]
+      },
+      {
+        "speaker": "R. Gopakumar",
+        "start": 3682.08,
+        "end": 3715.48,
+        "text": "Okay. I'll start with my work. I'll stereo.\n\nAre you seeing?",
+        "para_starts": [
+          3682.08,
+          3714.36
+        ],
+        "sentence_times": [
+          [
+            3682.08,
+            3685.61,
+            3688.27
+          ],
+          [
+            3714.36
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 3716.87,
+        "end": 3717.56,
+        "text": "Yes.",
+        "para_starts": [
+          3716.87
+        ],
+        "sentence_times": [
+          [
+            3716.87
+          ]
+        ]
+      },
+      {
+        "speaker": "R. Gopakumar",
+        "start": 3722.88,
+        "end": 4116.18,
+        "text": "I'm R. Gopakumar, an artist from Kerala, India, currently based in Bahrain, with a foundation in traditional fine arts. My approach to art has evolved through contemporary art and digital technology, expanding my exploration of movement, time, and energy beyond the traditional canvas. Today, I would like to introduce three important bodies of work that represent different dimensions of my artistic practice. The Wild Awakening series. The Wild Awakening series explores the connection between nature, consciousness, and technology, inspiring environmental awareness and a deeper connection with our planet.\n\nThe next… Horse runs….\n\nBlending artistic imagination with the technology.\n\nMy next project is the Walk Series. The Walk series explores Mahatma Gandhi's philosophy, simplicity, and human values through digital arts. Connecting heritage with the contemporary expression, and reflecting on freedom. Identity and social consciousness.\n\nThank you.",
+        "para_starts": [
+          3722.88,
+          3926.53,
+          3940.3,
+          3997.81,
+          4115.19
+        ],
+        "sentence_times": [
+          [
+            3722.88,
+            3723.34,
+            3730.86,
+            3742.52,
+            3754.83,
+            3757.08
+          ],
+          [
+            3926.53,
+            3927.96
+          ],
+          [
+            3940.3
+          ],
+          [
+            3997.81,
+            4000.28,
+            4007.6,
+            4012.69
+          ],
+          [
+            4115.19
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4122.66,
+        "end": 4211.79,
+        "text": "Thank you, Gopakumar. Thank you. For sharing your work. Now, Pallavi was supposed to show her work. But she is not joined because she's having, throat infection and fever. But she has sent, PPT of her work. So, I'll show that.\n\nIs it visible?",
+        "para_starts": [
+          4122.66,
+          4209.75
+        ],
+        "sentence_times": [
+          [
+            4122.66,
+            4124.56,
+            4125.58,
+            4128.12,
+            4133.54,
+            4142.28,
+            4147.27
+          ],
+          [
+            4209.75
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4219.55,
+        "end": 4220.29,
+        "text": "Yes, it is.",
+        "para_starts": [
+          4219.55
+        ],
+        "sentence_times": [
+          [
+            4219.55
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4221.13,
+        "end": 4439.83,
+        "text": "Okay, so on behalf of her, I'm reading the text. Hello, everyone. I am Pallavi Subhash from Mumbai, India. Initially, I begin exploring the digital space by experimenting with photography and various software programs. Such as Photoscape, Photoshop, Uraltra, etc, to transform and enhance my existing handmade artworks. Later this year, I also started exploring ChatGPT? The work presented here are a fusion of handcrafted techniques and digital process, bringing together the tactile quality of handmade art and versatility of digital creativity.\n\nSo, I'm just proceeding to the next.\n\nShe's basically a textile designer and fashion designer, and later on, she started doing this work.\n\nThis… what she mentioned is explored different… photography, and later on she converted even into, embroideries also.\n\nAnna, thank you.\n\nShe has mentioned for me, that is what Techspressionism is about, the beautiful intersection of technology, creativity, and artistic expressions. It is about allowing an idea to evolve From scratch, exploring its possibility through digital means, and translating it into tangible form of expression. Most importantly, it is about discovering how technology can open up new creativity, creative possibilities, and help transform an unexpected moment of inspiration into something meaningful and visually engaging. Thank you. Now, after Pallavi, I would like to invite Malcolm Fernandes. Malcolm Fernandes is a designer and multidisciplinary artist based in Bangalore. Malcolm, are you… Yeah.",
+        "para_starts": [
+          4221.13,
+          4274.94,
+          4281.59,
+          4333.21,
+          4366.31,
+          4372.42
+        ],
+        "sentence_times": [
+          [
+            4221.13,
+            4225.29,
+            4226.74,
+            4230.22,
+            4239.84,
+            4249.28,
+            4258.66
+          ],
+          [
+            4274.94
+          ],
+          [
+            4281.59
+          ],
+          [
+            4333.21,
+            4333.67,
+            4337.09
+          ],
+          [
+            4366.31
+          ],
+          [
+            4372.42,
+            4383.64,
+            4397.39,
+            4418.09,
+            4421.84,
+            4430.98,
+            4437.87,
+            4439.4
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4440.03,
+        "end": 4440.44,
+        "text": "I'm here.",
+        "para_starts": [
+          4440.03
+        ],
+        "sentence_times": [
+          [
+            4440.03
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4441.16,
+        "end": 4443.34,
+        "text": "Yeah. Thank you, Malcolm.",
+        "para_starts": [
+          4441.16
+        ],
+        "sentence_times": [
+          [
+            4441.16,
+            4442.14
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4446.25,
+        "end": 4450.73,
+        "text": "Do you have the present… could you share the presentation, from your system, Malavika?",
+        "para_starts": [
+          4446.25
+        ],
+        "sentence_times": [
+          [
+            4446.25,
+            4447.55
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4450.73,
+        "end": 4453.07,
+        "text": "One second, please.",
+        "para_starts": [
+          4450.73
+        ],
+        "sentence_times": [
+          [
+            4450.73
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4453.99,
+        "end": 4454.6,
+        "text": "Sure.",
+        "para_starts": [
+          4453.99
+        ],
+        "sentence_times": [
+          [
+            4453.99
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4471.5,
+        "end": 4473.25,
+        "text": "Is it visible, Malcolm?",
+        "para_starts": [
+          4471.5
+        ],
+        "sentence_times": [
+          [
+            4471.5
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4474.18,
+        "end": 4475.72,
+        "text": "Yes, it is.",
+        "para_starts": [
+          4474.18
+        ],
+        "sentence_times": [
+          [
+            4474.18
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4476.93,
+        "end": 4482.02,
+        "text": "So, would you like to say something about you, or shall I start playing?",
+        "para_starts": [
+          4476.93
+        ],
+        "sentence_times": [
+          [
+            4476.93
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4482.17,
+        "end": 4488.65,
+        "text": "Actually, you could, you could play it, and I'll give a context after it's done.",
+        "para_starts": [
+          4482.17
+        ],
+        "sentence_times": [
+          [
+            4482.17
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4488.65,
+        "end": 4490.63,
+        "text": "Sure, sure. What?",
+        "para_starts": [
+          4488.65
+        ],
+        "sentence_times": [
+          [
+            4488.65,
+            4490.18
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4490.97,
+        "end": 4494.51,
+        "text": "Pull the volume down. If you can, please.",
+        "para_starts": [
+          4490.97
+        ],
+        "sentence_times": [
+          [
+            4490.97,
+            4493.38
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4494.51,
+        "end": 4495.87,
+        "text": "Yeah, one second, yeah?",
+        "para_starts": [
+          4494.51
+        ],
+        "sentence_times": [
+          [
+            4494.51
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4551.0,
+        "end": 4714.74,
+        "text": "Okay. Hi, everybody. My name is, Malcolm Fernandes. Good morning, good evening, good afternoon to everybody. Thank you for having me, Malavika, Colin, and everybody in the Techspressionism team. I am a contemporary artist based in Bangalore. And, essentially, my work, I work primarily in drawing, painting. But besides that, I also work with sound and new media. We… I realize we are running short. I mean, we've actually gone… we've overshot our time limit, so I won't spend a lot of time going through each work.\n\nThe video that you just seen is just a snippet of a larger piece that I had made a couple of years ago. It was displayed in the gallery here to talk about the, well, the issues that we have with our environment, essentially, especially here in Bangalore. The issue of tree cutting. Bangalore is supposed to be, you know, at least it's known, or it was known as the Garden City, and it used to be covered in green, you know, trees all over the city. Today it's a little bit, you know, it's a different story.\n\nSo that work sort of talks to that. Again, I don't want to go into a lot of details. To keep us very short, I work primarily on the themes of ecology, identity, home. And I use a lot of historical references and stuff like that as well in my work, to talk about memory and, time and space and the movement between, you know, all of those. The work you see on your screen right now is, a digital collage that was, I think, from 2018 or 19. Again, it's taken from archival footage of, historically old Bangalore.\n\nYou know, superimposed over each other, you know, multiple images, but with sections superimposed over each other. And, I, you know, I'm naturally drawn to the themes of error and manipulation and fragmentation. And I'm also very fascinated by the relationship between materiality and immateriality. Especially in the context of digital work. Versus and juxtaposed against physical work. Malavika, could you scroll down, please?",
+        "para_starts": [
+          4551.0,
+          4598.02,
+          4634.68,
+          4678.53
+        ],
+        "sentence_times": [
+          [
+            4551.0,
+            4552.11,
+            4553.49,
+            4556.35,
+            4562.05,
+            4568.56,
+            4573.51,
+            4581.62,
+            4587.16,
+            4587.44,
+            4589.67,
+            4591.69
+          ],
+          [
+            4598.02,
+            4607.16,
+            4618.79,
+            4621.05,
+            4630.87
+          ],
+          [
+            4634.68,
+            4637.34,
+            4642.09,
+            4650.25,
+            4663.2,
+            4672.92
+          ],
+          [
+            4678.53,
+            4686.41,
+            4696.67,
+            4704.2,
+            4707.85,
+            4712.15
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 4714.74,
+        "end": 4715.54,
+        "text": "Yasu.",
+        "para_starts": [
+          4714.74
+        ],
+        "sentence_times": [
+          [
+            4714.74
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 4715.88,
+        "end": 5007.13,
+        "text": "Next slide. In that context, what you… the work that you're looking at right now is actually a painting, done in halftone, in that sort of an effect. It's a self-portrait, and it's done on a large, open newspaper. And converted, basically scanned and converted into a GIF image. I do this frequently, where I'm using, you know, paintings and physical traditional media. Translate that into something that's digital and, you know, vice versa as well. In the next image, I think it's an extension of the same series.\n\nAgain, this is a GIF image. Oh. And it's called A Room with a View. Again, it has to deal with, issues of identity and…. Ideas of the self, and dealing with, you know. Life as we know it, I guess. Malavika, could you please go to the next one?\n\nThank you very much. This is one work that, in fact, I worked, I put this together on a show that I did with Malavika. A few years ago, and that was displayed at a gallery in Pondicherry? Let's go to the next slide as well, Malavika. Thank you. Can you play this video? This clip is essentially an art book that I had made. It consists of about 250-odd works put together as, you know, in one series. That was supposed to be a reinterpretation of Dante's Inferno.\n\nAs envisioned by a, you know, speculative machine, in a post-human age. There's a limited edition of about 7 copies that, I gave out. And, I also had… the book itself had an accompanying soundtrack. I'm also, you know, besides the themes of digital and, you know, traditional media, I'm also very drawn to the themes of error and glitch. So you'll probably see a lot of that in the next few slides. Malavika, you could freely scroll to those.\n\nYeah, we could go to the next slide as well, thank you. These are all snippets of artworks from the book. Translated into archival prints and, you know, essentially framed in a context that spoke to… a very… you know. Very colonial theme. So, I'm from Goa, and a lot of Portuguese paintings and illustrations from the Bible and from religion, etc, bear, you know, this type of framing, essentially. So I've sort of… brought that into digital work, into the print world, into, you know, print, and then framed it in these.\n\nDated fashions, basically. Can you scroll to the next one as well, Malavika? Thank you. These two are, again, prints, archival prints of images from the book.\n\nAnd, these are… the last two images are, essentially snippets from, two art installations that I had, set up last year. Again, the focus was to bring digital and physical, you know, material experimentations together. You could go forward, Malavika. These are two drawings, set again in an installation, along with digital Work. That's voted. Thank you very much.\n\nMalavika, this is… that's basically my bit, or the mic is yours. Thank you.",
+        "para_starts": [
+          4715.88,
+          4765.0,
+          4795.28,
+          4841.14,
+          4890.1,
+          4936.12,
+          4956.89,
+          5001.62
+        ],
+        "sentence_times": [
+          [
+            4715.88,
+            4719.25,
+            4721.27,
+            4729.62,
+            4734.54,
+            4740.21,
+            4747.95,
+            4754.87
+          ],
+          [
+            4765.0,
+            4768.72,
+            4769.73,
+            4772.77,
+            4780.17,
+            4784.06,
+            4785.78
+          ],
+          [
+            4795.28,
+            4796.84,
+            4804.32,
+            4810.95,
+            4817.28,
+            4818.73,
+            4822.7,
+            4827.49,
+            4835.62
+          ],
+          [
+            4841.14,
+            4849.86,
+            4857.59,
+            4858.92,
+            4862.98,
+            4871.65,
+            4875.46
+          ],
+          [
+            4890.1,
+            4894.91,
+            4899.45,
+            4907.31,
+            4908.36,
+            4910.21,
+            4911.95,
+            4925.37,
+            4927.33
+          ],
+          [
+            4936.12,
+            4940.65,
+            4943.54,
+            4945.6
+          ],
+          [
+            4956.89,
+            4958.68,
+            4971.07,
+            4981.7,
+            4985.04,
+            4991.32,
+            4992.97
+          ],
+          [
+            5001.62,
+            5003.02,
+            5006.4
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 5012.24,
+        "end": 5077.58,
+        "text": "Thank you, Malcolm, for the beautiful presentation. And, I still remember your display at, Tasmai. It was amazing. And, I mean, this is still, work, what he showed in the mud, there is a… but he kept a phone in which the video was on, so it was very interesting how, physical and digital was visible. Okay, now, I will not take much time, and I'll just go few… show you a few of my work. So, inspiration of my… Work is… let me first share the… It's….\n\nSo… Okay. Is it visible?",
+        "para_starts": [
+          5012.24,
+          5072.78
+        ],
+        "sentence_times": [
+          [
+            5012.24,
+            5017.32,
+            5022.55,
+            5024.43,
+            5030.3,
+            5038.98,
+            5047.13,
+            5050.32,
+            5053.92,
+            5055.18,
+            5058.55
+          ],
+          [
+            5072.78,
+            5073.58,
+            5074.78
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 5079.84,
+        "end": 5080.73,
+        "text": "Yes, it is.",
+        "para_starts": [
+          5079.84
+        ],
+        "sentence_times": [
+          [
+            5079.84
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 5081.12,
+        "end": 5330.22,
+        "text": "Okay, okay, so, my, work explores the interconnectedness of life, nature, and human experiences. And, directly I'm coming to the work, what I have done. So this is a physical work, I mean, during the pandemic. As, we were crisis of art materials and everything, so I used a leftover, 3 different, art papers and a board. And, in the next image, you will find that how it is got connected, I mean, it has got interlaced. And, on the both sides of the paper, the work is there. So, it is more related with the adjustment, and, more related with how even we don't see, still it is there. So, if you see the right side image, it is showing the… from the sunlight, how the… shadows through that, the other side is visible.\n\nAnd after doing this, I generally scan, and when I scan, I find different, different… I discover different textures, details, which I love to explore through digital. Now, the… always my… when I'm doing the work, my, both the mediums are very important for me, so it cannot take each other's place. So, that's how I developed this. These are 3 different, images of my work. And on that one I'm showing, this is… I have utilized later on, I printed on canvas, and I worked with the thread and metallic yarn and beads.\n\nIn the next, you're able to see the detailing. So, the… when I'm using these, extra motifs also, there is a theme that generally, the left side is more of feminine, and the right side is more of. You know, masculine type, and for the elements of life, what I said, that life is always there. I have used different color beads, which explains the colors of, different elements of life. Going to the next one, if you see, again, it's a mix-match. I have, I've cut this and stitching I've used on the canvas.\n\nIt's like, you know, when even this, what you see, like a butterfly, it's not actually planned. It was there in the print image from where I have extracted. And I have stitched that later on. So, my planning is not always, like, ready. It moves along with the composition when I'm doing it. So these are a few details from that.\n\nNow, the same image from that I have tried to, create this, these images, which looks very similar to animals, birds, but I have not, again, planned. Now, this… if you see the left side, this is a pure digital, the right side is… I've added, again, color, stitch. These are the details of that.\n\nAgain, I'm showing the, The next version of the right side image, which is, again… so when I'm using these fibers, beads, a lot of natural, like, hem, jutes are there. And this whole thing is from the series called We. Thank you.\n\nYeah, do…",
+        "para_starts": [
+          5081.12,
+          5138.67,
+          5184.49,
+          5226.64,
+          5254.99,
+          5289.3,
+          5328.9
+        ],
+        "sentence_times": [
+          [
+            5081.12,
+            5091.22,
+            5095.37,
+            5099.6,
+            5108.46,
+            5116.38,
+            5120.6,
+            5128.83,
+            5133.06,
+            5135.17
+          ],
+          [
+            5138.67,
+            5146.33,
+            5153.55,
+            5154.44,
+            5155.42,
+            5164.38,
+            5167.51,
+            5171.49,
+            5175.08
+          ],
+          [
+            5184.49,
+            5188.43,
+            5189.18,
+            5200.9,
+            5207.99,
+            5215.91,
+            5221.27
+          ],
+          [
+            5226.64,
+            5233.61,
+            5238.03,
+            5240.58,
+            5243.79,
+            5248.69
+          ],
+          [
+            5254.99,
+            5268.53,
+            5269.38,
+            5274.72,
+            5277.35
+          ],
+          [
+            5289.3,
+            5298.68,
+            5308.81,
+            5311.86
+          ],
+          [
+            5328.9
+          ]
+        ]
+      },
+      {
+        "speaker": "Colin Goldberg",
+        "start": 5330.22,
+        "end": 5330.81,
+        "text": "Awesome.",
+        "para_starts": [
+          5330.22
+        ],
+        "sentence_times": [
+          [
+            5330.22
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 5332.54,
+        "end": 5347.81,
+        "text": "It's became very lengthy, I think.\n\nYeah, so anybody wants to ask anything?\n\nYes, sir.",
+        "para_starts": [
+          5332.54,
+          5339.76,
+          5346.61
+        ],
+        "sentence_times": [
+          [
+            5332.54
+          ],
+          [
+            5339.76
+          ],
+          [
+            5346.61
+          ]
+        ]
+      },
+      {
+        "speaker": "Renata Janiszewska",
+        "start": 5349.44,
+        "end": 5390.06,
+        "text": "I don't want to ask anything, I just want to say how much I enjoyed all of the presentations today. I've been, working with Malcolm when we did the Cyberiana online exhibition, and his studio is one of the most. Overpowering. And, just a really forceful, kind of a tour de force. And I also particularly like how much he can merge the digital with the physical in very inventive and unique ways. And Malavika, your work is gorgeous, as always. Thank you.",
+        "para_starts": [
+          5349.44
+        ],
+        "sentence_times": [
+          [
+            5349.44,
+            5358.37,
+            5369.75,
+            5371.65,
+            5376.76,
+            5385.66,
+            5389.3
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 5391.67,
+        "end": 5392.68,
+        "text": "Thank you.",
+        "para_starts": [
+          5391.67
+        ],
+        "sentence_times": [
+          [
+            5391.67
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 5393.95,
+        "end": 5395.1,
+        "text": "Thank you, Renata.",
+        "para_starts": [
+          5393.95
+        ],
+        "sentence_times": [
+          [
+            5393.95
+          ]
+        ]
+      },
+      {
+        "speaker": "Renata Janiszewska",
+        "start": 5397.64,
+        "end": 5399.44,
+        "text": "Lovely to see you here.",
+        "para_starts": [
+          5397.64
+        ],
+        "sentence_times": [
+          [
+            5397.64
+          ]
+        ]
+      },
+      {
+        "speaker": "Malcolm Fernandes",
+        "start": 5400.21,
+        "end": 5402.12,
+        "text": "Absolutely, absolutely.",
+        "para_starts": [
+          5400.21
+        ],
+        "sentence_times": [
+          [
+            5400.21
+          ]
+        ]
+      },
+      {
+        "speaker": "Malavika Mandal Andrew",
+        "start": 5406.15,
+        "end": 5410.66,
+        "text": "Okay, so… let me pass it to Colin.",
+        "para_starts": [
+          5406.15
+        ],
+        "sentence_times": [
+          [
+            5406.15,
+            5407.48
+          ]
+        ]
+      },
+      {
+        "speaker": "Colin Goldberg",
+        "start": 5412.27,
+        "end": 5502.99,
+        "text": "Okay, well, I just want to say, thank you very much, Malavika, for organizing this, and… putting together the student exhibition, as you've always done, what you've, you know, created with, the collaborative art space is really incredible, and it's cool to see young people being brought into, you know, the project. At large, so, really appreciate that. And I also want to thank all of the, the artists who, you know, participated, both the professional artists and the student artists, just really amazing work all around, and so cool to see.\n\nThe diversity of the work and the… and the high level of quality, so, much appreciated, you know, and I hope we can have more, more… more of you guys here on a regular basis, because it's… it's really nice to see, just a diverse, you know, group of people from all around the world like this. So, I guess without further ado, I'm going to close the, the recording out, but whoever would like to stick around, afterwards, we have a little tradition called an after-party, where people can just sort of hang out and chit-chat a little bit, without the camera rolling, so… that's about it. Thanks, everyone, and we'll see you next month. And I will stop recording in 3, 2, 1, and cut.",
+        "para_starts": [
+          5412.27,
+          5449.98
+        ],
+        "sentence_times": [
+          [
+            5412.27,
+            5418.92,
+            5433.77,
+            5436.48
+          ],
+          [
+            5449.98,
+            5452.66,
+            5460.37,
+            5464.18,
+            5471.26,
+            5492.15,
+            5493.81,
+            5498.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "type": "interview",
     "number": 1,
     "session_title": "Colin Goldberg",

@@ -492,7 +492,12 @@ def segments_from_zoom(session, artists, vocab_terms):
     slots = sorted((s["start_seconds"], s["name"]) for s in session.get("speakers", []) if s.get("start_seconds") is not None)
     shared_presenter = None
     prev_shared = False
+    # Spans (seconds) left out of the transcript on purpose, set per session in data/manual-overrides.json
+    # "omit_spans": [[start, end], ...] -- e.g. song lyrics picked up from the music in a shared video (Salon 113).
+    omit = session.get("omit_spans") or []
     for cue in data["cues"]:
+        if any(a <= cue["start"] < b for a, b in omit):
+            continue
         speaker = normalize_speaker_name(cue["speaker"], session.get("speakers", []), artists) if cue["speaker"] else None
         is_shared = bool(cue["speaker"]) and cue["speaker"].startswith(AUDIO_SHARED_PREFIX)
         if session.get("audio_shared_as_presenter") and is_shared:
