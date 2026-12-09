@@ -38,6 +38,7 @@ import lib_speakers
 from lib_speakers import is_not_speaker
 from lib_media import TYPES, label, slug  # noqa: E402
 import lib_seo  # noqa: E402
+import lib_frame  # noqa: E402  shared techspressionism.com menu + footer (WordPress is the source)
 import lib_wikipedia  # noqa: E402
 import lib_voicehints  # noqa: E402
 
@@ -4807,6 +4808,8 @@ def main():
         if src.exists():
             shutil.copy2(src, THUMBNAILS_OUT_DIR / src.name)
             copied += 1
+    framed = lib_frame.apply_frame(SITE_DIR, lib_frame.load_frame(SITE_CONFIG))
+    print(f"Site frame: main-site menu and footer added to {framed} pages")
     print(f"Wrote {len(corpus) + 2} files to {SITE_DIR}, copied {copied} promo images, {make_og_images(corpus)} share pictures (of {len(corpus)}; the rest use the default)")
 
     if no_index:
