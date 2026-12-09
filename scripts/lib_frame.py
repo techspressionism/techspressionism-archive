@@ -79,6 +79,32 @@ LIVE_JS = """<script data-pagefind-ignore>
 </script>"""
 
 
+# Same conversion-click events as the main site (WordPress child theme block "TS conversion events"), for the
+# subscribe/follow links in the shared footer. The archive already loads the site's Google tag.
+CONVERSION_JS = """<script data-pagefind-ignore id="ts-conversion-events">
+(function(){
+  // Conversion clicks -> GA4 events (Colin 9 Dec 2026: YouTube subscribes, Instagram follows, Salon and
+  // Co-Working registrations are conversions). Sends only on techspressionism.com, so staging never
+  // writes into the live analytics property; elsewhere it logs to the console for testing.
+  function kind(a){
+    var h=(a.getAttribute('href')||'').toLowerCase(), t=(a.textContent||'').toLowerCase(), p=location.pathname;
+    if(a.classList.contains('ts-yt-sub')||h.indexOf('sub_confirmation')>-1) return 'youtube_subscribe';
+    if(/instagram\\.com\\/techspressionism\\/?$/.test(h)) return 'instagram_follow';
+    if(a.classList.contains('ts-register-btn')||(/^\\/salon\\//.test(p)&&(/\\/zoom\\/?$/.test(h)||h.indexOf('zoom.us')>-1))) return 'salon_register';
+    if(/^\\/work\\//.test(p)&&(h.indexOf('zoom.us')>-1||/register/.test(t))) return 'coworking_register';
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var k=kind(a); if(!k) return;
+    var d={link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'};
+    if(/(^|\\.)techspressionism\\.com$/.test(location.hostname)&&typeof window.gtag==='function') window.gtag('event',k,d);
+    else if(window.console) console.log('[ts-conversion]',k,d.link_text);
+  },true);
+})();
+</script>"""
+
+
 def load_frame(site_config):
     """The current frame from WordPress, else the saved copy, else None."""
     url = site_config.get("frame_url", DEFAULT_FRAME_URL)
@@ -122,7 +148,7 @@ def apply_frame(site_dir, frame):
         html = html.replace("</head>", css + "\n</head>", 1)
         html = re.sub(r"<html\b", f'<html data-tsf-version="{version}"', html, count=1)
         idx = html.rfind("</body>")
-        html = html[:idx] + overlay + "\n" + footer + "\n" + LIVE_JS + "\n" + html[idx:]
+        html = html[:idx] + overlay + "\n" + footer + "\n" + LIVE_JS + "\n" + CONVERSION_JS + "\n" + html[idx:]
         page.write_text(html, encoding="utf-8")
         n += 1
     return n
