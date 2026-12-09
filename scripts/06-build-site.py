@@ -271,7 +271,7 @@ def suggest_link(entry, start, paragraph):
     text = paragraph if len(paragraph) <= SUGGEST_MAX else paragraph[:paragraph.rfind(" ", 0, SUGGEST_MAX)]
     query = urlencode({names["recording"]: slug(entry), names["time"]: int(start), names["text"]: text})
     return (f'<a class="suggest" href="{e(base + ("&" if "?" in base else "?") + query)}" target="_blank" '
-            f'rel="noopener" data-pagefind-ignore title="Suggest a correction to the passage above">Suggest a correction</a>')
+            f'rel="noopener" data-pagefind-ignore title="Suggest a correction to the passage above" aria-label="Suggest a correction"><span class="sg-long">Suggest a correction</span><span class="sg-short" aria-hidden="true">Suggest edit</span></a>')
 
 
 def facet(s):
@@ -847,6 +847,16 @@ html.sent-hl .para.active .tx { background:none; }   /* only the sentence being 
 }
 a.suggest { display:inline-flex; align-items:center; font-size:.85rem; padding:.3rem .9rem; border:1px solid var(--line); border-radius:1.2rem; color:var(--muted); white-space:nowrap; background:var(--card); }   /* the third button at the end of a turn: about the passage above it */
 a.suggest:hover { border-color:var(--accent); color:var(--accent); text-decoration:none; }
+a.suggest .sg-short { display:none; }
+@media (max-width:44.99rem) {   /* phone: Watch, Cite and the correction link on ONE line (Colin 2026-12-09); shorter label, tighter pills, still ~36px tap height */
+  .para-foot { flex-wrap:nowrap; gap:.35rem; }
+  .para-foot a.pill, .para-foot .cite-btn, .para-foot a.suggest { min-height:2.25rem; padding-top:.3rem; padding-bottom:.3rem; font-size:.85rem; }
+  .para-foot a.pill { padding-left:.55rem; padding-right:.65rem; }
+  .para-foot .cite-btn { padding-left:.75rem; padding-right:.8rem; }
+  .para-foot a.suggest { padding-left:.6rem; padding-right:.6rem; }
+  a.suggest .sg-long { display:none; }
+  a.suggest .sg-short { display:inline; }
+}
 /* index */
 .sessions { list-style:none; padding:0; margin:.3rem 0 0; }
 .sessions li { display:flex; gap:.6rem; border-bottom:1px solid var(--line); padding:.7rem 0; }
