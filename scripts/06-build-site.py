@@ -155,7 +155,7 @@ def clean_path(target):
         return rest
     if path == "about.html":
         return "about/" + rest
-    if path in ("salons.html", "interviews.html", "roundtables.html", "presentations.html", "artists.html"):
+    if path in ("salons.html", "interviews.html", "roundtables.html", "presentations.html", "artists.html", "faces.html"):
         return path[:-5] + "/" + rest
     m = _RECORDING_PAGE.match(path)
     if m:
@@ -3759,7 +3759,8 @@ def build_artists_page(corpus):
     body = (f'<div class="artists-page"><div class="artists-head"><h1>Artists</h1>'
             f'<p class="d">{speaking_count} artists in the video archive.</p>'
             f'<p class="artists-more">For the full list of artists in the Techspressionism community, visit the '
-            f'<a href="https://techspressionism.com/artists/">Techspressionism Artist Index (techspressionism.com/artists)</a>.</p></div>'
+            f'<a href="https://techspressionism.com/artists/">Techspressionism Artist Index (techspressionism.com/artists)</a>.</p>'
+            f'<p class="artists-more"><a href="faces.html"><strong>Faces of Techspressionism</strong></a>: press a face to hear that artist speak.</p></div>'
             f'{build_artist_directory_html()}</div>')
     page = canonical_url("artists/")
     desc = lib_seo.clip_text(f"Everyone who speaks in a Techspressionism Video Archive recording -- {speaking_count} artists, "
@@ -3777,6 +3778,182 @@ def build_artists_page(corpus):
                image=default_share_image()[0] if page else "", image_size=default_share_image()[1],
                og_type="website", jsonld=ld, meta=[], alternates=[], video_embed="")
     return add_seo(html_page, "artists.html", seo)
+
+
+def _clip_messiness(text):
+    """Lower is better: a turn that reads cleanly as a quote (few trailing-off ellipses or fillers, 20-60 words), bucketed so that
+    among equally clean turns the one nearest the portrait's moment still wins."""
+    w = text.split()
+    bad = text.count("\u2026") + text.count("...") + len(re.findall(r"\b(?:um|uh|you know|gotcha|okay|sure)\b", text, re.I))
+    size = 0 if 20 <= len(w) <= 60 else 1
+    return min(3, bad) * 2 + size
+
+
+def face_clip(pp):
+    """One short clip of this artist speaking, for the Faces page: in the recording the portrait was taken from, the turn of at
+    least 15 words that starts nearest the portrait's own moment (so face and voice come from the same day); failing that, their
+    longest turn anywhere. 8-16 seconds, starting a second early. Returns None when no usable turn exists."""
+    pr = PORTRAITS.get(pp["id"]) or {}
+    mine = lambda seg: any(PERSON_BY_NORM.get(person_key(w)) is pp
+                           for w in (lib_speakers.DUOS.get(re.sub(r"\s+", " ", seg.get("speaker") or "").strip().lower()) or [seg.get("speaker") or ""]))
+    best = None
+    ent = next((x for x in NAV_CORPUS if slug(x) == pr.get("recording")), None)
+    if ent:
+        segs = [s for s in ent["segments"] if mine(s) and len(s["text"].split()) >= 15]
+        if segs:
+            best = (ent, min(segs, key=lambda s: (_clip_messiness(s["text"]), abs(float(s["start"]) - float(pr.get("t", 0))))))
+    if best is None:
+        cands = [(r["ent"], s) for r in pp["speaks"].values() for s in r["ent"]["segments"] if mine(s)]
+        if cands:
+            best = max(cands, key=lambda c: len(c[1]["text"].split()))
+    if best is None:
+        return None
+    ent, seg = best
+    start = max(0, int(float(seg["start"])) - 1)
+    end = start + max(8, min(16, int(float(seg.get("end") or float(seg["start"]) + 16) - start + 1)))
+    quote = ""
+    for sent in re.split(r"(?<=[.?!])\s+", seg["text"].strip()):      # whole sentences, about 30 words
+        if quote and len((quote + " " + sent).split()) > 32:
+            break
+        quote = (quote + " " + sent).strip()
+    if len(quote.split()) > 40:
+        quote = " ".join(quote.split()[:32]) + " \u2026"
+    return dict(v=ent["video_id"], s=start, e=end, q=quote, r=f"{label(ent)} — {ent.get('session_title') or 'Untitled'}",
+                u="../" + clean_path(f"{slug(ent)}.html?watch=1&at={start}"))   # used by the Faces page's script (one folder down), not rewritten by nest()
+
+
+FACES_CSS = """
+.faces-head { max-width:60rem; margin:0 auto 1rem; }
+.faces-head h1 { margin:.2rem 0 .3rem; }
+.faces-head p { margin:.2rem 0; }
+.faces-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:2px; background:#000; border:2px solid #000; margin:0 0 6rem; }
+.face { position:relative; display:block; aspect-ratio:1; overflow:hidden; background:#111; }
+.face img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(1) contrast(1.05); transition:transform .25s, opacity .25s; }
+.face .fn { position:absolute; left:0; right:0; bottom:0; padding:.25rem .35rem; font-size:.72rem; font-weight:700; line-height:1.15; color:#fff;
+            background:linear-gradient(transparent, rgba(0,0,0,.85)); opacity:0; transition:opacity .2s; }
+.face:hover img, .face:focus-visible img { transform:scale(1.06); }
+.face:hover .fn, .face:focus-visible .fn, .face.on .fn { opacity:1; }
+.face::after { content:""; position:absolute; inset:0; background:#FF0000; mix-blend-mode:multiply; opacity:0; transition:opacity .2s; pointer-events:none; }
+.face:hover::after, .face:focus-visible::after { opacity:.35; }
+.face.on::after { opacity:.55; animation:facepulse 1.2s ease-in-out infinite alternate; }
+@keyframes facepulse { from { opacity:.25; } to { opacity:.6; } }
+.faces-grid.playing .face:not(.on) img { opacity:.55; }
+.face-dock { position:fixed; right:1rem; bottom:1rem; width:min(380px, calc(100vw - 2rem)); background:#fff; border:2px solid #FF0000; border-radius:.6rem;
+             box-shadow:0 10px 30px rgba(0,0,0,.35); z-index:60; overflow:hidden; }
+.face-dock[hidden] { display:none; }
+.face-dock .fd-video { position:relative; aspect-ratio:16/9; background:#000; }
+.face-dock iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.face-dock .fd-body { padding:.6rem .8rem .7rem; font-size:.9rem; }
+.face-dock .fd-name { font-weight:800; font-size:1.05rem; margin:0 0 .25rem; }
+.face-dock .fd-q { margin:0 0 .45rem; font-style:italic; }
+.face-dock .fd-r { margin:0 0 .45rem; color:#555; font-size:.8rem; }
+.face-dock .fd-links a { font-weight:700; margin-right:.8rem; font-size:.85rem; }
+.face-dock .fd-close { position:absolute; top:.35rem; right:.35rem; z-index:2; border:0; border-radius:50%; width:1.9rem; height:1.9rem; background:rgba(0,0,0,.65); color:#fff; font-size:1.1rem; cursor:pointer; }
+.faces-tools { display:flex; gap:.6rem; align-items:center; margin:.6rem 0 1rem; flex-wrap:wrap; }
+.faces-tools button { font:inherit; font-weight:700; font-size:.85rem; letter-spacing:.04em; padding:.4rem 1.1rem; border:0; border-radius:1.2rem; background:#FF0000; color:#fff; cursor:pointer; }
+.faces-tools button.alt { background:#f0f0f0; color:#333; }
+@media (max-width:40rem) { .faces-grid { grid-template-columns:repeat(4, 1fr); }
+  .face-dock { right:.4rem; left:.4rem; bottom:.4rem; width:auto; display:grid; grid-template-columns:46% 1fr; align-items:start; }
+  .face-dock .fd-body { padding:.4rem .55rem; font-size:.78rem; }
+  .face-dock .fd-name { font-size:.9rem; margin:0 1.6rem .15rem 0; }
+  .face-dock .fd-q { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:.25rem; }
+  .face-dock .fd-r { display:none; }
+  .face-dock .fd-links a { font-size:.78rem; margin-right:.5rem; display:inline-block; } }
+"""
+
+FACES_JS = r"""<script>
+(function () {
+  var grid = document.getElementById('faces-grid'), dock = document.getElementById('face-dock');
+  if (!grid || !dock) return;
+  var data = JSON.parse(document.getElementById('faces-data').textContent), cur = null, timer = null;
+  function track(name, extra) { try { if (window.gtag) gtag('event', 'archive_engage', Object.assign({ engage_action: name }, extra || {})); } catch (err) {} }
+  function stop() {
+    if (cur) cur.classList.remove('on'); cur = null; grid.classList.remove('playing');
+    dock.querySelector('.fd-video').innerHTML = ''; dock.hidden = true; clearTimeout(timer);
+  }
+  function play(tile) {
+    var d = data[tile.getAttribute('data-id')]; if (!d) return false;
+    if (cur) cur.classList.remove('on');
+    cur = tile; tile.classList.add('on'); grid.classList.add('playing');
+    dock.querySelector('.fd-video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + d.v + '?start=' + d.s + '&end=' + d.e +
+      '&autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + d.n.replace(/"/g, '&quot;') + ' speaking" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    dock.querySelector('.fd-name').textContent = d.n;
+    dock.querySelector('.fd-q').textContent = '“' + d.q + '”';
+    dock.querySelector('.fd-r').textContent = d.r;
+    dock.querySelector('.fd-watch').href = d.u;
+    dock.querySelector('.fd-artist').href = tile.getAttribute('href');
+    dock.hidden = false;
+    clearTimeout(timer); timer = setTimeout(function () { if (cur === tile) { tile.classList.remove('on'); grid.classList.remove('playing'); } }, (d.e - d.s + 3) * 1000);
+    track('face_play', { artist: d.n });
+    return true;
+  }
+  grid.addEventListener('click', function (ev) {
+    var t = ev.target.closest('.face');
+    if (!t || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;   // a modified click opens the artist page
+    if (play(t)) ev.preventDefault();
+  });
+  dock.querySelector('.fd-close').addEventListener('click', stop);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') stop(); });
+  function shuffle() {
+    var tiles = [].slice.call(grid.children);
+    for (var i = tiles.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = tiles[i]; tiles[i] = tiles[j]; tiles[j] = x; }
+    tiles.forEach(function (t) { grid.appendChild(t); });
+  }
+  shuffle();
+  document.getElementById('faces-shuffle').addEventListener('click', shuffle);
+  document.getElementById('faces-random').addEventListener('click', function () {
+    var tiles = grid.querySelectorAll('.face'); var t = tiles[Math.floor(Math.random() * tiles.length)];
+    t.scrollIntoView({ block: 'center', behavior: 'smooth' }); play(t);
+  });
+})();
+</script>"""
+
+
+def build_faces_page():
+    """'Faces you can hear' (Colin 2026-12-09, idea 1): every published portrait as one black-and-white grid; pressing a face plays
+    a short clip of that artist speaking, from the recording the portrait was taken from, in a small player docked in the corner,
+    with the quote, the recording, and links to the full moment and the artist's page. Without JavaScript each face is a plain link
+    to the artist's page. The order is shuffled on every visit."""
+    (SITE_DIR / "artist-images").mkdir(exist_ok=True)
+    tiles, data = [], {}
+    for pp in sorted(LISTED, key=lambda x: x["name"].lower()):
+        pr = PORTRAITS.get(pp["id"])
+        if not pr or not (PORTRAIT_DIR / pr["file"]).exists():
+            continue
+        clip = face_clip(pp)
+        if not clip:
+            continue
+        shutil.copy2(PORTRAIT_DIR / pr["file"], SITE_DIR / "artist-images" / f'portrait-{pr["file"]}')
+        data[pp["id"]] = dict(n=pp["name"], **clip)
+        tiles.append(f'<a class="face" href="artist-{pp["id"]}.html" data-id="{e(pp["id"])}" title="{e(pp["name"])}">'
+                     f'<img src="artist-images/portrait-{e(pr["file"])}" alt="{e(pp["name"])}" width="160" height="160" loading="lazy">'
+                     f'<span class="fn">{e(pp["name"])}</span></a>')
+    n = len(tiles)
+    page = canonical_url("faces/")
+    desc = lib_seo.clip_text(f"{n} artists of the Techspressionism movement, in their own words: press a face to hear that artist "
+                              "speak, from the Salons and interviews in the Techspressionism Video Archive.")
+    body = (f'<div class="faces-head"><h1>Faces of Techspressionism</h1>'
+            f'<p><strong>{n} artists, in their own voices.</strong> Press a face to hear that artist speak, from the Salon or interview '
+            f'their portrait was taken from.</p>'
+            f'<div class="faces-tools" data-pagefind-ignore><button type="button" id="faces-random">&#9654; SURPRISE ME</button>'
+            f'<button type="button" class="alt" id="faces-shuffle">Shuffle</button></div></div>'
+            f'<div class="faces-grid" id="faces-grid">' + "".join(tiles) + '</div>'
+            '<div class="face-dock" id="face-dock" hidden data-pagefind-ignore><button type="button" class="fd-close" aria-label="Close">&times;</button>'
+            '<div class="fd-video"></div><div class="fd-body"><p class="fd-name"></p><p class="fd-q"></p><p class="fd-r"></p>'
+            '<p class="fd-links"><a class="fd-watch" href="#" data-cta="face_watch_full">Watch the full moment</a>'
+            '<a class="fd-artist" href="#" data-cta="face_artist_page">Artist page</a></p></div></div>'
+            '<script type="application/json" id="faces-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + '</script>')
+    head = build_header(NAV_CORPUS, "")
+    sticky_head = build_header(NAV_CORPUS, "", sid="-sticky", strip="sticky")
+    html_page = (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                 f'<title>Faces</title>\n{FONT_LINKS}\n<link rel="stylesheet" href="style.css">\n<style>{FACES_CSS}</style>\n'
+                 f'<script>document.documentElement.className+=" js"</script>\n</head>\n<body class="person-page category-page faces-page">\n{head}\n'
+                 f'<div class="stickyheader" id="stickytitle">{sticky_head}</div>\n'
+                 f'<main class="person category">\n{body}\n</main>\n{FACES_JS}\n</body>\n</html>\n')
+    seo = dict(title=f"Faces of Techspressionism — {BRAND}", social_title="Faces of Techspressionism", description=desc, url=page,
+               image=default_share_image()[0] if page else "", image_size=default_share_image()[1],
+               og_type="website", jsonld=None, meta=[], alternates=[], video_embed="")
+    return add_seo(html_page, "faces.html", seo), n
 
 
 def build_browse_row(corpus):
@@ -4897,6 +5074,9 @@ def main():
     for pp in LISTED:                                   # only artists heard or named in the recordings have a page
         write_page(f"artist/{pp['id']}", add_seo(add_robots(build_person_page(pp), f"artist-{pp['id']}.html"),
                                                  f"artist-{pp['id']}.html", seo_for_person(pp)), 2)
+    faces_html, n_faces = build_faces_page()        # "Faces of Techspressionism": every portrait, press one to hear that artist
+    write_page("faces", faces_html, 1)
+    print(f"faces page: {n_faces} faces with a clip")
     # the with-portrait version of every artist page, for the review tool's Publish button (uploaded to the plugin, never deployed as is)
     VARIANT_DIR = ROOT / "site-variants"
     VARIANT_DIR.mkdir(exist_ok=True)
