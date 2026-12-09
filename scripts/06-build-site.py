@@ -3944,7 +3944,15 @@ def title_for_entry_meta(entry):
     name = entry_heading(entry)
     if entry.get("type") == "interview":
         iv = entry.get("interviewee")
-        return f"{seo_display_name(iv)} — {series_name(entry)}" if iv else name
+        if not iv:
+            return name
+        # Growth plan (Colin 2026-12-09): name first, then what the talk is about, then the short series label.
+        # Searches for an artist's name showed these pages at positions 1-3 with a 0.5% click rate; a title that
+        # says what the viewer will find is meant to lift that. The topic comes from data/seo-topics.json.
+        topic = seo_topic(entry)
+        short = f"Techspressionist Interview {entry['number']}" if entry.get("number") else series_name(entry)
+        return (f"{seo_display_name(iv)} in conversation: {topic} — {short}" if topic
+                else f"{seo_display_name(iv)} in conversation — {short}")
     if entry.get("type") not in ("salon", "roundtable"):
         return name
     people = _entry_people_broad(entry)
@@ -3965,6 +3973,42 @@ def title_for_entry_meta(entry):
 
 
 SYNOPSES_DIR = ROOT / "data" / "synopses"
+SEO_TOPICS_FILE = ROOT / "data" / "seo-topics.json"
+_SEO_TOPICS = None
+
+
+def seo_topic(entry):
+    """The hand-written search-title topic for a recording (data/seo-topics.json), or ""."""
+    global _SEO_TOPICS
+    if _SEO_TOPICS is None:
+        _SEO_TOPICS = json.loads(SEO_TOPICS_FILE.read_text(encoding="utf-8")).get("topics", {}) if SEO_TOPICS_FILE.exists() else {}
+    key = slug(entry)
+    return next((t for k, t in _SEO_TOPICS.items() if key == k or key.startswith(k + "-")), "")
+
+
+_EARLY_LIFE = re.compile(r"^(?:growing up|her upbringing|his upbringing|her family|his family|his schooling|her school)", re.I)
+
+
+def interview_description(entry, reviewed):
+    """Interview <meta description> (growth plan, Colin 2026-12-09): what the page is and who it is with, then three
+    things the talk covers, taken in order from the reviewed synopsis's timestamped points (early-life points skipped)."""
+    iv = seo_display_name(entry["interviewee"])
+    year = "" if date_is_estimate(entry) else (entry.get("date_recorded") or "")[:4]
+    if year and year < "2020":                                # the interview series began in 2021; an earlier date is a data error, not shown
+        year = ""
+    topic = seo_topic(entry)
+    if topic:                                                 # the hand-written topic reads cleanly out of context
+        lead = f"Video and full transcript of a Techspressionist interview with {iv}" + (f" ({year})" if year else "") + f" on {topic}."
+        tail = " Every passage links to its moment in the video."
+        return lead + tail if len(lead + tail) <= 158 else lib_seo.clip_text(lead)
+    points = [m.group(2) for m in SYN_POINT.finditer(reviewed)]
+    points = [t for t in points if not _EARLY_LIFE.match(t)][:3] or points[:3]
+    if len(points) >= 2:
+        about = ", ".join(points[:-1]) + " and " + points[-1]
+    else:
+        about = points[0] if points else ""
+    lead = f"Video and full transcript of a Techspressionist interview with {iv}" + (f" ({year})" if year else "")
+    return lib_seo.clip_text(lead + (f", on {about}." if about else "."))
 
 
 def load_synopsis(entry, drafts=False):
@@ -4203,6 +4247,8 @@ def entry_description(entry):
         tail = " Timestamped to the exact moment in the video."
         return lib_seo.clip_text(lead + tail if len(lead) < 120 else lead)
     reviewed = load_synopsis(entry)
+    if reviewed and etype == "interview" and entry.get("interviewee"):
+        return interview_description(entry, reviewed)
     if reviewed:                                             # a reviewed synopsis is the page's description
         return _ensure_brand_mention(lib_seo.clip_text(synopsis_plain(reviewed)), f"{series_name(entry)}:")
     date = entry.get("date_recorded")
