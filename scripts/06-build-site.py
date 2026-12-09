@@ -3944,14 +3944,20 @@ def title_for_entry_meta(entry):
                 else f"{seo_display_name(iv)} in conversation — {short}")
     if entry.get("type") not in ("salon", "roundtable"):
         return name
-    people = _entry_people_broad(entry)
-    if len(people) < 2:
-        return name
-    lead = max(people, key=artist_prominence)
-    if artist_prominence(lead) < 15:
-        return name
     series = series_name(entry)
     topic = (entry.get("session_title") or "").strip()
+    people = _entry_people_broad(entry)
+    lead = max(people, key=artist_prominence) if len(people) >= 2 else ""
+    if lead and artist_prominence(lead) < 15:
+        lead = ""
+    # Growth plan (Colin 2026-12-09, "topic first"): a salon with a real topic leads with that topic, which is what
+    # people search, then the salon number, then the most-searched participant -- the same order as the YouTube titles.
+    # Starting with a topic, never an artist's name, keeps the 2026-11-06 rule that a tab must not read as one artist's page.
+    if topic and topic != series and not _is_namelist_title(topic):
+        named = lead and lead.lower() not in topic.lower()
+        return f"{topic} — {series}" + (f" — {seo_display_name(lead)}" if named else "")
+    if not lead:
+        return name
     real_topic = topic and not _is_namelist_title(topic) and lead.lower() not in topic.lower()
     lead = seo_display_name(lead)
     # Recording first, artist after (Colin, 2026-11-06: a browser tab that starts with an artist's name reads as that artist's page,
