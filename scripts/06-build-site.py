@@ -3789,6 +3789,51 @@ def _clip_messiness(text):
     return min(3, bad) * 2 + size
 
 
+_QUOTE_WORDS = re.compile(r"\b(?:art|artists?|artwork|technolog\w*|digital|paint\w*|creat\w*|human\w*|machines?|AI|computers?|express\w*|"
+                          r"techspressionis\w*|emotion\w*|feel\w*|future|beaut\w*|tools?|code|algorithm\w*|light|colou?rs?|nature|memor\w*|"
+                          r"body|soul|world|imagin\w*|virtual|pixels?|screens?|images?|spirit\w*|chaos|freedom|dream\w*)\b", re.I)
+_QUOTE_STANCE = re.compile(r"\b(?:art is|I believe|for me|to me|the idea is|what I love|I love|I want(?:ed)? to|I think art|it's about|is about)\b", re.I)
+_QUOTE_CHATTER = re.compile(r"\b(?:share|sharing|screen ?share|hear me|hear you|mute|unmute|zoom|chat|link|camera|lost you|sorry|a moment|"
+                            r"can you see|thank you|thanks|welcome|recording|okay|alright|all right|next|slide|questions?|minutes?|introduce|"
+                            r"go ahead|bye|hello|hi everyone)\b", re.I)
+
+
+def face_flip_line(pp, mine):
+    """The quote wall's line (Colin 2026-12-09, idea 4): across everything this artist says in the archive, the sentence of 8-22
+    words that reads most like a statement about art (art/technology words, 'art is', 'for me', 'I believe' ...), never Zoom
+    housekeeping. Only short turns (4-30 s) are used, so pressing the turned-over face plays the whole turn and the line is in it."""
+    best, best_score = None, 0
+    for r in pp["speaks"].values():
+        ent = r["ent"]
+        for seg in ent["segments"]:
+            if not mine(seg):
+                continue
+            starts, st_all = seg.get("para_starts") or [], seg.get("sentence_times") or []
+            for k, para in enumerate(x.strip() for x in (seg.get("text") or "").split("\n\n")):
+                if not para:
+                    continue
+                p0 = float(starts[k] if k < len(starts) and starts[k] is not None else seg["start"])
+                sents = split_sentences(para)
+                st = st_all[k] if k < len(st_all) and len(st_all[k]) == len(sents) else None
+                for i, (_a, _b, x) in enumerate(sents):
+                    x = x.strip()
+                    n = len(x.split())
+                    if not 8 <= n <= 22 or not x.endswith((".", "!")) or not x[:1].isupper() or re.search(r"\b(?:and|but|the|of|to|a)[.!]$", x) or _QUOTE_CHATTER.search(x):
+                        continue
+                    if st is None and i > 0:
+                        continue                       # no word timing for this sentence: only a paragraph's first sentence has a known start
+                    score = min(3, len(set(m.lower() for m in _QUOTE_WORDS.findall(x)))) * 2 + (3 if _QUOTE_STANCE.search(x) else 0) \
+                            - _clip_messiness(x) * 2
+                    if score > best_score:
+                        t = float(st[i]) if st else p0
+                        best, best_score = (x, ent, int(t), int(t + min(14, 3 + n * 0.45)) + 1), score
+    if not best or best_score < 4:
+        return {"f": ""}
+    x, ent, a, b = best
+    return {"f": x, "fv": ent["video_id"], "fs": max(0, a - 1), "fe": b, "fr": f"{label(ent)} \u2014 {ent.get('session_title') or 'Untitled'}",
+            "fu": "../" + clean_path(f"{slug(ent)}.html?watch=1&at={max(0, a - 1)}")}
+
+
 def face_clip(pp):
     """One short clip of this artist speaking, for the Faces page: in the recording the portrait was taken from, the turn of at
     least 15 words that starts nearest the portrait's own moment (so face and voice come from the same day); failing that, their
@@ -3818,7 +3863,8 @@ def face_clip(pp):
         quote = (quote + " " + sent).strip()
     if len(quote.split()) > 40:
         quote = " ".join(quote.split()[:32]) + " \u2026"
-    return dict(v=ent["video_id"], s=start, e=end, q=quote, r=f"{label(ent)} — {ent.get('session_title') or 'Untitled'}",
+    fl = face_flip_line(pp, mine)
+    return dict(v=ent["video_id"], s=start, e=end, q=quote, **fl, r=f"{label(ent)} — {ent.get('session_title') or 'Untitled'}",
                 u="../" + clean_path(f"{slug(ent)}.html?watch=1&at={start}"))   # used by the Faces page's script (one folder down), not rewritten by nest()
 
 
@@ -3852,6 +3898,16 @@ FACES_CSS = """
 .faces-tools { display:flex; gap:.6rem; align-items:center; margin:.6rem 0 1rem; flex-wrap:wrap; }
 .faces-tools button { font:inherit; font-weight:700; font-size:.85rem; letter-spacing:.04em; padding:.4rem 1.1rem; border:0; border-radius:1.2rem; background:#FF0000; color:#fff; cursor:pointer; }
 .faces-tools button.alt { background:#f0f0f0; color:#333; }
+.face .fq { position:absolute; top:0; left:0; width:200%; height:200%; z-index:5; box-sizing:border-box; padding:.6rem .7rem; background:#000; color:#fff;
+            display:flex; flex-direction:column; justify-content:center; font-size:.8rem; line-height:1.3; font-style:italic; border:2px solid #FF0000;
+            opacity:0; transform:perspective(600px) rotateY(-90deg); transition:transform .45s ease, opacity .45s; pointer-events:none; }
+.face .fq b { display:block; font-style:normal; color:#FF0000; font-size:.72rem; margin-top:.35rem; letter-spacing:.03em; }
+.face .fq b::after { content:" ▶ hear it"; color:#fff; font-weight:700; }
+.face.fx-r .fq { left:auto; right:0; }
+.face.fx-b .fq { top:auto; bottom:0; }
+.face.flip { z-index:5; overflow:visible; }
+.face.flip .fq { opacity:1; transform:perspective(600px) rotateY(0); pointer-events:auto; }
+@media (prefers-reduced-motion: reduce) { .face .fq { transition:none; } }
 @media (max-width:40rem) { .faces-grid { grid-template-columns:repeat(4, 1fr); }
   .face-dock { right:.4rem; left:.4rem; bottom:.4rem; width:auto; display:grid; grid-template-columns:46% 1fr; align-items:start; }
   .face-dock .fd-body { padding:.4rem .55rem; font-size:.78rem; }
@@ -3874,6 +3930,9 @@ FACES_JS = r"""<script>
   function play(tile) {
     var d = data[tile.getAttribute('data-id')]; if (!d) return false;
     if (cur) cur.classList.remove('on');
+    if (tile.classList.contains('flip') && d.fv) { track('quote_flip_play', { artist: d.n });
+      d = { n: d.n, v: d.fv, s: d.fs, e: d.fe, q: d.f, r: d.fr, u: d.fu }; }
+    unflip();
     cur = tile; tile.classList.add('on'); grid.classList.add('playing');
     dock.querySelector('.fd-video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + d.v + '?start=' + d.s + '&end=' + d.e +
       '&autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + d.n.replace(/"/g, '&quot;') + ' speaking" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
@@ -3900,6 +3959,24 @@ FACES_JS = r"""<script>
     tiles.forEach(function (t) { grid.appendChild(t); });
   }
   shuffle();
+  // the quote wall (idea 4): every few seconds a face turns over to show a line that artist said; pressing it plays that moment
+  var flipped = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function unflip() { if (flipped) { flipped.classList.remove('flip'); flipped = null; } }
+  function flipOne() {
+    if (document.hidden || cur) return;
+    var g = grid.getBoundingClientRect(), tiles = [].slice.call(grid.querySelectorAll('.face')).filter(function (t) {
+      var r = t.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && data[t.getAttribute('data-id')] && data[t.getAttribute('data-id')].f; });
+    if (!tiles.length) return;
+    unflip();
+    var t = tiles[Math.floor(Math.random() * tiles.length)], d = data[t.getAttribute('data-id')], r = t.getBoundingClientRect();
+    var q = t.querySelector('.fq'); if (!q) { q = document.createElement('span'); q.className = 'fq'; t.appendChild(q); }
+    q.innerHTML = ''; q.appendChild(document.createTextNode('\u201c' + d.f + '\u201d')); var b = document.createElement('b'); b.textContent = d.n; q.appendChild(b);
+    t.classList.toggle('fx-r', r.right + r.width > g.right - 2);
+    t.classList.toggle('fx-b', r.bottom + r.height > Math.min(g.bottom, innerHeight) - 2);
+    t.classList.add('flip'); flipped = t;
+    setTimeout(function () { if (flipped === t) unflip(); }, 4500);
+  }
+  if (!still) { setTimeout(flipOne, 1200); setInterval(flipOne, 5200); }
   document.getElementById('faces-shuffle').addEventListener('click', shuffle);
   document.getElementById('faces-random').addEventListener('click', function () {
     var tiles = grid.querySelectorAll('.face'); var t = tiles[Math.floor(Math.random() * tiles.length)];
@@ -3934,7 +4011,7 @@ def build_faces_page():
                               "speak, from the Salons and interviews in the Techspressionism Video Archive.")
     body = (f'<div class="faces-head"><h1>Faces of Techspressionism</h1>'
             f'<p><strong>{n} artists, in their own voices.</strong> Press a face to hear that artist speak, from the Salon or interview '
-            f'their portrait was taken from.</p>'
+            f'their portrait was taken from. Now and then a face turns over to show something its artist said.</p>'
             f'<div class="faces-tools" data-pagefind-ignore><button type="button" id="faces-random">&#9654; SURPRISE ME</button>'
             f'<button type="button" class="alt" id="faces-shuffle">Shuffle</button></div></div>'
             f'<div class="faces-grid" id="faces-grid">' + "".join(tiles) + '</div>'
