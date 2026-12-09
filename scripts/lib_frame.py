@@ -7,8 +7,8 @@ archive follows). The WordPress child theme serves the current menu and footer a
   1. load_frame(): fetches that endpoint at build time (data/site-config.json "frame_url"), saves a copy to
      data/site-frame.json, and falls back to that saved copy when the site cannot be reached (offline builds, CI
      without network). No copy and no network = no frame, and the archive builds exactly as before.
-  2. apply_frame(): bakes it into every built page -- the menu button goes at the start of the header's
-     .wpgroup (next to "Techspressionism.com" and the language menu), the menu overlay and the shared footer go
+  2. apply_frame(): bakes it into every built page -- the menu button goes in the archive header at the
+     same spot as on the main site, the menu overlay and the shared footer go
      just before </body>, the CSS into <head>. Nothing else in the archive's own layout changes: its title,
      category links, search box, player, transcripts and artist pages are untouched.
   3. A small script on each page re-fetches the endpoint (same origin, cached 5 minutes by WordPress) and swaps
@@ -28,8 +28,26 @@ DEFAULT_FRAME_URL = "https://techspressionism.com/wp-json/ts/v1/frame"
 
 # Archive-only adjustments: the menu button sits inline in the archive header instead of fixed at the corner.
 ARCHIVE_CSS = (
-    ".wpgroup .tsf-toggle{position:static;width:36px;height:36px;padding:7px;margin-right:6px;color:#000;flex:0 0 auto}"
-    ".wpgroup .tsf-toggle span{background:#000}"
+    # Menu button in exactly the main site's spot (Colin, 9 December 2026: "the same place as on the main site on
+    # both mobile and desktop"). Avada header v6 there: three 30x2px black lines 8px apart, 22px below the top of
+    # the page, right edge on the 1200px content column, or 40px from the screen edge when narrower. The button
+    # box adds 13px/29px of tap area around the lines, so top/right are offset by that much.
+    "header.site{position:relative}"
+    ".tsf-toggle.tsf-archive{position:absolute;top:9px;right:calc(max(40px,(100% - 1200px)/2) - 29px);"
+    "width:88px;height:44px;padding:13px 29px;margin:0;background:transparent;border:0;cursor:pointer;z-index:50;"
+    "display:flex;flex-direction:column;justify-content:space-between}"
+    ".tsf-toggle.tsf-archive span{display:block;width:30px;height:2px;background:#000;border-radius:0}"
+    # Keep the archive's own site-link/language row clear of the button. Desktop (64rem+): the right-hand group
+    # moves left by just enough; the title, category links and player do not move. Tablet and phones: no room
+    # for the full row, so the house link shows its icon only there and the row ends left of the button (the words stay for screen readers, and the menu itself links home).
+    "@media (min-width:64rem){body:not(.home) header.site .hright{margin-right:"
+    "calc(max(40px,(100vw - 1200px)/2) + 50px - max(20px,(100vw - 1344px)/2))}}"
+    "@media (max-width:63.99rem){header.site .wphome span{position:absolute!important;width:1px;height:1px;overflow:hidden;"
+    "clip:rect(0 0 0 0);white-space:nowrap}header.site .wphome svg{width:22px;height:22px}}"
+    "@media (min-width:45rem) and (max-width:63.99rem){body:not(.home) header.site .wpgroup{padding-right:70px!important}"
+    "body:not(.home) header.site .hsearch{min-width:19.5rem}}"
+    "@media (max-width:44.99rem){header.site .wpgroup{padding-right:64px!important;justify-content:flex-start!important}}"
+    "@media (min-width:45rem){body.home .wpstrip .wpgroup{padding-right:calc(max(40px,(100vw - 1200px)/2) + 34px)!important}}"
     "body.tsf-open{overflow:hidden}"
     ".tsf-footer{margin-top:0}"
 )
@@ -97,10 +115,9 @@ def apply_frame(site_dir, frame):
         html = page.read_text(encoding="utf-8")
         if "tsf-overlay" in html or "</body>" not in html:
             continue
-        if '<div class="wpgroup">' in html:
-            html = html.replace('<div class="wpgroup">', '<div class="wpgroup">' + toggle)
+        if '<header class="site">' in html:
+            html = html.replace('<header class="site">', '<header class="site">' + toggle.replace('class="tsf-toggle"', 'class="tsf-toggle tsf-archive"'), 1)
         else:
-            html = html.replace("<body", "<body", 1)
             html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + toggle.replace('class="tsf-toggle"', 'class="tsf-toggle tsf-fixed"'), html, count=1)
         html = html.replace("</head>", css + "\n</head>", 1)
         html = re.sub(r"<html\b", f'<html data-tsf-version="{version}"', html, count=1)
