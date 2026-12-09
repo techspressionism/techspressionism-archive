@@ -830,8 +830,6 @@ form.mlist input[type=text], form.mlist input[type=email] { font:inherit; font-s
 form.mlist button { font:inherit; font-weight:700; font-size:.85rem; letter-spacing:.05em; padding:.45rem 1.2rem; border:0; border-radius:1.2rem; background:var(--accent); color:#fff; cursor:pointer; }
 form.mlist button:hover { background:#b30000; }
 form.mlist .ml-yt { margin:.7rem 0 0; font-size:.92rem; }
-form.mlist .ml-opt { display:block; margin:.6rem 0 0; font-size:.92rem; }
-form.mlist .ml-opt input { margin-right:.4rem; accent-color:var(--accent); }
 form.mlist .ml-yt a { font-weight:700; }
 .para + .cite-card.para-cite { margin-top:-.7rem; scroll-margin-top:calc(var(--title-h, 0px) + var(--player-h, 56.25vw) + 3.6rem); scroll-margin-bottom:1rem; }
 .cite-card .close-cite { font:inherit; font-size:.9rem; padding:.25rem .8rem; border:1px solid var(--line); border-radius:1.2rem; background:#fff; color:var(--muted); cursor:pointer; }
@@ -3661,23 +3659,15 @@ def mailing_list_box_html():
         return ""
     action = SITE_CONFIG.get("mailing_list_action", "/")
     yt = SITE_CONFIG.get("youtube_subscribe_url", "https://www.youtube.com/channel/UCIu-35fUEUTDDhRqa5z6zXQ?sub_confirmation=1")
-    # Opt-in to the monthly Artist Resources email (open calls and grants): a Mailchimp interest group on the same list.
-    # site-config mailing_list_resources_group = "<list group id>/<interest id>" once the group exists; until then no checkbox.
-    grp = str(SITE_CONFIG.get("mailing_list_resources_group", "") or "")
-    res_box = ""
-    if "/" in grp:
-        gid, iid = grp.split("/", 1)
-        res_box = (f'<label class="ml-opt"><input type="checkbox" name="INTERESTS[{e(gid)}][]" value="{e(iid)}"> '
-                   'Also send me the monthly Artist Resources email: open calls, grants and tools for artists</label>')
     yt_line = (f'<p class="ml-yt"><a class="ts-yt-sub" href="{e(yt)}" target="_blank" rel="noopener">Subscribe on YouTube</a> for new recordings.</p>' if yt else "")
     return (f'<form class="mlist mc4wp-form mc4wp-form-{e(form_id)}" method="post" action="{e(action)}" data-id="{e(form_id)}" data-pagefind-ignore>'
             '<h2>Get Salon invitations and new recordings by email</h2>'
-            '<p>Salon dates and Zoom links, and new archive recordings. We email you a link to confirm first.</p>'
+            '<p>Salon dates and Zoom links, new archive recordings, and the monthly Artist Resources list of open calls and grants. '
+            'We email you a link to confirm first.</p>'
             '<div class="ml-row"><input type="text" name="FNAME" placeholder="First name" aria-label="First name" required autocomplete="given-name">'
             '<input type="text" name="LNAME" placeholder="Last name" aria-label="Last name" required autocomplete="family-name">'
             '<input type="email" name="EMAIL" placeholder="Email" aria-label="Email" required autocomplete="email">'
             '<button type="submit">SIGN UP</button></div>'
-            + res_box +
             f'<input type="hidden" name="_mc4wp_form_id" value="{e(form_id)}">'
             + yt_line +
             '<script>(function(f){f.addEventListener("submit",function(){if(/(^|\\.)techspressionism\\.com$/.test(location.hostname)&&typeof window.gtag==="function")'
