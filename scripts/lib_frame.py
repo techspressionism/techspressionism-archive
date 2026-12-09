@@ -45,7 +45,7 @@ ARCHIVE_CSS = (
     "@media (max-width:63.99rem){header.site .wphome span{position:absolute!important;width:1px;height:1px;overflow:hidden;"
     "clip:rect(0 0 0 0);white-space:nowrap}header.site .wphome svg{width:22px;height:22px}}"
     "@media (min-width:45rem) and (max-width:63.99rem){body:not(.home) header.site .wpgroup{padding-right:70px!important}"
-    "body:not(.home) header.site .hsearch{min-width:19.5rem}}"
+    "body:not(.home) header.site .hright{width:19.5rem}}"
     "@media (max-width:44.99rem){header.site .wpgroup{padding-right:64px!important;justify-content:flex-start!important}}"
     "@media (min-width:45rem){body.home .wpstrip .wpgroup{padding-right:calc(max(40px,(100vw - 1200px)/2) + 34px)!important}}"
     "body.tsf-open{overflow:hidden}"
