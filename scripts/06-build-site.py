@@ -822,6 +822,15 @@ aside.cat-list h2, .watch-next h2 { margin:0 0 .8rem; padding:0 0 .6rem; border-
 .js .cite-btn { display:inline-flex; align-items:center; gap:.4rem; }
 .cite-btn svg.i-up { width:.75rem; height:.75rem; flex:none; }
 .cite-btn:hover, .cite-btn[aria-expanded="true"] { background:#b30000; }
+form.mlist { margin:1.6rem 0 1rem; padding:1rem 0 0; border-top:1px solid var(--accent); }
+form.mlist h2 { font-size:1rem; margin:0 0 .3rem; text-transform:uppercase; letter-spacing:.04em; }
+form.mlist p { margin:.2rem 0 .6rem; font-size:.92rem; }
+form.mlist .ml-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+form.mlist input[type=text], form.mlist input[type=email] { font:inherit; font-size:16px; padding:.4rem .8rem; border:2px solid var(--accent); border-radius:1.2rem; flex:1 1 8rem; min-width:0; }
+form.mlist button { font:inherit; font-weight:700; font-size:.85rem; letter-spacing:.05em; padding:.45rem 1.2rem; border:0; border-radius:1.2rem; background:var(--accent); color:#fff; cursor:pointer; }
+form.mlist button:hover { background:#b30000; }
+form.mlist .ml-yt { margin:.7rem 0 0; font-size:.92rem; }
+form.mlist .ml-yt a { font-weight:700; }
 .para + .cite-card.para-cite { margin-top:-.7rem; scroll-margin-top:calc(var(--title-h, 0px) + var(--player-h, 56.25vw) + 3.6rem); scroll-margin-bottom:1rem; }
 .cite-card .close-cite { font:inherit; font-size:.9rem; padding:.25rem .8rem; border:1px solid var(--line); border-radius:1.2rem; background:#fff; color:var(--muted); cursor:pointer; }
 .cite-card .close-cite:hover { border-color:var(--accent); color:var(--accent); }
@@ -2644,7 +2653,7 @@ def build_session_page(entry, siblings=()):
         flags=flags_html,
         read_actions=read_actions,
         recent_salons=recent_html,
-        salon_cta_top=salon_cta,
+        salon_cta_top=salon_cta + MAILING_BOX,
         salon_cta_bottom=salon_cta,
         watch_yt=watch_yt,
         cite_section=cite_section,
@@ -3636,6 +3645,37 @@ CATEGORY_CTA_TOP = {
 # session" box and the Recent Salons strip (moved down from just under the video, Colin 2026-10-02), and
 # again after the full transcript, for a reader who scrolls all the way through a long Salon session.
 SALON_REC_CTA = '<a class="cat-cta rec-cta" href="https://techspressionism.com/salon/" data-pagefind-ignore>ATTEND THE NEXT SALON</a>'
+
+
+# Mailing-list box on every recording page (Colin 2026-12-09: the mailing list and YouTube subscribers are the top conversions).
+# Posts to the site's own Mailchimp for WordPress form 154 (the footer signup, double opt-in on: nobody is added until they
+# confirm by email), with the same FNAME/LNAME/EMAIL fields. Sits in the left column after the cite box and Salon button, so
+# it is visible on phones too (where the transcript is collapsed). Counts a GA4 newsletter_signup (form_source archive_box)
+# on techspressionism.com only, like the shared footer's events; the Subscribe link carries ts-yt-sub for youtube_subscribe.
+# site-config mailing_list_form_id "" drops the box.
+def mailing_list_box_html():
+    form_id = str(SITE_CONFIG.get("mailing_list_form_id", "154") or "")
+    if not form_id:
+        return ""
+    action = SITE_CONFIG.get("mailing_list_action", "/")
+    yt = SITE_CONFIG.get("youtube_subscribe_url", "https://www.youtube.com/channel/UCIu-35fUEUTDDhRqa5z6zXQ?sub_confirmation=1")
+    yt_line = (f'<p class="ml-yt"><a class="ts-yt-sub" href="{e(yt)}" target="_blank" rel="noopener">Subscribe on YouTube</a> for new recordings.</p>' if yt else "")
+    return (f'<form class="mlist mc4wp-form mc4wp-form-{e(form_id)}" method="post" action="{e(action)}" data-id="{e(form_id)}" data-pagefind-ignore>'
+            '<h2>Get Salon invitations and new recordings by email</h2>'
+            '<p>Salon dates and Zoom links, new archive recordings, and the monthly Artist Resources list of open calls and grants. '
+            'We email you a link to confirm first.</p>'
+            '<div class="ml-row"><input type="text" name="FNAME" placeholder="First name" aria-label="First name" required autocomplete="given-name">'
+            '<input type="text" name="LNAME" placeholder="Last name" aria-label="Last name" required autocomplete="family-name">'
+            '<input type="email" name="EMAIL" placeholder="Email" aria-label="Email" required autocomplete="email">'
+            '<button type="submit">SIGN UP</button></div>'
+            f'<input type="hidden" name="_mc4wp_form_id" value="{e(form_id)}">'
+            + yt_line +
+            '<script>(function(f){f.addEventListener("submit",function(){if(/(^|\\.)techspressionism\\.com$/.test(location.hostname)&&typeof window.gtag==="function")'
+            'window.gtag("event","newsletter_signup",{form_source:"archive_box",transport_type:"beacon"});});})(document.currentScript.parentNode);</script>'
+            '</form>')
+
+
+MAILING_BOX = mailing_list_box_html()
 
 
 def build_category_page(stype, entries):
