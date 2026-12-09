@@ -25,6 +25,7 @@ import re
 import shutil
 import struct
 import subprocess
+import time
 import unicodedata
 import sys
 import zipfile
@@ -270,7 +271,7 @@ def suggest_link(entry, start, paragraph):
     text = paragraph if len(paragraph) <= SUGGEST_MAX else paragraph[:paragraph.rfind(" ", 0, SUGGEST_MAX)]
     query = urlencode({names["recording"]: slug(entry), names["time"]: int(start), names["text"]: text})
     return (f'<a class="suggest" href="{e(base + ("&" if "?" in base else "?") + query)}" target="_blank" '
-            f'rel="noopener" data-pagefind-ignore title="Suggest a correction to the passage above">Suggest a correction</a>')
+            f'rel="noopener" data-cta="suggest_correction" data-pagefind-ignore title="Suggest a correction to the passage above">Suggest a correction</a>')
 
 
 def facet(s):
@@ -821,6 +822,20 @@ aside.cat-list h2, .watch-next h2 { margin:0 0 .8rem; padding:0 0 .6rem; border-
 .js .cite-btn { display:inline-flex; align-items:center; gap:.4rem; }
 .cite-btn svg.i-up { width:.75rem; height:.75rem; flex:none; }
 .cite-btn:hover, .cite-btn[aria-expanded="true"] { background:#b30000; }
+.share-btn { display:none; font:inherit; font-size:.92rem; font-weight:700; line-height:1.4; margin:0; padding:.3rem 1rem; border:0; border-radius:1.2rem; background:#f0f0f0; color:#333; cursor:pointer; }
+.js .share-btn { display:inline-flex; align-items:center; }
+.share-btn:hover, .share-btn:focus-visible { background:#e7e7e7; color:#FF0000; }
+.share-btn.done { color:#FF0000; }   /* "Link copied" */
+p.claim-line { font-size:.95rem; margin:.6rem 0; }
+p.claim-line a { font-weight:700; }
+form.mlist { margin:1.6rem 0 1rem; padding:1rem 0 0; border-top:1px solid var(--accent); }
+form.mlist h2 { font-size:1rem; margin:0 0 .3rem; text-transform:uppercase; letter-spacing:.04em; }
+form.mlist p { margin:.2rem 0 .6rem; font-size:.92rem; }
+form.mlist .ml-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+form.mlist input[type=text], form.mlist input[type=email] { font:inherit; font-size:16px; padding:.4rem .8rem; border:2px solid var(--accent); border-radius:1.2rem; flex:1 1 10rem; min-width:0; }
+form.mlist button { font:inherit; font-weight:700; font-size:.85rem; letter-spacing:.05em; padding:.45rem 1.2rem; border:0; border-radius:1.2rem; background:var(--accent); color:#fff; cursor:pointer; }
+form.mlist button:hover { background:#b30000; }
+form.mlist .ml-hp { position:absolute !important; left:-9999px !important; }
 .para + .cite-card.para-cite { margin-top:-.7rem; scroll-margin-top:calc(var(--title-h, 0px) + var(--player-h, 56.25vw) + 3.6rem); scroll-margin-bottom:1rem; }
 .cite-card .close-cite { font:inherit; font-size:.9rem; padding:.25rem .8rem; border:1px solid var(--line); border-radius:1.2rem; background:#fff; color:var(--muted); cursor:pointer; }
 .cite-card .close-cite:hover { border-color:var(--accent); color:var(--accent); }
@@ -1093,6 +1108,7 @@ PAGE_TMPL = """<!doctype html>
 {synopsis}
 {description}
 {speakers}
+{claim}
 {flags}
 {watch_yt}
 {cite_section}
@@ -2573,7 +2589,7 @@ def build_session_page(entry, siblings=()):
                 f'<p><span class="tx">{emphasize(e(para))}</span></p>'
                 f'<div class="para-foot" data-pagefind-ignore>'
                 f'<a class="pill pill-watch" href="{e(yt)}" data-seek="{seek:g}"><span class="watch-word">WATCH</span><span class="pause-word">PAUSE</span>{PILL_SVG}{PAUSE_SVG}<span class="pt">{pill_time(t0)}</span></a>'
-                f'<button type="button" class="cite-btn" aria-expanded="false" title="Cite the passage above (pauses the video)">{UP_SVG}Cite</button>{suggest_link(entry, t0, para)}</div></div>')
+                f'<button type="button" class="cite-btn" aria-expanded="false" title="Cite the passage above (pauses the video)">{UP_SVG}Cite</button><button type="button" class="share-btn" data-t="{int(t0)}" title="Share a link to this moment in the video">Share</button>{suggest_link(entry, t0, para)}</div></div>')
         cont = speaker == prev_speaker          # same speaker carrying on: no repeated name
         prev_speaker = speaker
         # a passage whose speaker is not identified is not offered as a search result (a citation needs a speaker);
@@ -2628,6 +2644,8 @@ def build_session_page(entry, siblings=()):
         curator=curator,
         url=e(url),
         speakers=speakers_html,
+        claim=(f'<p class="claim-line" data-pagefind-ignore>Were you in this {e(TYPES[stype]["label"])}? '
+               f'<a href="{e(LISTING_URL)}" data-cta="update_listing">Add or update your artist listing</a></p>'),
         synopsis=journal_mentions_html(entry) + video_description_html(entry) + synopsis_html(entry),
         description=description_html(entry),
         flags=flags_html,
@@ -3329,6 +3347,7 @@ def build_person_page(p, variant=False):
         parts.append(f'<p class="links">{"".join(links)}</p>')
     if facts_html:
         parts.append(f'<p class="facts">{facts_html}</p>')
+    parts.append(f'<p class="claim-line" data-pagefind-ignore>Is this you? <a href="{e(LISTING_URL)}" data-cta="update_listing">Add or update your artist listing</a></p>')
     if portrait:                       # headshot on the left, name and details in a block to its right (Colin 2026-11-22)
         parts[head_at:] = ['<div class="person-head">' + portrait + '<div class="person-info">' + "".join(parts[head_at:]) + '</div></div>']
     wiki = WIKI.get(p["id"])
@@ -3616,7 +3635,7 @@ CATEGORY_FEATURED_OVERRIDE = {"roundtable": 1}
 # 2026-10-02), with one line of context ahead of it. Same text/style as SALON_REC_CTA on recording pages.
 CATEGORY_CTA_TOP = {
     "salon": ('<p class="cat-cta-lead">Salons are free and open to all.</p>'
-               '<a class="cat-cta" href="https://techspressionism.com/salon/">ATTEND THE NEXT SALON</a>'),
+               '<a class="cat-cta" href="https://techspressionism.com/salon/" data-cta="attend_salon">ATTEND THE NEXT SALON</a>'),
 }
 
 # Same button again, for an individual Salon recording page (not interviews/roundtables/presentations --
@@ -3624,7 +3643,7 @@ CATEGORY_CTA_TOP = {
 # shared-link traffic actually lands). Reused on both build_session_page() placements: below the "Cite this
 # session" box and the Recent Salons strip (moved down from just under the video, Colin 2026-10-02), and
 # again after the full transcript, for a reader who scrolls all the way through a long Salon session.
-SALON_REC_CTA = '<a class="cat-cta rec-cta" href="https://techspressionism.com/salon/" data-pagefind-ignore>ATTEND THE NEXT SALON</a>'
+SALON_REC_CTA = '<a class="cat-cta rec-cta" href="https://techspressionism.com/salon/" data-cta="attend_salon" data-pagefind-ignore>ATTEND THE NEXT SALON</a>'
 
 
 def build_category_page(stype, entries):
@@ -4465,6 +4484,65 @@ def seo_for_home(corpus):
                 alternates=[("text/plain", canonical_url("llms.txt") or "llms.txt", "llms.txt")], video_embed="")
 
 
+# Where an artist adds or updates their listing in the Artist Index on techspressionism.com (the TS Artist Index plugin's
+# self-service page; it links on to claim-listing for an artist with no email on file). site-config listing_url overrides it.
+LISTING_URL = SITE_CONFIG.get("listing_url", "https://techspressionism.com/update-listing/")
+
+
+def mailing_list_html():
+    """'Get new recordings by email' (Colin 2026-12-09: mailing-list signups are a conversion, and there must be a confirmation step).
+    It posts to the site's own Mailchimp for WordPress form (site-config mailing_list_form_id, form 154 = the footer signup on
+    techspressionism.com), whose double opt-in is on: Mailchimp emails a confirmation link and nobody is added until it is clicked.
+    The form then lands on mailing_list_page (the 'please check your inbox to confirm' page). The timestamp is the build time:
+    MC4WP treats a form sent within 2 seconds of its timestamp as a bot, and a build is always older than that. Set
+    mailing_list_form_id to "" to drop the box."""
+    form_id = str(SITE_CONFIG.get("mailing_list_form_id", "154") or "")
+    if not form_id:
+        return ""
+    action = SITE_CONFIG.get("mailing_list_page", "https://techspressionism.com/mailing-list-thank-you/")
+    return (f'<form class="mlist" method="post" action="{e(action)}" data-pagefind-ignore data-cta-form="mailing_list">'
+            '<h2>Get new recordings by email</h2>'
+            '<p>News of new Salons, interviews and archive recordings. We email you a link to confirm first.</p>'
+            '<div class="ml-row"><input type="text" name="FNAME" placeholder="First name" autocomplete="given-name" aria-label="First name">'
+            '<input type="email" name="EMAIL" placeholder="Email" required autocomplete="email" aria-label="Email">'
+            '<button type="submit">SIGN UP</button></div>'
+            '<label class="ml-hp" aria-hidden="true">Leave this field empty <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off"></label>'
+            f'<input type="hidden" name="_mc4wp_timestamp" value="{int(time.time())}">'
+            f'<input type="hidden" name="_mc4wp_form_id" value="{e(form_id)}">'
+            '<input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-archive"></form>')
+
+
+# Engagement (Colin 2026-12-09): "Share" on each transcript passage, plus a Google Analytics event for every call to action
+# (data-cta on a link/button, data-cta-form on a form) so the GA4 property can count what visitors do, not only views.
+ENGAGE_JS = r"""<script>
+(function () {
+  function track(name, extra) { try { if (window.gtag) gtag('event', 'archive_engage', Object.assign({ engage_action: name }, extra || {})); } catch (err) {} }
+  document.addEventListener('click', function (ev) {
+    var c = ev.target.closest && ev.target.closest('[data-cta]');
+    if (c) track(c.getAttribute('data-cta'));
+    var b = ev.target.closest && ev.target.closest('.share-btn');
+    if (!b) return;
+    var t = parseInt(b.getAttribute('data-t'), 10) || 0;
+    var url = location.origin + location.pathname + '?watch=1&at=' + t;
+    var para = b.closest('.para'), tx = para && para.querySelector('.tx');
+    var seg = b.closest('.seg'), who = '';
+    while (seg && !who) { var sp = seg.querySelector('.seg-head .speaker'); who = sp ? sp.textContent.trim() : ''; seg = who ? seg : seg.previousElementSibling; }
+    var quote = tx ? tx.textContent.trim() : '';
+    if (quote.length > 220) quote = quote.slice(0, quote.lastIndexOf(' ', 220)) + '…';
+    var rt = document.querySelector('h1.rec-title'), title = rt ? rt.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    var text = (quote ? '“' + quote + '”' + (who ? ' — ' + who : '') + '\n' : '') + title;
+    track('share_moment', { moment_seconds: t });
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+    var done = function () { var o = b.textContent; b.textContent = 'Link copied'; b.classList.add('done'); setTimeout(function () { b.textContent = o; b.classList.remove('done'); }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  });
+  document.addEventListener('submit', function (ev) { var f = ev.target; if (f.matches && f.matches('[data-cta-form]')) track(f.getAttribute('data-cta-form')); }, true);
+})();
+</script>"""
+ENGAGE_HTML = mailing_list_html() + ENGAGE_JS
+
+
 def subscribe_url():
     """The channel's subscribe link: ?sub_confirmation=1 opens YouTube's subscribe prompt on arrival (Claude, 2026-10-29, for
     the YouTube subscriber initiative). site-config youtube_subscribe_url overrides it; set it to "" to drop every Subscribe link."""
@@ -4476,7 +4554,7 @@ def subscribe_link_html(trail=" &#47;&#47; ", short=False):
     short: the words ' on YouTube' sit in a span that a narrow phone hides (CSS .sub-yt), so the line does not grow a row."""
     u = subscribe_url()
     label = 'Subscribe<span class="sub-yt"> on YouTube</span>' if short else 'Subscribe on YouTube'
-    return f'<a href="{e(u)}" target="_blank" rel="noopener">{label}</a>{trail}' if u else ""
+    return f'<a href="{e(u)}" target="_blank" rel="noopener" data-cta="youtube_subscribe">{label}</a>{trail}' if u else ""
 
 
 FOOTER = ('<footer class="sitefoot" data-pagefind-ignore><a href="about.html">About the archive and how to cite it</a> &middot; '
@@ -4485,7 +4563,7 @@ FOOTER = ('<footer class="sitefoot" data-pagefind-ignore><a href="about.html">Ab
           + (f' &middot; {subscribe_link_html(trail="")}' if subscribe_url() else '')
           # "Cite this archive" with the Zenodo concept DOI (Colin 2026-11-24): its own line under the links, so academics see a citable DOI on every page
           + (f'<br><span class="cite-archive">Cite this archive: <a href="https://doi.org/{e(SITE_CONFIG["zenodo_doi"])}">doi:{e(SITE_CONFIG["zenodo_doi"])}</a></span>'
-             if SITE_CONFIG.get("zenodo_doi") else '') + '</footer>')
+             if SITE_CONFIG.get("zenodo_doi") else '') + '</footer>') + ENGAGE_HTML
 
 
 def google_tag_snippet():
