@@ -4502,7 +4502,8 @@ def mailing_list_html():
     action = SITE_CONFIG.get("mailing_list_page", "https://techspressionism.com/mailing-list-thank-you/")
     return (f'<form class="mlist" method="post" action="{e(action)}" data-pagefind-ignore data-cta-form="mailing_list">'
             '<h2>Get new recordings by email</h2>'
-            '<p>News of new Salons, interviews and archive recordings. We email you a link to confirm first.</p>'
+            '<p>News of new Salons, interviews and archive recordings. We email you a link to confirm first. '
+            'Questions? <a href="https://techspressionism.com/contact/" data-cta="contact">Contact us</a>.</p>'
             '<div class="ml-row"><input type="text" name="FNAME" placeholder="First name" autocomplete="given-name" aria-label="First name">'
             '<input type="email" name="EMAIL" placeholder="Email" required autocomplete="email" aria-label="Email">'
             '<button type="submit">SIGN UP</button></div>'
@@ -4559,6 +4560,7 @@ def subscribe_link_html(trail=" &#47;&#47; ", short=False):
 
 FOOTER = ('<footer class="sitefoot" data-pagefind-ignore><a href="about.html">About the archive and how to cite it</a> &middot; '
           '<a href="https://techspressionism.com/artists/">Artist Index</a> &middot; '
+          '<a href="https://techspressionism.com/contact/" data-cta="contact">Contact</a> &middot; '
           '<a href="data/recordings.csv">Recordings (CSV)</a> &middot; <a href="llms.txt">llms.txt</a>'
           + (f' &middot; {subscribe_link_html(trail="")}' if subscribe_url() else '')
           # "Cite this archive" with the Zenodo concept DOI (Colin 2026-11-24): its own line under the links, so academics see a citable DOI on every page
