@@ -2677,7 +2677,7 @@ INDEX_TMPL = """<!doctype html>
 <div class="stickyheader" id="stickytitle">{sticky_header}</div>
 <main>
 <div id="intro-block">
-<p class="intro moment"><strong>Searchable to the moment.</strong> Unlike most video archives, every recording here is transcribed line by line, so a search for a word, idea or name opens the video at the exact moment it is spoken. Try <a href="index.html?q=pen+plotter">pen plotter</a>, <a href="index.html?q=glitch">glitch</a> or <a href="index.html?q=Expressionism">Expressionism</a>.</p>
+<p class="intro moment"><strong>Moment search.</strong> Unlike most video archives, every recording here is transcribed line by line, so a search for a word, idea or name opens the video at the exact moment it is spoken. Try <a href="index.html?q=pen+plotter">pen plotter</a>, <a href="index.html?q=glitch">glitch</a> or <a href="index.html?q=Expressionism">Expressionism</a>.</p>
 {browse}
 <p class="intro">The Techspressionism Video Archive is a searchable, citable archive of recordings related to Techspressionism published from {first_year}&ndash;{latest_year}.
 The Archive can serve as a research tool for scholars, historians, and anyone with an interest in Techspressionism.
