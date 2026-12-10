@@ -762,6 +762,27 @@ section.synopsis h2, section.video-desc h2, section.journal-mentions h2 { margin
 .catpage-grid .cat-kicker, .side .cat-kicker { margin:0 0 .6rem; font-size:.85rem; font-weight:400; font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:#000; }   /* black, lighter (Lato regular, not the inherited Kanit italic 700/800 -- Kanit has no lighter weight loaded); beats .person h1/h2 on specificity, not just source order */
 .cat-kicker.cat-recent-label { font-size:1.1rem; margin-bottom:1.2rem; }   /* "Recent Salons" etc.: bigger than "All Salons" and "Summary", which share the base .cat-kicker size, and more room before the thumbnail row */
 .cat-featured { margin:0 0 1.5rem; }
+/* Category index pages (/salons/, /interviews/, /roundtables/, /presentations/), Colin 10 December 2026: latest as a
+   full-width card, the next two as half-width cards, then the full list. Every card opens the recording's own page. */
+.cat-index { max-width:50rem; margin:0 auto; }
+.cat-index .cat-cta-lead, .cat-index .cat-cta { max-width:none; }
+.ci-card { display:block; color:inherit; text-decoration:none; }
+.ci-card:hover, .ci-card:focus-visible { text-decoration:none; }
+.ci-card:hover .ci-title, .ci-card:focus-visible .ci-title { color:var(--accent); }
+.ci-img { display:block; }
+.ci-img img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:4px; background:#eee; }
+.ci-text { display:block; }
+.ci-hero .ci-text { margin:.9rem 0 0; }
+.ci-eyebrow { display:block; margin:0 0 .25rem; font-size:.8rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+.ci-title { display:block; color:#000; }
+.ci-hero .ci-title { font-family:"Kanit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-style:italic; font-weight:700; font-size:clamp(1.35rem, 4.2vw, 2rem); line-height:1.12; text-transform:uppercase; }
+.ci-half .ci-title { margin:.55rem 0 0; font-weight:700; font-size:1rem; line-height:1.3; }
+.ci-date { display:block; margin:.25rem 0 0; color:var(--muted); font-size:.88rem; line-height:1.35; }
+.ci-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:1.8rem 0 2.2rem; }
+.cat-index .cat-list { margin:0 0 2rem; }
+.cat-index .cat-list h2 { margin:0 0 .8rem; padding:0 0 .6rem; border-top:none; border-bottom:1px solid var(--accent); font-size:1.2rem; font-weight:400; font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-style:normal; text-transform:uppercase; letter-spacing:.04em; color:#000; }
+.cat-index > .cat-intro { margin-top:1rem; }
+
 .cat-main > .cat-intro-hr { border:none; border-top:2px solid var(--accent); margin:0 0 1.2rem; }   /* red rule below the category intro text, per Colin 2026-09-27 (moving /interviews/ and /salon/ content here before those old pages redirect) */
 .cat-main > p.intro.cat-intro { margin:0 0 .6rem; }
 .cat-main > p.intro.cat-intro:has(+ .cat-intro-hr) { margin-bottom:1.2rem; }   /* interviews: no "Read more" between the paragraph and the rule, so it needs the fuller gap itself */
@@ -3672,54 +3693,40 @@ def build_category_page(stype, entries):
     else:
         featured, recent = ordered[0], ordered[1:4]
         eyebrow = "Latest"
-    topic = featured.get("session_title") or "Untitled"
-    when = fmt_date(featured.get("date_recorded"))
-    when = f"published {when}" if date_is_estimate(featured) else when
-    by = f' <span class="d">interviewed by {e(featured["interviewer"])}</span>' if featured.get("interviewer") else ""
-    excerpt = video_description_html(featured) + synopsis_html(featured)   # the full synopsis, same as on the recording page: heading, complete text, clickable timestamp links
-    # everything else the recording page's own .side column shows below the synopsis -- participants, the
-    # read-transcript/watch-with-transcript actions, the watch/print/download line, and the citation box --
-    # replicated here too, so a visitor can do all of this straight from the category page, per Colin
-    # 2026-09-22. link_to points the actions at the featured recording's own page, since there's no
-    # transcript/DOM on this page for them to act on (see build_actions_and_cite's docstring).
-    speakers_html, flags_html = build_participants_and_flags(featured)
-    read_actions, watch_yt, cite_section = build_actions_and_cite(featured, link_to=f"{slug(featured)}.html")
-    recent_html = ('<ul class="cat-recent">' + "".join(recent_card_html(x) for x in recent) + '</ul>') if recent else ""
+    # Colin, 10 December 2026: the category page is an index, not a recording page ("full width, two half width
+    # then the scrolling list view ... each individual recording page looks like Carla's. Just not the category
+    # page"). Latest as one full-width card, the next two as half-width cards, then the whole list; each card
+    # opens the recording's own page. Same layout at every screen size.
+    def card(x, kind):
+        when = fmt_date(x.get("date_recorded"))
+        when = f"published {when}" if date_is_estimate(x) else when
+        by = f' &middot; interviewed by {e(x["interviewer"])}' if x.get("interviewer") else ""
+        src = f"thumbnails/{e(x['video_id'])}.jpg"
+        label = f'<span class="ci-eyebrow">{e(eyebrow)} {e(info["label"])}</span>' if kind == "hero" else ""
+        return (f'<a class="ci-card ci-{kind}" href="{slug(x)}.html"><span class="ci-img"><img src="{src}" alt="" loading="{"eager" if kind == "hero" else "lazy"}"></span>'
+                f'<span class="ci-text">{label}<span class="ci-title">{e(x.get("session_title") or "Untitled")}</span>'
+                f'<span class="ci-date">{e(when)}{by}</span></span></a>')
     rows = "\n".join(session_row_html(x) for x in ordered)
-
-    recent_section = f'<h2 class="cat-kicker cat-recent-label">Recent {e(info["plural"])}</h2>\n{recent_html}' if recent_html else ""
-    body = f"""<div class="catpage-grid">
-<div class="cat-main">
-<section class="cat-featured">
-{build_player(featured)}
-<h1 class="cat-latest"><span class="cat-eyebrow">{e(eyebrow)} {e(info['label'])}</span> <span class="cat-sep">//</span> <span class="cat-title-link">{e(topic)}</span></h1>
-<p class="d">{e(when)}{by}</p>
-{read_actions}
-<a class="transcript-toggle" href="{slug(featured)}.html?read=1" data-pagefind-ignore>Read transcript</a>
-{excerpt}
-{speakers_html}
-{flags_html}
-{watch_yt}
-{cite_section}
-</section>
-{CATEGORY_INTRO.get(stype, "")}
+    pair = "".join(card(x, "half") for x in recent[:2])
+    body = f"""<div class="cat-index">
 {CATEGORY_CTA_TOP.get(stype, "")}
-{recent_section}
+{card(featured, "hero")}
+{f'<div class="ci-pair">{pair}</div>' if pair else ""}
+<section class="cat-list" id="cat-all"><h2>{e(info['label'])} archive ({len(ordered)})</h2><ul class="sessions">{rows}</ul></section>
+{CATEGORY_INTRO.get(stype, "")}
 {FOOTER}
-</div>
-<aside class="cat-list"><h2>All {e(info['plural'])} ({len(ordered)})</h2><ul class="sessions">{rows}</ul></aside>
-</div>{CATEGORY_PLAYER_JS}"""
+</div>"""
 
     page = canonical_url(f"{info['plural'].lower()}/")
     desc = lib_seo.clip_text(f"{'A featured' if override_num is not None else 'The most recent'} Techspressionism {info['label']} and the full archive of "
                               f"{len(ordered)} recordings, each with a searchable, citable transcript.")
-    head = build_header(NAV_CORPUS, "", video_scope=True)
-    sticky_head = build_header(NAV_CORPUS, "", sid="-sticky", strip="sticky", video_scope=True)
+    head = build_header(NAV_CORPUS, "")
+    sticky_head = build_header(NAV_CORPUS, "", sid="-sticky", strip="sticky")
     ld = lib_seo.about_graph(base=canonical_url(""), brand=BRAND, org_name=ORG_NAME, org_url=ORG_URL, page_url=page, description=desc,
                              trail=[(BRAND, canonical_url("")), (info["plural"], page)]) if page else None
     html_page = (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                  f'<title>{e(info["plural"])}</title>\n{FONT_LINKS}\n<link rel="stylesheet" href="style.css">\n'
-                 f'<script>document.documentElement.className+=" js"</script>\n</head>\n<body class="person-page category-page">\n{head}\n'
+                 f'<script>document.documentElement.className+=" js"</script>\n</head>\n<body class="person-page cat-index-page">\n{head}\n'
                  f'<div class="stickyheader" id="stickytitle">{sticky_head}</div>\n'
                  f'<main class="person category">\n{body}\n</main>\n</body>\n</html>\n')
     seo = dict(title=f"{info['plural']} — {BRAND}", social_title=f"{info['plural']} — {BRAND}", description=desc, url=page,
