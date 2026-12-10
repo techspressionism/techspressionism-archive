@@ -48,6 +48,9 @@ ARCHIVE_CSS = (
     "body:not(.home) header.site .hright{width:19.5rem}}"
     "@media (max-width:44.99rem){header.site .wpgroup{padding-right:64px!important;justify-content:flex-start!important}}"
     "@media (min-width:45rem){body.home .wpstrip .wpgroup{padding-right:calc(max(40px,(100vw - 1200px)/2) + 34px)!important}}"
+    # Home link + language pill share the menu lines' centerline (Colin, 10 December 2026: they sat slightly lower).
+    # Lines: 22px + 3x2px over 18px = centre 31px; the row's centre was 40px. Visual shift only, nothing else moves.
+    "header.site .wpgroup{position:relative;top:-9px}"
     "body.tsf-open{overflow:hidden}"
     ".tsf-footer{margin-top:0}"
 )
