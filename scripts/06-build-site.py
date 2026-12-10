@@ -780,18 +780,18 @@ section.synopsis h2, section.video-desc h2, section.journal-mentions h2 { margin
 .cat-featured .d { margin:0; color:#000; font-size:.9rem; }
 /* Category pages on phones and tablets (Colin 2026-12-10: "easier access to the list" instead of scrolling through the whole latest
    recording first; same on every category). The featured recording shows just video, title, date and the watch/read actions, with
-   "More about this ..." linking to its own page (which has the synopsis, participants and citation); then the CTA, two recent cards,
-   then the full list, then the footer. A jump link at the top goes straight to the list. Desktop (64rem+) is unchanged: list in the sidebar. */
-.cat-jump, .cat-feat-more { display:none; }
+   "More about this ..." linking to its own page (which has the synopsis, participants and citation) -- on desktop too; then the CTA,
+   two recent cards, then the full list, then the footer. A jump link at the top goes straight to the list. Desktop keeps the list in the sidebar. */
+.cat-jump { display:none; }
+.cat-feat-extra { display:none; }   /* every size (Colin 2026-12-10: the category page is not a recording page); the recording's own page has it all */
+.cat-feat-more { display:inline-block; margin:1rem 0 1.6rem; font-weight:700; color:var(--accent); }
 @media (max-width:63.99rem) {
   .catpage-grid { display:flex; flex-direction:column; }
   .catpage-grid > .cat-main { display:contents; }
   body.category-page main.category { display:flex; flex-direction:column; }   /* phones flatten .catpage-grid itself (pinned-video rule), so main is the flex box there */
   .catpage-grid aside.cat-list { order:5; margin-top:.5rem; }
   .catpage-grid .sitefoot { order:10; }
-  .cat-feat-extra { display:none; }
   .cat-jump { display:block; align-self:flex-end; margin:.2rem 0 .8rem; font-size:.95rem; font-weight:700; color:var(--accent); }
-  .cat-feat-more { display:inline-block; margin:1rem 0 1.6rem; font-weight:700; color:var(--accent); }
   .cat-recent li:nth-child(n+3) { display:none; }
   .cat-recent { grid-template-columns:1fr 1fr; }
 }
