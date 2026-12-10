@@ -472,9 +472,9 @@ def build_header(corpus, active="", sid="", strip=True, h1=False, video_scope=Fa
             + build_topnav(corpus, active) + '\n'
             + build_browse_links(corpus, active) + '\n'
             f'<div class="hright">{hright_prefix}<form class="hsearch{" scoped" if video_scope else ""}" action="index.html" method="get" role="search">'
-            '<input type="search" name="q" placeholder="Search for anything&hellip;" aria-label="Search for anything" required>'
+            '<input type="search" name="q" placeholder="Search transcripts&hellip;" aria-label="Search transcripts" aria-describedby="shint" required>'
             + ('<label class="vscope" title="Search only this video"><input type="checkbox" aria-label="Search only this video"><span>in this video</span></label>' if video_scope else '') +
-            '</form></div></div></header>')
+            '<span class="shint" id="shint">Finds any word spoken in the recordings and plays the video from that moment.</span></form></div></div></header>')
 
 
 FONT_LINKS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,400;1,700;1,800&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">'
@@ -591,7 +591,10 @@ header.site .wrap { container-type:inline-size; }
 .topnav a.chip[aria-current="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
 .topnav .n { opacity:.7; font-size:.8em; margin-left:.3rem; }
 header.site .hright { margin:0 0 0 auto; display:flex; flex-direction:column; gap:.4rem; }
-header.site .hsearch { margin:0; }
+header.site .hsearch { margin:0; position:relative; }
+/* What the box does (Colin, 10 December 2026: "some way of explaining what it actually does"): shown under the box while it is focused and still empty */
+header.site .hsearch .shint { display:none; position:absolute; left:0; right:0; top:100%; z-index:30; margin-top:4px; padding:.45rem .7rem; background:#fff; border:1px solid var(--line); font-size:.8rem; font-weight:400; line-height:1.35; color:#444; white-space:normal; text-align:left; }
+header.site .hsearch:focus-within input[type=search]:placeholder-shown ~ .shint { display:block; }
 header.site .hsearch input { font:inherit; font-weight:700; width:18rem; max-width:100%; height:2.9rem; padding:.4rem 1rem .4rem 2.8rem; border:2px solid var(--accent); border-radius:0; color:var(--fg);
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 1rem center / 1.2rem; }
 header.site .hsearch input::placeholder { color:#757575; opacity:1; }
@@ -2890,7 +2893,7 @@ window.addEventListener('DOMContentLoaded', () => {{
       showImages: false,
       pageSize: 8,
       sort: sortValue,
-      translations: {{ placeholder: "Search for anything…", zero_results: "No matches for [SEARCH_TERM]", many_results: "[COUNT] video search results for [SEARCH_TERM]", one_result: "[COUNT] video search result for [SEARCH_TERM]" }},
+      translations: {{ placeholder: "Search transcripts…", zero_results: "No matches for [SEARCH_TERM]", many_results: "[COUNT] video search results for [SEARCH_TERM]", one_result: "[COUNT] video search result for [SEARCH_TERM]" }},
       processResult: (result) => {{
         // Pagefind derives its own base URL from bundlePath, so result URLs
         // already resolve correctly under a project subpath. Add a direct
