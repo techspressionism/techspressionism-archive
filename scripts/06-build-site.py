@@ -3705,7 +3705,7 @@ def build_category_page(stype, entries):
     recent_section = f'<h2 class="cat-kicker cat-recent-label">Recent {e(info["plural"])}</h2>\n{recent_html}' if recent_html else ""
     body = f"""<div class="catpage-grid">
 <div class="cat-main">
-<a class="cat-jump" href="#cat-all" data-pagefind-ignore>All {len(ordered)} {e(info['plural'])} &darr;</a>
+<a class="cat-jump" href="#cat-all" data-pagefind-ignore>{e(info['label'])} Archive: all {len(ordered)} &darr;</a>
 <section class="cat-featured">
 {build_player(featured)}
 <h1 class="cat-latest"><span class="cat-eyebrow">{e(eyebrow)} {e(info['label'])}</span> <span class="cat-sep">//</span> <span class="cat-title-link">{e(topic)}</span></h1>
@@ -3726,7 +3726,7 @@ def build_category_page(stype, entries):
 {recent_section}
 {FOOTER}
 </div>
-<aside class="cat-list" id="cat-all"><h2>All {e(info['plural'])} ({len(ordered)})</h2><ul class="sessions">{rows}</ul></aside>
+<aside class="cat-list" id="cat-all"><h2>{e(info['label'])} Archive ({len(ordered)})</h2><ul class="sessions">{rows}</ul></aside>
 </div>{CATEGORY_PLAYER_JS}"""
 
     page = canonical_url(f"{info['plural'].lower()}/")
