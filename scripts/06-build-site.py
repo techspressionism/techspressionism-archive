@@ -367,7 +367,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // (see the max-width:44.99rem block) and just use the plain CSS formula -- no menu bar alongside to lock to.
   var title = document.querySelector("header.site .wrap > strong");
   var link = title && title.querySelector("a");
-  var beta = title && title.querySelector(".beta");
+  var beta = link;   // [BETA] label removed (Colin 2026-12-10); the title link itself sets the width
   var menu = document.querySelector("header.site .browse-links");
   if (!title || !link || !beta || !menu) return;
   function lockWidth() {
@@ -467,8 +467,7 @@ def build_header(corpus, active="", sid="", strip=True, h1=False, video_scope=Fa
             hright_prefix = build_wp_strip(merged=True, variant="-mobile", include_global=False)
         else:
             hright_prefix = build_wp_strip(sticky=(strip == "sticky"), merged=True)
-    return (pre_html + '<header class="site"><div class="wrap">' + ('<h1 class="sitetitle">' if h1 else '') + '<strong><a href="index.html">Techspressionism Video Archive</a> '
-            '<span class="beta">[BETA]</span></strong>' + ('</h1>' if h1 else '') + '\n'
+    return (pre_html + '<header class="site"><div class="wrap">' + ('<h1 class="sitetitle">' if h1 else '') + '<strong><a href="index.html">Techspressionism Video Archive</a></strong>' + ('</h1>' if h1 else '') + '\n'
             + build_topnav(corpus, active) + '\n'
             + build_browse_links(corpus, active) + '\n'
             f'<div class="hright">{hright_prefix}<form class="hsearch{" scoped" if video_scope else ""}" action="index.html" method="get" role="search">'
