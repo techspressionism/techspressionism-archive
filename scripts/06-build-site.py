@@ -1074,6 +1074,13 @@ body.home.searching main { max-width:60rem; }
 # The category pills in the header are hidden for now (they stay in the markup). "show_type_pills": true in
 # data/site-config.json brings them back.
 HIDE_PILLS_CSS = "\nheader.site .topnav { display:none !important; }\n"
+SUBNAV_CSS = """
+/* Subnav, sitewide rule (Colin 2026-12-10): current page red, other links black, hover red. Archive HOMEPAGE keeps all links red (Colin 2026-12-10 "Keep all red on archive homepage"). */
+body:not(.home) header.site .browse-links a { color:var(--fg) !important; font-weight:400 !important; text-decoration:none !important; }
+body:not(.home) header.site .browse-links a[aria-current="true"],
+body:not(.home) header.site .browse-links a:hover,
+body:not(.home) header.site .browse-links a:focus-visible { color:var(--accent) !important; }
+"""
 HIDE_FILTERS_CSS = "\n#search .pagefind-ui__filter-panel, #search .filters-toggle { display:none !important; }\n"
 
 PAGE_TMPL = """<!doctype html>
@@ -4820,9 +4827,9 @@ def main():
     load_people(corpus)
     SITE_DIR.mkdir(exist_ok=True)
     global CSS_VERSION
-    css_text = STYLE + PERSON_CSS + WP_MENU_CSS + ("" if SITE_CONFIG.get("show_search_filters") else HIDE_FILTERS_CSS) + ("" if SITE_CONFIG.get("show_type_pills") else HIDE_PILLS_CSS)
+    css_text = STYLE + PERSON_CSS + WP_MENU_CSS + SUBNAV_CSS + ("" if SITE_CONFIG.get("show_search_filters") else HIDE_FILTERS_CSS) + ("" if SITE_CONFIG.get("show_type_pills") else HIDE_PILLS_CSS)
     CSS_VERSION = hashlib.md5(css_text.encode()).hexdigest()[:8]
-    (SITE_DIR / "style.css").write_text(STYLE + PERSON_CSS + WP_MENU_CSS + ("" if SITE_CONFIG.get("show_search_filters") else HIDE_FILTERS_CSS) + ("" if SITE_CONFIG.get("show_type_pills") else HIDE_PILLS_CSS))
+    (SITE_DIR / "style.css").write_text(STYLE + PERSON_CSS + WP_MENU_CSS + SUBNAV_CSS + ("" if SITE_CONFIG.get("show_search_filters") else HIDE_FILTERS_CSS) + ("" if SITE_CONFIG.get("show_type_pills") else HIDE_PILLS_CSS))
     for old in SITE_DIR.glob("*.html"):                     # the old .html addresses are gone
         if old.name != "index.html":
             old.unlink()
