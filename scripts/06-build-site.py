@@ -929,6 +929,7 @@ body.searching #intro-block { display:none; }   /* while searching, the results 
 .pagefind-ui mark { background:none; color:var(--accent); font-weight:700; padding:0; }
 .beta { font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-style:normal; font-weight:700; font-size:.6em; color:var(--accent); margin-left:.4em; white-space:nowrap; vertical-align:3px; }   /* default baseline alignment left more space above than below (small text's bottom sat on the big text's baseline) -- per Colin 2026-09-22. vertical-align:middle wasn't enough (still 13px above vs 8px below, the parent's line metrics don't put "middle" where you'd expect); +3px from baseline measured as the value that actually equalizes it (~10px both sides) */
 .intro { color:var(--fg); max-width:44rem; margin:.2rem 0 .6rem; }
+.intro.moment { border-left:2px solid var(--accent); padding-left:.8rem; margin:.2rem 0 1.4rem; }
 .tagline { font-size:inherit; }   /* same size as the About heading; lines fill the width (no balanced wrapping) */
 .intro .watch-ref { color:var(--accent); font-weight:600; }
 .yt-jump { white-space:nowrap; font-size:.85em; }
@@ -2676,6 +2677,7 @@ INDEX_TMPL = """<!doctype html>
 <div class="stickyheader" id="stickytitle">{sticky_header}</div>
 <main>
 <div id="intro-block">
+<p class="intro moment"><strong>Searchable to the moment.</strong> Unlike most video archives, every recording here is transcribed line by line, so a search for a word, idea or name opens the video at the exact moment it is spoken. Try <a href="index.html?q=pen+plotter">pen plotter</a>, <a href="index.html?q=glitch">glitch</a> or <a href="index.html?q=Expressionism">Expressionism</a>.</p>
 {browse}
 <p class="intro">The Techspressionism Video Archive is a searchable, citable archive of recordings related to Techspressionism published from {first_year}&ndash;{latest_year}.
 The Archive can serve as a research tool for scholars, historians, and anyone with an interest in Techspressionism.
