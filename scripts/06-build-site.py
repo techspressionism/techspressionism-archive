@@ -778,6 +778,23 @@ section.synopsis h2, section.video-desc h2, section.journal-mentions h2 { margin
 .cat-latest.wrapped .cat-sep { display:none; }   /* too long for one line: JS below detects the title wrapped to its own line and adds this class -- drop the "//", the title goes red and starts its own line cleanly */
 .cat-latest.wrapped .cat-title-link { display:block; color:var(--accent); }
 .cat-featured .d { margin:0; color:#000; font-size:.9rem; }
+/* Category pages on phones and tablets (Colin 2026-12-10: "easier access to the list" instead of scrolling through the whole latest
+   recording first; same on every category). The featured recording shows just video, title, date and the watch/read actions, with
+   "More about this ..." linking to its own page (which has the synopsis, participants and citation); then the CTA, two recent cards,
+   then the full list, then the footer. A jump link at the top goes straight to the list. Desktop (64rem+) is unchanged: list in the sidebar. */
+.cat-jump, .cat-feat-more { display:none; }
+@media (max-width:63.99rem) {
+  .catpage-grid { display:flex; flex-direction:column; }
+  .catpage-grid > .cat-main { display:contents; }
+  body.category-page main.category { display:flex; flex-direction:column; }   /* phones flatten .catpage-grid itself (pinned-video rule), so main is the flex box there */
+  .catpage-grid aside.cat-list { order:5; margin-top:.5rem; }
+  .catpage-grid .sitefoot { order:10; }
+  .cat-feat-extra { display:none; }
+  .cat-jump { display:block; align-self:flex-end; margin:.2rem 0 .8rem; font-size:.95rem; font-weight:700; color:var(--accent); }
+  .cat-feat-more { display:inline-block; margin:1rem 0 1.6rem; font-weight:700; color:var(--accent); }
+  .cat-recent li:nth-child(n+3) { display:none; }
+  .cat-recent { grid-template-columns:1fr 1fr; }
+}
 .cat-recent { list-style:none; margin:0 0 2rem; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:1.2rem; }
 .cat-recent a { display:block; color:inherit; }
 .cat-recent img { width:100%; height:auto; border-radius:4px; display:block; margin-bottom:.4rem; }
@@ -3688,24 +3705,28 @@ def build_category_page(stype, entries):
     recent_section = f'<h2 class="cat-kicker cat-recent-label">Recent {e(info["plural"])}</h2>\n{recent_html}' if recent_html else ""
     body = f"""<div class="catpage-grid">
 <div class="cat-main">
+<a class="cat-jump" href="#cat-all" data-pagefind-ignore>All {len(ordered)} {e(info['plural'])} &darr;</a>
 <section class="cat-featured">
 {build_player(featured)}
 <h1 class="cat-latest"><span class="cat-eyebrow">{e(eyebrow)} {e(info['label'])}</span> <span class="cat-sep">//</span> <span class="cat-title-link">{e(topic)}</span></h1>
 <p class="d">{e(when)}{by}</p>
 {read_actions}
 <a class="transcript-toggle" href="{slug(featured)}.html?read=1" data-pagefind-ignore>Read transcript</a>
+<div class="cat-feat-extra">
 {excerpt}
 {speakers_html}
 {flags_html}
 {watch_yt}
 {cite_section}
+</div>
+<a class="cat-feat-more" href="{slug(featured)}.html" data-pagefind-ignore>More about this {e(info['label'].lower())} &rarr;</a>
 </section>
 {CATEGORY_INTRO.get(stype, "")}
 {CATEGORY_CTA_TOP.get(stype, "")}
 {recent_section}
 {FOOTER}
 </div>
-<aside class="cat-list"><h2>All {e(info['plural'])} ({len(ordered)})</h2><ul class="sessions">{rows}</ul></aside>
+<aside class="cat-list" id="cat-all"><h2>All {e(info['plural'])} ({len(ordered)})</h2><ul class="sessions">{rows}</ul></aside>
 </div>{CATEGORY_PLAYER_JS}"""
 
     page = canonical_url(f"{info['plural'].lower()}/")
