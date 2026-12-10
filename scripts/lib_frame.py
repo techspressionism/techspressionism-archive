@@ -76,25 +76,29 @@ GTRANSLATE = """<div class="gtranslate_wrapper" id="gt-wrapper-56693233" data-pa
 LIVE_JS = """<script data-pagefind-ignore>
 (function(){
   var ov=document.getElementById('tsf-overlay'); if(!ov) return;
-  function open(){ov.hidden=false;document.body.classList.add('tsf-open');document.querySelectorAll('.tsf-toggle').forEach(function(b){b.setAttribute('aria-expanded','true')});var c=ov.querySelector('.tsf-close');if(c)c.focus();}
+  // Focus moves to the close button only for keyboard users, so a tap does not draw a red focus box around the X.
+  function open(kb){ov.hidden=false;document.body.classList.add('tsf-open');document.querySelectorAll('.tsf-toggle').forEach(function(b){b.setAttribute('aria-expanded','true')});var c=ov.querySelector('.tsf-close');if(c&&kb)c.focus();}
   function close(){ov.hidden=true;document.body.classList.remove('tsf-open');document.querySelectorAll('.tsf-toggle').forEach(function(b){b.setAttribute('aria-expanded','false')});}
   document.addEventListener('click',function(e){
-    if(e.target.closest('.tsf-toggle')){e.preventDefault();open();}
+    if(e.target.closest('.tsf-toggle')){e.preventDefault();open(e.detail===0);}
     else if(e.target.closest('.tsf-close')){e.preventDefault();close();}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
-  // Live refresh: swap in the current WordPress menu/footer if it changed since this page was built.
-  var baked=document.documentElement.getAttribute('data-tsf-version');
-  if(!window.fetch||!baked) return;
-  fetch('/wp-json/ts/v1/frame',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(f){
-    if(!f||!f.version||f.version===baked) return;
+  // Live sync (Colin, 10 December 2026: "any time there is a menu change, it should be reflected on archive
+  // pages", "this needs to happen automatically"): on every page view, load the current WordPress frame and
+  // swap in its menu overlay, footer and CSS wherever they differ from what this page was built with. No
+  // version check, so a CSS-only change on the WordPress side shows up too. No archive push needed.
+  if(!window.fetch) return;
+  fetch('/wp-json/ts/v1/frame',{credentials:'omit',cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(f){
+    if(!f||!f.menu_html) return;
     var t=document.createElement('template');
-    t.innerHTML=f.menu_html; var nov=t.content.querySelector('.tsf-overlay'); var nav=nov&&nov.querySelector('nav');
-    if(nav){var old=ov.querySelector('nav'); if(old) old.replaceWith(nav);}
-    t.innerHTML=f.footer_html; var nf=t.content.querySelector('.tsf-footer'); var of=document.querySelector('.tsf-footer');
-    if(nf&&of){nf.setAttribute('data-pagefind-ignore','');of.replaceWith(nf);}
-    var st=document.getElementById('tsf-css'); if(st&&f.css) st.textContent=f.css+""" + json.dumps(ARCHIVE_CSS) + """;
-    document.documentElement.setAttribute('data-tsf-version',f.version);
+    t.innerHTML=f.menu_html; var nov=t.content.querySelector('.tsf-overlay');
+    if(nov&&nov.innerHTML!==ov.innerHTML){var open_=!ov.hidden;ov.innerHTML=nov.innerHTML;ov.hidden=!open_;}
+    if(f.footer_html){t.innerHTML=f.footer_html; var nf=t.content.querySelector('.tsf-footer'); var of=document.querySelector('.tsf-footer');
+      if(nf&&of&&nf.innerHTML!==of.innerHTML){nf.setAttribute('data-pagefind-ignore','');of.replaceWith(nf);}}
+    var st=document.getElementById('tsf-css'); var css=(f.css||'')+""" + json.dumps(ARCHIVE_CSS) + """;
+    if(st&&st.textContent!==css) st.textContent=css;
+    if(f.version) document.documentElement.setAttribute('data-tsf-version',f.version);
   }).catch(function(){});
 })();
 </script>"""
