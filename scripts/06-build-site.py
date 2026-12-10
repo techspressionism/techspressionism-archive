@@ -356,22 +356,6 @@ LANGUAGES = [
 
 
 GLOBAL_LANG_JS = """<script>
-function tvaSetLanguage(lang) {
-  var host = location.hostname;
-  if (!lang) {
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + host + ";";
-  } else {
-    document.cookie = "googtrans=/en/" + lang + "; path=/";
-  }
-  location.reload();
-}
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
-}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<script>
 document.addEventListener("DOMContentLoaded", function () {
   // lock the site title's rendered width to the menu bar's (Salons // Interviews // ...) own rendered width,
   // in the tablet tier (45rem-63.99rem, i.e. 720-1023px) where they share a grid row -- per Colin 2026-09-22
@@ -431,25 +415,15 @@ def build_wp_strip(sticky=False, merged=True, variant="", include_global=True):
     tvaSetLanguage()/Google Translate setup) -- needed on a page's SECOND non-sticky copy (home's mobile-variant
     one) so that setup is emitted exactly once per page, not duplicated. Every instance, sticky or not, still
     gets its own tiny cookie-restore script (each dropdown needs its own id-scoped copy)."""
-    id_suffix = ("-sticky" if sticky else "") + variant
-    lang_opts = "".join(f'<option value="{code}">{e(label)}</option>' for code, label in LANGUAGES)
-    lang_switch = (f'<div class="langswitch" data-pagefind-ignore>'
-                   f'<select id="lang-select{id_suffix}" aria-label="Translate this page" onchange="tvaSetLanguage(this.value)">'
-                   f'<option value="">Language</option>{lang_opts}</select></div>')
-    wpgroup = (f'<div class="wpgroup"><a class="wphome" href="https://techspressionism.com/" title="Back to techspressionism.com">'
-               f'{HOME_SVG}<span>Techspressionism.com</span></a>{lang_switch}</div>')
+    # Colin, 10 December 2026: archive pages use the main site's own header controls -- its outline home icon
+    # beside the menu button (scripts/lib_frame.py) and the site-wide GTranslate widget for translation -- so the
+    # archive's own home link and Language pill are gone. An empty .wpgroup keeps their slot (34px tall, same
+    # width), so the title, category links and search box stay exactly where they were.
+    wpgroup = '<div class="wpgroup" aria-hidden="true"></div>'
     html = wpgroup if merged else f'<div class="wpstrip">{wpgroup}</div>'
-    # each instance just restores its own dropdown's value from the cookie on load -- alignment is pure CSS now
-    instance_js = f"""<script>
-document.addEventListener("DOMContentLoaded", function () {{
-  var sel = document.getElementById("lang-select{id_suffix}");
-  var m = document.cookie.match(/googtrans=\\/en\\/([a-zA-Z-]+)/);
-  if (m && sel) sel.value = m[1];
-}});
-</script>"""
     if sticky or not include_global:
-        return html + "\n" + instance_js
-    return html + "\n" + instance_js + '\n<div id="google_translate_element" hidden></div>\n' + GLOBAL_LANG_JS
+        return html
+    return html + "\n" + GLOBAL_LANG_JS
 
 
 WP_MENU_CSS = """
