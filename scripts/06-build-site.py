@@ -3160,8 +3160,12 @@ def load_people(corpus):
     PEOPLE = data["people"]
     exhibitions = data["exhibitions"]
     status = json.loads((ROOT / "data" / "link-status.json").read_text()) if (ROOT / "data" / "link-status.json").exists() else {}
+    overrides = ROOT / "data" / "artist-location-overrides.json"   # "City, ST, USA" / "City, PR, Canada" (Colin 2026-12-10)
+    locs = json.loads(overrides.read_text()).get("locations", {}) if overrides.exists() else {}
     PERSON_BY_NORM.clear()
     for p in PEOPLE:
+        if p.get("id") in locs:
+            p["location"] = locs[p["id"]]
         p["exhibition_labels"] = exhibitions
         p["speaks"], p["mentions"], p["interviews"] = {}, [], []
         for n in [p["name"]] + p.get("aliases", []):
