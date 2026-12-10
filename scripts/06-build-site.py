@@ -472,7 +472,7 @@ def build_header(corpus, active="", sid="", strip=True, h1=False, video_scope=Fa
             + build_topnav(corpus, active) + '\n'
             + build_browse_links(corpus, active) + '\n'
             f'<div class="hright">{hright_prefix}<form class="hsearch{" scoped" if video_scope else ""}" action="index.html" method="get" role="search">'
-            '<input type="search" name="q" placeholder="Search for anything&hellip;" aria-label="Search for anything" required>'
+            '<input type="search" name="q" placeholder="Search transcripts&hellip;" aria-label="Search transcripts" required>'
             + ('<label class="vscope" title="Search only this video"><input type="checkbox" aria-label="Search only this video"><span>in this video</span></label>' if video_scope else '') +
             '</form></div></div></header>')
 
@@ -2890,7 +2890,7 @@ window.addEventListener('DOMContentLoaded', () => {{
       showImages: false,
       pageSize: 8,
       sort: sortValue,
-      translations: {{ placeholder: "Search for anything…", zero_results: "No matches for [SEARCH_TERM]", many_results: "[COUNT] video search results for [SEARCH_TERM]", one_result: "[COUNT] video search result for [SEARCH_TERM]" }},
+      translations: {{ placeholder: "Search transcripts…", zero_results: "No matches for [SEARCH_TERM]", many_results: "[COUNT] video search results for [SEARCH_TERM]", one_result: "[COUNT] video search result for [SEARCH_TERM]" }},
       processResult: (result) => {{
         // Pagefind derives its own base URL from bundlePath, so result URLs
         // already resolve correctly under a project subpath. Add a direct
