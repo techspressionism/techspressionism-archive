@@ -1,0 +1,4 @@
+{
+ "_comment": "Portraits added outside the ts-portraits review tool, merged by fetch-approved-portraits.py. A portrait published in the tool for the same id wins.",
+ "caro-ramonde": {"file": "caro-ramonde.jpg", "opt": "manual-A", "recording": "salon-099", "t": 6290, "note": "Colin 2026-12-11 picked candidate A (Salon 99, ~1:44:50)"}
+}

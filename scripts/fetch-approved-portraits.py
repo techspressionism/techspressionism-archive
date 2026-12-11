@@ -36,6 +36,13 @@ def main():
         if not same:
             f.write_bytes(get(a["final"]))
         new[pid] = {"file": f"{pid}.jpg", "opt": a["opt"], "recording": a["recording"], "t": a["t"] or 0}
+    manual_dir = ROOT / "assets" / "artist-portraits-manual"     # portraits Colin picked outside the tool (e.g. Caro Ramonde, 2026-12-11)
+    manual = json.loads((manual_dir / "manual.json").read_text()) if (manual_dir / "manual.json").exists() else {}
+    for pid, m in manual.items():
+        if pid.startswith("_") or pid in new or not (manual_dir / m["file"]).exists():
+            continue
+        (OUT_DIR / f"{pid}.jpg").write_bytes((manual_dir / m["file"]).read_bytes())
+        new[pid] = {"file": f"{pid}.jpg", "opt": m.get("opt", "manual"), "recording": m.get("recording", ""), "t": m.get("t", 0)}
     for pid in set(old) - set(new):          # removed in the tool: drop it here too
         (OUT_DIR / old[pid]["file"]).unlink(missing_ok=True)
     OUT_JSON.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
