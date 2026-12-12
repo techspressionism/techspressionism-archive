@@ -3506,7 +3506,7 @@ main.person.category { max-width:84rem; }   /* wider: the category pages' two-co
 .person-info .facts { margin-bottom:0; }
 .person-head ~ .person-artwork { text-align:center; }
 .person-head ~ .person-artwork img { margin:0 auto; }
-@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 0 1.1rem; } }
+@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 auto 1.1rem; } .person-head .person-portrait figcaption { text-align:center; } .person-info h1 { text-align:center; } }   /* a phone: headshot, its caption (the figure's own width) and the name centred; desktop unchanged (Colin 2026-12-12) */
 .person .born { margin:0 0 .2rem; }
 .person .where { color:var(--muted); margin:0 0 .8rem; }
 .person .links { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:0 0 1.5rem; }
