@@ -1,4 +1,18 @@
 {
- "_comment": "Portraits added outside the ts-portraits review tool, merged by fetch-approved-portraits.py. A portrait published in the tool for the same id wins.",
- "caro-ramonde": {"file": "caro-ramonde.jpg", "opt": "manual-A", "recording": "salon-099", "t": 6290, "note": "Colin 2026-12-11 picked candidate A (Salon 99, ~1:44:50)"}
+ "_comment": "Portraits added outside the ts-portraits review tool, merged by fetch-approved-portraits.py. A portrait published in the tool for the same id wins, unless the entry has \"override\": true.",
+ "caro-ramonde": {
+  "file": "caro-ramonde.jpg",
+  "opt": "manual-A",
+  "recording": "salon-099",
+  "t": 6290,
+  "note": "Colin 2026-12-11 picked candidate A (Salon 99, ~1:44:50)"
+ },
+ "victor-acevedo": {
+  "file": "victor-acevedo.jpg",
+  "opt": "manual-colin",
+  "recording": "interview-021",
+  "t": 0,
+  "override": true,
+  "note": "Colin 2026-12-12 supplied this B&W portrait to replace tool pick B (same Interview #21 setting)"
+ }
 }
