@@ -3354,6 +3354,8 @@ def build_person_page(p, variant=False):
         parts.append(f'<p class="where">{e(p["location"])}</p>')
     if p.get("aliases"):
         parts.append(f'<p class="where">Also appears as {e(", ".join(p["aliases"]))}</p>')
+    if portrait:                       # name, birth and location as one block: on a phone it is centred, its lines sharing the name's left edge (Colin 2026-12-12); no style of its own on desktop
+        parts[head_at:] = ['<div class="person-name">' + "".join(parts[head_at:]) + '</div>']
     if links:
         parts.append(f'<p class="links">{"".join(links)}</p>')
     if facts_html:
@@ -3506,7 +3508,7 @@ main.person.category { max-width:84rem; }   /* wider: the category pages' two-co
 .person-info .facts { margin-bottom:0; }
 .person-head ~ .person-artwork { text-align:center; }
 .person-head ~ .person-artwork img { margin:0 auto; }
-@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 auto 1.1rem; } .person-head .person-portrait figcaption { text-align:center; } .person-info h1 { text-align:center; } }   /* a phone: headshot, its caption (the figure's own width) and the name centred; desktop unchanged (Colin 2026-12-12) */
+@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 auto 1.1rem; } .person-head .person-portrait figcaption { text-align:center; } .person-head .person-name { width:fit-content; max-width:100%; margin:0 auto; } }   /* a phone: headshot, its caption (the figure's own width) and the name block centred, location flush with the name's left edge; desktop unchanged (Colin 2026-12-12) */
 .person .born { margin:0 0 .2rem; }
 .person .where { color:var(--muted); margin:0 0 .8rem; }
 .person .links { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:0 0 1.5rem; }
