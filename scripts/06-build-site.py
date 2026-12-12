@@ -3301,6 +3301,12 @@ def portrait_figure(p):
 
 
 PORTRAIT_SLOT = "<!--ts-portrait-slot-->"
+# on a phone the artist's name stays on one line: shrink its font until it fits; desktop untouched (Colin 2026-12-12)
+NAME_FIT_JS = ("<script>(function(){var h=document.currentScript.parentNode.querySelector('h1');if(!h)return;"
+               "function f(){h.style.fontSize='';h.style.whiteSpace='';if(!window.matchMedia('(max-width:640px)').matches)return;"
+               "h.style.whiteSpace='nowrap';var w=h.clientWidth,s=h.scrollWidth;"
+               "if(s>w){var z=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=(Math.floor(z*w/s*0.97*10)/10)+'px';}}"
+               "f();window.addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);})();</script>")
 
 
 def build_person_page(p, variant=False):
@@ -3323,6 +3329,8 @@ def build_person_page(p, variant=False):
     if exhibitions:
         facts.append(count_link(len(exhibitions), "exhibition", "exhibitions", "exhibitions"))
     facts_html = ' <span class="fsep">/</span> '.join(facts)
+    if p["speaks"] and len(facts) > 2:   # the slash after "times speaking": on a phone it becomes a line break (Colin 2026-12-12)
+        facts_html = ' <span class="fsep">/</span> '.join(facts[:2]) + ' <span class="fsep fsep-brk">/</span> ' + ' <span class="fsep">/</span> '.join(facts[2:])
     links = []
     for k, en in enumerate(p["interviews"]):
         many = f" ({e(fmt_date(en.get('date_recorded')))})" if len(p["interviews"]) > 1 else ""
@@ -3355,7 +3363,7 @@ def build_person_page(p, variant=False):
     if p.get("aliases"):
         parts.append(f'<p class="where">Also appears as {e(", ".join(p["aliases"]))}</p>')
     if portrait:                       # name, birth and location as one block: on a phone it is centred, its lines sharing the name's left edge (Colin 2026-12-12); no style of its own on desktop
-        parts[head_at:] = ['<div class="person-name">' + "".join(parts[head_at:]) + '</div>']
+        parts[head_at:] = ['<div class="person-name">' + "".join(parts[head_at:]) + NAME_FIT_JS + '</div>']
     if links:
         parts.append(f'<p class="links">{"".join(links)}</p>')
     if facts_html:
@@ -3508,7 +3516,7 @@ main.person.category { max-width:84rem; }   /* wider: the category pages' two-co
 .person-info .facts { margin-bottom:0; }
 .person-head ~ .person-artwork { text-align:center; }
 .person-head ~ .person-artwork img { margin:0 auto; }
-@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 auto 1.1rem; } .person-head .person-portrait figcaption { text-align:center; } .person-head .person-name { width:fit-content; max-width:100%; margin:0 auto; } }   /* a phone: headshot, its caption (the figure's own width) and the name block centred, location flush with the name's left edge; desktop unchanged (Colin 2026-12-12) */
+@media (max-width:640px) { .person-head { display:block; } .person-head .person-portrait { margin:0 auto 1.1rem; } .person-head .person-portrait figcaption { text-align:center; } .person-head .person-name { text-align:center; } .person-head .links { justify-content:center; } .person-head .facts { text-align:center; } .person-head .facts .fsep-brk { display:block; height:0; margin:0; overflow:hidden; } }   /* a phone: headshot, caption, name (one line, see NAME_FIT_JS), location, links and counts centred; counts break after "times speaking"; desktop unchanged (Colin 2026-12-12) */
 .person .born { margin:0 0 .2rem; }
 .person .where { color:var(--muted); margin:0 0 .8rem; }
 .person .links { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:0 0 1.5rem; }
