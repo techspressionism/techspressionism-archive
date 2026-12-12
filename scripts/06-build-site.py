@@ -3286,13 +3286,13 @@ def portrait_figure(p):
     en = next((x for x in NAV_CORPUS if slug(x) == pr["recording"]), None)
     if en is None:
         return ""
-    t = max(0, int(pr["t"]))
-    href = f"https://www.youtube.com/watch?v={en['video_id']}&t={t}s"
+    t = None if pr.get("t") is None else max(0, int(pr["t"]))   # t null = exact moment unknown: no "at" time (Victor Acevedo, Colin 2026-12-12)
+    href = f"https://www.youtube.com/watch?v={en['video_id']}" + (f"&t={t}s" if t is not None else "")
     lic_url = SITE_CONFIG.get("license_url") or "https://creativecommons.org/licenses/by/4.0/"
     lic = SITE_CONFIG.get("license_name") or "CC BY 4.0"
     # Wikimedia Commons attribution style (author, licence, "via" source), with the exact watch moment so the still can be cited
     cap = (f'{e(p["name"])}, still from <a href="{e(href)}" target="_blank" rel="noopener">{e(series_name(en))} '
-           f'({e(fmt_date(en.get("date_recorded")))}) at {pill_time(t)}</a>. '
+           f'({e(fmt_date(en.get("date_recorded")))}){" at " + pill_time(t) if t is not None else ""}</a>. '
            f'{e(SITE_CONFIG.get("organization_name") or "Techspressionism")}, '
            f'<a href="{e(lic_url)}" target="_blank" rel="noopener">{e(lic)}</a>, via YouTube')
     return (f'<figure class="person-portrait"><img src="artist-images/portrait-{e(pr["file"])}" width="{PORTRAIT_W}" height="{PORTRAIT_H}" '
