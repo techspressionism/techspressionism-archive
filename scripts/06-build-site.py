@@ -3353,12 +3353,13 @@ def build_person_page(p, variant=False):
                        f'<img src="artist-images/art-{e(work["file"])}" width="{w_}" height="{h_}" alt="{e(cap_ or "Work by " + p["name"])}"></a>'
                        + (f'<figcaption>{e(cap_)}</figcaption>' if cap_ else '') + '</figure>')
     pa = PIONEERS.get("art", {}).get(p["id"])
-    if not artwork and pa and (PIONEERS_ART_DIR / pa["file"]).exists():   # no Southampton work: the Pioneers card image (Colin 2026-12-13)
+    if (not artwork or (pa or {}).get("extra")) and pa and (PIONEERS_ART_DIR / pa["file"]).exists():   # "extra": shown alongside existing artwork (earliest work, Colin 2026-12-13)   # no Southampton work: the Pioneers card image (Colin 2026-12-13)
         (SITE_DIR / "artist-images").mkdir(exist_ok=True)
         shutil.copy2(PIONEERS_ART_DIR / pa["file"], SITE_DIR / "artist-images" / f'pioneer-art-{pa["file"]}')
         w_, h_ = jpeg_size(PIONEERS_ART_DIR / pa["file"]) or (1200, 1200)
         artwork.append(f'<figure class="person-artwork"><a href="{e(PIONEERS["page"])}#{e(p["id"])}">'
-                       f'<img src="artist-images/pioneer-art-{e(pa["file"])}" width="{w_}" height="{h_}" alt="Work by {e(p["name"])}"></a></figure>')
+                       f'<img src="artist-images/pioneer-art-{e(pa["file"])}" width="{w_}" height="{h_}" alt="{e(pa.get("caption") or "Work by " + p["name"])}"></a>'
+                       + (f'<figcaption>{e(pa["caption"])}</figcaption>' if pa.get("caption") else '') + '</figure>')
     if not portrait:                   # no headshot: the Southampton artwork stays at the top, as before
         parts += artwork
         artwork = []

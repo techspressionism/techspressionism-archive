@@ -1,11 +1,44 @@
 {
  "_comment": "Pioneers (techspressionism.com/pioneers/, Colin 2026-12-13: two-way links). Each id = archive artist slug = card anchor on /pioneers/. 'art' = the Pioneers card image, shown on the archive page only when the page has no other artwork; file lives in assets/pioneers-art/.",
  "page": "https://techspressionism.com/pioneers/",
- "ids": ["frank-gillette", "nina-sobell", "darcy-gerbarg", "roz-dimon", "steve-miller", "victor-acevedo", "greg-garvey", "cynthia-beth-rubin", "gregory-little", "anne-morgan-spalter", "annette-weintraub", "suzanne-anker", "adrianne-wortzel", "claudia-hart"],
+ "ids": [
+  "frank-gillette",
+  "nina-sobell",
+  "darcy-gerbarg",
+  "roz-dimon",
+  "steve-miller",
+  "victor-acevedo",
+  "greg-garvey",
+  "cynthia-beth-rubin",
+  "gregory-little",
+  "anne-morgan-spalter",
+  "annette-weintraub",
+  "suzanne-anker",
+  "adrianne-wortzel",
+  "claudia-hart"
+ ],
  "art": {
-  "annette-weintraub": {"file": "annette-weintraub.jpg", "wp_media_id": 14997},
-  "greg-garvey": {"file": "greg-garvey.jpg", "wp_file": "paris-garvey-771x1024.jpg"},
-  "suzanne-anker": {"file": "suzanne-anker.jpg", "wp_media_id": 14998},
-  "claudia-hart": {"file": "claudia-hart.jpg", "wp_media_id": 14999}
+  "annette-weintraub": {
+   "file": "annette-weintraub.jpg",
+   "wp_media_id": 14997
+  },
+  "greg-garvey": {
+   "file": "greg-garvey.jpg",
+   "wp_file": "paris-garvey-771x1024.jpg"
+  },
+  "suzanne-anker": {
+   "file": "suzanne-anker.jpg",
+   "wp_media_id": 14998
+  },
+  "claudia-hart": {
+   "file": "claudia-hart.jpg",
+   "wp_media_id": 14999
+  },
+  "roz-dimon": {
+   "file": "roz-dimon-flowerfall-1986.jpg",
+   "extra": true,
+   "caption": "Roz Dimon, Flowerfall, 1986. Made on an IBM PC at the School of Visual Arts, New York.",
+   "source": "sent by the artist, 2026-12-13"
+  }
  }
 }
