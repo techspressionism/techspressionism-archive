@@ -3336,7 +3336,7 @@ def build_person_page(p, variant=False):
         many = f" ({e(fmt_date(en.get('date_recorded')))})" if len(p["interviews"]) > 1 else ""
         links.append(f'<a href="{en.get("type", "interview")}-{int(en["number"]):03d}.html">Artist Interview{many} &#8599;</a>')   # the interview's page in this archive
     if p["id"] in PIONEERS.get("ids", []):     # two-way link with the Pioneers page (Colin 2026-12-13)
-        links.append(f'<a href="{e(PIONEERS["page"])}#{e(p["id"])}">Techspressionist Pioneers &#8599;</a>')
+        links.append(f'<a href="{e(PIONEERS["page"])}#{e(p["id"])}">Pioneers &#8599;</a>')
     for kind, text in (("website", "Website"), ("instagram", "Instagram"), ("wikipedia", "Wikipedia"), ("nft", "NFT"), ("twitter", "Twitter")):
         for u in p["links"].get(kind, [])[:2]:
             links.append(f'<a href="{e(u)}" target="_blank" rel="noopener">{text} &#8599;</a>')

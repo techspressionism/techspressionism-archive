@@ -1,5 +1,5 @@
 {
- "_comment": "Techspressionist Pioneers (techspressionism.com/pioneers/, Colin 2026-12-13: two-way links). Each id = archive artist slug = card anchor on /pioneers/. 'art' = the Pioneers card image, shown on the archive page only when the page has no other artwork; file lives in assets/pioneers-art/.",
+ "_comment": "Pioneers (techspressionism.com/pioneers/, Colin 2026-12-13: two-way links). Each id = archive artist slug = card anchor on /pioneers/. 'art' = the Pioneers card image, shown on the archive page only when the page has no other artwork; file lives in assets/pioneers-art/.",
  "page": "https://techspressionism.com/pioneers/",
  "ids": ["frank-gillette", "nina-sobell", "darcy-gerbarg", "roz-dimon", "steve-miller", "victor-acevedo", "greg-garvey", "cynthia-beth-rubin", "gregory-little", "anne-morgan-spalter", "annette-weintraub", "suzanne-anker", "adrianne-wortzel", "claudia-hart"],
  "art": {
