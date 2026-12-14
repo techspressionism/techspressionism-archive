@@ -69,6 +69,7 @@ HOME_LINK = ('<a class="tsf-home tsf-archive" href="https://techspressionism.com
 # The site-wide GTranslate floating language switcher, with the settings techspressionism.com uses (widget
 # 56693233, read from the live page 10 December 2026). Same googtrans cookie, so a language picked on either
 # side carries over. dwf.js is the plugin's own file on the same domain.
+HEADER_UI = ('<script defer src="https://techspressionism.com/?rest_route=/ts/v1/header-ui.js" data-pagefind-ignore></script>')   # sitewide header (Colin 2026-12-14): EN|FR switcher, search panel (Moment search default on /archive/), Kanit wordmark; served by WP, hides .tsf-home and the GTranslate float itself
 GTRANSLATE = """<div class="gtranslate_wrapper" id="gt-wrapper-56693233" data-pagefind-ignore></div>
 <script>window.gtranslateSettings=window.gtranslateSettings||{};window.gtranslateSettings[56693233]={"default_language":"en","languages":["ar","zh-CN","nl","en","fr","de","el","iw","hi","id","it","ja","ko","fa","pl","pt","ru","es","sv","th","tr","uk","vi"],"url_structure":"none","flag_style":"3d","flag_size":24,"wrapper_selector":"#gt-wrapper-56693233","alt_flags":[],"switcher_open_direction":"top","switcher_horizontal_position":"right","switcher_vertical_position":"bottom","switcher_text_color":"#666","switcher_arrow_color":"#666","switcher_border_color":"#ccc","switcher_background_color":"#fff","switcher_background_shadow_color":"#efefef","switcher_background_hover_color":"#fff","dropdown_text_color":"#000","dropdown_hover_color":"#fff","dropdown_background_color":"#eee","flags_location":"/wp-content/plugins/gtranslate/flags/"};</script>
 <script src="/wp-content/plugins/gtranslate/js/dwf.js" data-no-optimize="1" data-no-minify="1" data-gt-orig-url="/archive/" data-gt-orig-domain="techspressionism.com" data-gt-widget-id="56693233" defer></script>"""
@@ -173,7 +174,7 @@ def apply_frame(site_dir, frame):
         html = html.replace("</head>", css + "\n</head>", 1)
         html = re.sub(r"<html\b", f'<html data-tsf-version="{version}"', html, count=1)
         idx = html.rfind("</body>")
-        html = html[:idx] + overlay + "\n" + footer + "\n" + LIVE_JS + "\n" + CONVERSION_JS + "\n" + GTRANSLATE + "\n" + html[idx:]
+        html = html[:idx] + overlay + "\n" + footer + "\n" + LIVE_JS + "\n" + CONVERSION_JS + "\n" + GTRANSLATE + "\n" + HEADER_UI + "\n" + html[idx:]
         page.write_text(html, encoding="utf-8")
         n += 1
     return n
