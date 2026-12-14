@@ -1922,11 +1922,14 @@ PLAYER_JS = """<script>
     if (followPause || Date.now() - lastUser < 3000 || Date.now() < holdUntil) return;
     var y = spokenY(active, t);
     if (y === null) return;
-    var band = window.innerWidth < 1024 ? { top: Math.max(box.getBoundingClientRect().bottom, btn ? btn.getBoundingClientRect().bottom : 0), bottom: window.innerHeight } : txBand();
+    var narrow = window.innerWidth < 1024, vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;      // visualViewport: on iPhone Safari the bottom toolbar covers part of innerHeight
+    var band = narrow ? { top: Math.max(box.getBoundingClientRect().bottom, btn ? btn.getBoundingClientRect().bottom : 0), bottom: vh } : txBand();
     var top = band.top, center = (band.top + band.bottom) / 2;
-    // Scrolling starts only once the spoken part has reached the middle: until then it simply moves down the screen by itself (the first turn of a
+    // Phones and tablets (Colin 2026-12-14): the spoken line is kept in the middle of the space below the pinned video at all times, the transcript
+    // scrolling to keep it there (only the very start of a recording, where the page cannot scroll up any further, sits higher).
+    // Desktop: scrolling starts only once the spoken part has reached the middle: until then it simply moves down the screen by itself (the first turn of a
     // recording starts near the top of the text). If it is out of sight (the reader scrolled away, or the video jumped), it is brought back to the middle.
-    if (y <= center && y >= top) { remaining = 0; return; }
+    if (narrow ? Math.abs(y - center) < 6 : (y <= center && y >= top)) { remaining = 0; return; }
     remaining = y - center;
     if (gliding && Date.now() - glideAt > 1500) gliding = false;      // a glide frame that never came (page was in the background) must not block the next one
     if (!gliding) { gliding = true; glideAt = Date.now(); requestAnimationFrame(glide); }
@@ -3238,7 +3241,7 @@ def load_people(corpus):
                                 continue
                             tm = (times[i] if times else (seg.get("para_starts") or [seg["start"]])[k] or seg["start"])
                             if not any(x[3] == tm and x[0] is ent for x in p["mentions"]):
-                                p["mentions"].append((ent, sp, txt, tm))
+                                p["mentions"].append((ent, sp, txt, tm, spans, i))      # the paragraph's sentences + this one's index: short sentences get their neighbours on the artist page
     ARTIST_COUNT = sum(1 for p in PEOPLE if p["speaks"] or p["mentions"])
     for p in PEOPLE:
         p["heard"] = bool(p["speaks"] or p["mentions"])
@@ -3446,23 +3449,43 @@ def build_person_page(p, variant=False):
     if p["mentions"]:
         ms = sorted(p["mentions"], key=lambda m: (m[0].get("date_recorded") or "", m[3]), reverse=True)
         name_rx = re.compile("|".join(re.escape(n) for n in sorted([p["name"]] + p.get("aliases", []), key=len, reverse=True)), re.I)
-        def snippet(txt, span=110):
-            # transcripts often have no punctuation for minutes at a time, so one "sentence" can be a whole run-on turn;
-            # show only a short window around the name, cut at word boundaries (Colin 2026-09-23)
-            m = name_rx.search(txt)
-            if not m or len(txt) <= 2 * span + len(m.group(0)):
+        def snippet(txt, spans, k, min_len=80, cap=420, runon=600, span=250):
+            # the full sentence that names them, never a fixed-length window (Colin 2026-12-14, after Roz Dimon found the short
+            # mentions hard to follow: "it should be the full sentence containing the search term"). A sentence that is still
+            # very short or broken ("Roz Dimon, she actually came up with.") takes a neighbouring sentence, whole, until it
+            # reads as a passage: the next one when it trails off ("...signed on to give..."), otherwise the one before first.
+            # Speech recognition sometimes runs for minutes with no full stop; such a "sentence" (over runon characters) is
+            # still shown as a wide window around the name, cut at word boundaries.
+            if spans and k is not None and k < len(spans):
+                lo = hi = k
+                def size(l, h): return sum(len(spans[j][2]) + 1 for j in range(l, h + 1))
+                trails = spans[k][2].rstrip("\"'\u201d\u2019)]").endswith(("\u2026", "..."))
+                while size(lo, hi) < min_len:
+                    nxt = hi + 1 < len(spans) and size(lo, hi + 1) <= cap
+                    prv = lo > 0 and size(lo - 1, hi) <= cap
+                    if prv and not (trails and nxt):
+                        lo -= 1
+                    elif nxt:
+                        hi += 1
+                    else:
+                        break
+                txt = " ".join(spans[j][2] for j in range(lo, hi + 1))
+            if len(txt) <= runon:
                 return txt
+            m = name_rx.search(txt)
+            if not m:
+                return txt[:runon].rsplit(" ", 1)[0] + " \u2026"
             a, b = max(0, m.start() - span), min(len(txt), m.end() + span)
             if a > 0:
-                k = txt.find(" ", a)
-                a = k + 1 if 0 <= k < m.start() else m.start()
+                q = txt.find(" ", a)
+                a = q + 1 if 0 <= q < m.start() else m.start()
             if b < len(txt):
-                k = txt.rfind(" ", m.end(), b)
-                b = k if k > m.end() else m.end()
+                q = txt.rfind(" ", m.end(), b)
+                b = q if q > m.end() else m.end()
             return ("\u2026 " if a > 0 else "") + txt[a:b].strip() + (" \u2026" if b < len(txt) else "")
         def mrow(m):
-            en, sp, txt, tm = m
-            txt = snippet(txt)
+            en, sp, txt, tm = m[:4]
+            txt = snippet(txt, *(m[4:6] if len(m) >= 6 else (None, None)))
             body = e(re.sub(name_rx, lambda x: "\x00" + x.group(0) + "\x01", txt)).replace("\x00", "<mark>").replace("\x01", "</mark>")
             return (f'<li class="rowitem"><div>&ldquo;{body}&rdquo;<br><span class="sub">{e(sp)} &middot; {e(label(en))} &middot; '
                     f'{e(fmt_date(en.get("date_recorded")))}</span></div>{archive_moment_pill(en, tm)}</li>')
