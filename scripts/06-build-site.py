@@ -3158,6 +3158,23 @@ NO_ARTIST_PAGE = {"chatgpt",       # a voice heard in a recording that is not a 
                   "james dawson"}  # asked not to be listed (Colin 2026-12-14): transcripts keep his words, no artist page or links
 
 
+def clean_credits(credits):
+    """Exhibition credit lines without repeats. The exhibition pages carry most captions twice (once under the image, once in
+    the text), sometimes with a stray "unframed framed." (the image toggle's labels), a doubled full stop or other punctuation;
+    those copies showed as duplicate artworks on artist pages (Colin 2026-12-14, Cynthia Beth Rubin's page)."""
+    out, seen = [], set()
+    for c in credits or []:
+        c = re.sub(r"\s*\bunframed\s+framed\.?\s*$", "", c.strip(), flags=re.I)
+        c = re.sub(r"\.{2,}$", ".", re.sub(r"\s+", " ", c)).strip()
+        if c and c[-1] not in ".!?\")": c += "."
+        c = re.sub(r"\s+,", ",", c)
+        work = re.match(r"(.+?),\s*((?:19|20)\d\d)", c)      # same artist, title and year = the same artwork, whatever the wording after it
+        key = re.sub(r"[^0-9a-z]+", "", (work.group(1) + work.group(2) if work else c).lower())
+        if c and key not in seen:
+            seen.add(key); out.append(c)
+    return out
+
+
 def load_people(corpus):
     """People from data/people.json plus what the recordings say about them: where they speak (identified
     speaker only) and where others name them (whole full name, in a passage whose speaker is identified)."""
@@ -3405,7 +3422,7 @@ def build_person_page(p, variant=False):
             title = e(info.get("label", slug.title()))
             link = (f'<a href="{e(info.get("url", "#"))}" target="_blank" rel="noopener">{title}</a>'
                     if link_ok(info.get("url", "")) else title)
-            sub = "".join(f'<span class="sub">{e(c)}</span><br>' for c in credits[:3])
+            sub = "".join(f'<span class="sub">{e(c)}</span><br>' for c in clean_credits(credits)[:3])
             if slug == "southampton" and profile:
                 sub += f'<span class="sub"><a href="{e(profile)}" target="_blank" rel="noopener">Exhibition artist profile &#8599;</a></span><br>'
             reel = [r for r in p["reels"] if r["exhibition"] == slug]
