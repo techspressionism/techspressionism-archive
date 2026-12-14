@@ -1425,7 +1425,17 @@ PLAYER_JS = """<script>
   function centerTurn(el, smooth) {
     if (!el) return;
     var turn = (el.closest && el.closest('.para')) || el;
-    if (window.innerWidth < 1024) { turn.scrollIntoView(smooth ? { block: 'center', behavior: 'smooth' } : undefined); return; }
+    if (window.innerWidth < 1024) {      // phones/tablets: the middle of the space BELOW the pinned video, not of the whole screen (that put the turn behind the video; Colin 2026-12-14)
+      var narrowPlace = function (behavior) {
+        var th = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--title-h')) || 0, ph = box ? box.offsetHeight : 0;
+        var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight, mid = (th + ph + vh) / 2;
+        window.scrollTo({ top: Math.max(0, turn.getBoundingClientRect().top + window.pageYOffset - mid + 20), behavior: behavior });
+      };
+      narrowPlace(smooth ? 'smooth' : 'auto');
+      setTimeout(function () { narrowPlace('auto'); }, smooth ? 700 : 150);      // the video pins and the tap-to-play bar changes height after the first move
+      setTimeout(function () { if (Date.now() - lastUser > 1500) narrowPlace('auto'); }, 1500);
+      return;
+    }
     function place(behavior) {
       var pn = txPane();
       if (pn) { var b = txBand(); pn.scrollTo({ top: Math.max(0, pn.scrollTop + turn.getBoundingClientRect().top - (b.top + b.bottom) / 2), behavior: behavior }); return; }
@@ -1787,6 +1797,7 @@ PLAYER_JS = """<script>
     stopAt = null; citedMode = false; if (continueBtn) continueBtn.hidden = true;
     closeParaCite();      // playing on: the open citation card folds away
     forced = i; mark(i);
+    if (window.innerWidth < 1024 && para) { holdUntil = Date.now() + 1600; centerTurn(para, true); }      // phones/tablets: the turn moves to the middle below the pinned video at once, before playback starts (on iPhone YouTube's own play button still has to be tapped; Colin 2026-12-14)
     ensureFreshPlayer(seek);
   });
   document.addEventListener('click', function (ev) {         // a moment named in the summary: open the transcript there and play from it
