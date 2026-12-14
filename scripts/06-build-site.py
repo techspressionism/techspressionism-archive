@@ -3151,7 +3151,8 @@ def person_key(name):
     return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", " ", s)).strip()
 
 
-NO_ARTIST_PAGE = {"chatgpt"}        # a voice heard in a recording that is not a person with an artist page
+NO_ARTIST_PAGE = {"chatgpt",       # a voice heard in a recording that is not a person with an artist page
+                  "james dawson"}  # asked not to be listed (Colin 2026-12-14): transcripts keep his words, no artist page or links
 
 
 def load_people(corpus):
