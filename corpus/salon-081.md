@@ -1,7 +1,7 @@
 ---
 type: salon
 number: 81
-title: April 4, 2024
+title: Open Studios
 date_recorded: 2024-04-04
 date_published: 2024-04-04
 video_id: VfiH4ayJbGE

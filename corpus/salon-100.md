@@ -2,7 +2,7 @@
 type: salon
 number: 100
 title: Hello Uzbekistan
-date_recorded: 2025-09-25
+date_recorded: 2025-11-06
 date_published: 2025-11-12
 video_id: XpQRmDG0f5s
 url: "https://www.youtube.com/watch?v=XpQRmDG0f5s"

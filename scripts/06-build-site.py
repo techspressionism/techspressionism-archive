@@ -4873,6 +4873,11 @@ def main():
         write_page(PAGE_NAMES[slug(entry)], add_seo(add_robots(build_session_page(entry, by_type[entry.get('type', 'salon')]), f"{slug(entry)}.html"),
                                                     f"{slug(entry)}.html", seo_for_entry(entry)), 1)
         write_moved_stub(slug(entry), PAGE_NAMES[slug(entry)])
+    # A recording whose title changed keeps its earlier titled address working (data/session-slug-redirects.json: old -> base id)
+    _sr = ROOT / "data" / "session-slug-redirects.json"
+    for _old, _base in ({k: v for k, v in json.loads(_sr.read_text()).items() if k != "_comment"} if _sr.exists() else {}).items():
+        if _base in PAGE_NAMES and _old != PAGE_NAMES[_base] and not (SITE_DIR / _old / "index.html").exists():
+            write_moved_stub(_old, PAGE_NAMES[_base])
 
     if os.environ.get("TVA_WIKIPEDIA_OFFLINE") == "1":
         WIKI.update(lib_wikipedia.refresh(LISTED, offline=True))

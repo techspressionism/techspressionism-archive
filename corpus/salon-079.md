@@ -1,7 +1,7 @@
 ---
 type: salon
 number: 79
-title: ": Photography"
+title: Photography
 date_recorded: 2024-02-01
 date_published: 2024-02-01
 video_id: AXCiQqjVHyA

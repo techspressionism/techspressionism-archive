@@ -2,7 +2,7 @@
 type: salon
 number: 101
 title: Open Mic
-date_recorded: 2025-12-05
+date_recorded: 2025-12-04
 date_published: 2025-12-05
 video_id: l9TiCHiOgpQ
 url: "https://www.youtube.com/watch?v=l9TiCHiOgpQ"

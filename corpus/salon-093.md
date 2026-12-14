@@ -2,7 +2,7 @@
 type: salon
 number: 93
 title: Live From Cape Cod
-date_recorded: 2025-07-20
+date_recorded: 2025-04-03
 date_published: 2025-04-05
 video_id: PrrvyUZvD5k
 url: "https://www.youtube.com/watch?v=PrrvyUZvD5k"
