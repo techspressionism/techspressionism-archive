@@ -190,12 +190,12 @@ def nest(page_html, depth):
     return page_html.replace("location.href='index.html'", f"location.href='{home}'")
 
 
-def write_moved_stub(old, new):
+def write_moved_stub(old, new, target_id=None):
     """The recording's first address (salon-081/) keeps working: a page that sends the visitor to the new one and names it as the canonical address.
     (A permanent 301 redirect for the same addresses can be added in Yoast: wordpress/yoast-redirects.csv.)"""
     if old == new:
         return
-    target = canonical_url(f"{old}.html")           # the new address, absolute when the final address is known
+    target = canonical_url(f"{target_id or old}.html")   # the new address, absolute when the final address is known (target_id: the recording's base id, for an earlier titled address)
     href = target or f"../{new}/"
     (SITE_DIR / old).mkdir(parents=True, exist_ok=True)
     (SITE_DIR / old / "index.html").write_text(
@@ -4877,7 +4877,7 @@ def main():
     _sr = ROOT / "data" / "session-slug-redirects.json"
     for _old, _base in ({k: v for k, v in json.loads(_sr.read_text()).items() if k != "_comment"} if _sr.exists() else {}).items():
         if _base in PAGE_NAMES and _old != PAGE_NAMES[_base] and not (SITE_DIR / _old / "index.html").exists():
-            write_moved_stub(_old, PAGE_NAMES[_base])
+            write_moved_stub(_old, PAGE_NAMES[_base], _base)
 
     if os.environ.get("TVA_WIKIPEDIA_OFFLINE") == "1":
         WIKI.update(lib_wikipedia.refresh(LISTED, offline=True))
