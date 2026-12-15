@@ -1,0 +1,18 @@
+{
+  "_comment": "Press articles about a recording. Recording slug -> list of {title, outlet, date, url, language (optional)}; shown as 'Press' on that recording's page, after 'In the Journal'.",
+  "salon-113": [
+    {
+      "title": "Le 3 décembre 2026, le Techspressionist Salon 113 met à l'honneur les jeunes artistes indiens",
+      "outlet": "lepetitjournal.com Bombay",
+      "date": "November 29, 2026",
+      "language": "French",
+      "url": "https://lepetitjournal.com/inde/a-voir-a-faire/le-3-decembre-2026le-techspressionist-salon-113-met-lhonneur-les-jeunes-artistes-indiens-460690"
+    },
+    {
+      "title": "Techspressionist Salon 113: Indian Digital Artists and Young Creators Come Together Online on 3 December 2026",
+      "outlet": "Yathrae Magazine",
+      "date": "November 26, 2026",
+      "url": "https://www.yathraemagazine.com/techspressionist-salon-113-indian-digital-artists-and-young-creators-come-together-online-on-3-december-2026/"
+    }
+  ]
+}

@@ -74,6 +74,9 @@ SITE_CONFIG = json.loads((ROOT / "data" / "site-config.json").read_text()) if (R
 # Recordings discussed in The Techspressionist Journal: slug -> [{title, url}]. See data/journal-mentions.json.
 JOURNAL_MENTIONS = {k: v for k, v in json.loads((ROOT / "data" / "journal-mentions.json").read_text()).items() if k != "_comment"} \
     if (ROOT / "data" / "journal-mentions.json").exists() else {}
+# Press articles about a recording: slug -> [{title, outlet, date, url, language}]. See data/press-mentions.json (Colin 2026-12-15, Salon 113 India).
+PRESS_MENTIONS = {k: v for k, v in json.loads((ROOT / "data" / "press-mentions.json").read_text()).items() if k != "_comment"} \
+    if (ROOT / "data" / "press-mentions.json").exists() else {}
 ARTIST_REDIRECTS = {k: v for k, v in json.loads((ROOT / "data" / "artist-redirects.json").read_text()).items() if k != "_comment"} \
     if (ROOT / "data" / "artist-redirects.json").exists() else {}
 SUGGEST_MAX = 1200  # characters of the passage carried in the address; a longer one is cut at a word boundary
@@ -2670,7 +2673,7 @@ def build_session_page(entry, siblings=()):
         curator=curator,
         url=e(url),
         speakers=speakers_html,
-        synopsis=journal_mentions_html(entry) + video_description_html(entry) + synopsis_html(entry),
+        synopsis=journal_mentions_html(entry) + press_mentions_html(entry) + video_description_html(entry) + synopsis_html(entry),
         description=description_html(entry),
         flags=flags_html,
         read_actions=read_actions,
@@ -4234,6 +4237,20 @@ def journal_mentions_html(entry):
         return ""
     rows = "".join(f'<li>Discussed in <a href="{e(m["url"])}">{e(m["title"])}</a></li>' for m in items)
     return f'<section class="journal-mentions" data-pagefind-ignore><h2>In the Journal</h2><ul>{rows}</ul></section>'
+
+
+def press_mentions_html(entry):
+    """"Press": articles about this recording, newest first, after "In the Journal" (same plain link style)."""
+    items = PRESS_MENTIONS.get(slug(entry))
+    if not items:
+        return ""
+    def row(m):
+        lang = m.get("language") or ""
+        lang_attr = ' lang="fr"' if lang == "French" else ""
+        note = f" (in {e(lang)})" if lang else ""
+        return f'<li><a href="{e(m["url"])}" target="_blank" rel="noopener"{lang_attr}>{e(m["title"])}</a>, {e(m["outlet"])}, {e(m["date"])}{note}</li>'
+    rows = "".join(row(m) for m in items)
+    return f'<section class="journal-mentions press-mentions" data-pagefind-ignore><h2>Press</h2><ul>{rows}</ul></section>'
 
 
 def video_description_html(entry):
