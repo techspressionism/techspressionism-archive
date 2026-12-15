@@ -103,6 +103,10 @@ _LINK_STATUS_PATH = ROOT / "data" / "link-status.json"
 LINK_STATUS = json.loads(_LINK_STATUS_PATH.read_text()) if _LINK_STATUS_PATH.exists() else {}
 
 
+_LINK_OVERRIDES_PATH = ROOT / "data" / "link-overrides.json"
+URL_OVERRIDES = (json.loads(_LINK_OVERRIDES_PATH.read_text()).get("_urls", {}) if _LINK_OVERRIDES_PATH.exists() else {})   # {old address: new, or "" for plain text} in video descriptions
+
+
 def link_ok(url):
     """False for an address the link check found broken or parked (data/link-status.json); such links are left out of the pages."""
     return LINK_STATUS.get(url, {}).get("status") not in ("broken", "parked")
@@ -4240,9 +4244,15 @@ def video_description_html(entry):
     def para(p):
         out, pos = [], 0
         for m in re.finditer(r"https?://[^\s<>\"]+", p):
-            url = m.group(0).rstrip(".,;:)")
+            url = m.group(0).rstrip(".,;:")
+            while url.endswith(")") and url.count(")") > url.count("("):      # a closing bracket of the sentence, not of the address (Steve_Miller_(artist) keeps its own; link audit 2026-12-14)
+                url = url[:-1].rstrip(".,;:")
             out.append(e(p[pos:m.start()]))
-            out.append(f'<a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(url)}</a>')
+            shown = URL_OVERRIDES.get(url, url) if url in URL_OVERRIDES else url
+            if not shown or not link_ok(shown):      # dead and nothing to replace it with: the address stays as plain text, not a link
+                out.append(e(url))
+            else:
+                out.append(f'<a href="{e(shown)}" target="_blank" rel="noopener nofollow">{e(shown)}</a>')
             pos = m.start() + len(url)
         out.append(e(p[pos:]))
         return "<p>" + "".join(out) + "</p>"

@@ -1,6 +1,25 @@
 {
- "_comment": "Hand-set links for an artist page, by artist id: {id: {kind: url}}; applied by build-people.py over the artist index's own link (Colin, 26 Sep 2026)",
+ "_comment": "Hand-set links for an artist page, by artist id: {id: {kind: url}}; applied by build-people.py over the artist index's own link (Colin, 26 Sep 2026). \"_urls\": replacements for addresses inside YouTube video descriptions, {old: new}, \"\" = show as plain text (link audit 2026-12-14, Colin \"fix all\")",
  "joseph-nechvatal": {
   "website": "http://www.nechvatal.net"
+ },
+ "seungjin-lee": {
+  "website": "https://www.saatchiart.com/seungjin"
+ },
+ "anne-morgan-spalter": {
+  "website": "https://annespalter.com"
+ },
+ "adrianne-wortzel": {
+  "website": "https://adriannewortzel.com/"
+ },
+ "_urls": {
+  "https://postmastersblockchain.com/artists/lovid/": "https://lovid.org",
+  "https://twitter.com/goldbergfineart": "",
+  "https://linktr.ee/dubwoman": "https://art.kunstmatrix.com/en/artist/dubwoman-aka-giovanna-sun",
+  "https://niftorian.com": "https://x.com/Niftorian",
+  "https://robertkiddgallery.com/david-bloom": "http://web.archive.org/web/20251030120522/https://robertkiddgallery.com/david-bloom",
+  "https://www.idmaagallery2022.com/techspressionists": "",
+  "https://www.fxhash.xyz/u/joey%20zaza": "http://www.digitalzaza.com",
+  "http://seungjinlee.com/": "https://www.saatchiart.com/seungjin"
  }
 }
