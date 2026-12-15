@@ -14,5 +14,15 @@
   "t": null,
   "override": true,
   "note": "Colin 2026-12-12 supplied this B&W portrait to replace tool pick B (same Interview #21 setting)"
+ },
+ "joseph-nechvatal": {
+  "file": "joseph-nechvatal.jpg",
+  "opt": "supplied-A",
+  "recording": "",
+  "t": null,
+  "credit": "Michel Lunardelli, 2025",
+  "only_if_published": true,
+  "tool_opt": "A",
+  "note": "Colin 2026-12-15: Nechvatal's own photo (by Michel Lunardelli, 2025), cropped to the archive standard; used once option A is published in the tool"
  }
 }

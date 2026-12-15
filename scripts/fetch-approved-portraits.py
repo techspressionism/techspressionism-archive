@@ -39,10 +39,14 @@ def main():
     manual_dir = ROOT / "assets" / "artist-portraits-manual"     # portraits Colin picked outside the tool (e.g. Caro Ramonde, 2026-12-11)
     manual = json.loads((manual_dir / "manual.json").read_text()) if (manual_dir / "manual.json").exists() else {}
     for pid, m in manual.items():
-        if pid.startswith("_") or (pid in new and not m.get("override")) or not (manual_dir / m["file"]).exists():   # "override": true replaces a tool portrait (Victor Acevedo, 2026-12-12)
+        if pid.startswith("_") or (pid in new and not m.get("override") and not m.get("only_if_published")) or not (manual_dir / m["file"]).exists():   # "override": true replaces a tool portrait (Victor Acevedo, 2026-12-12)
+            continue
+        if m.get("only_if_published") and new.get(pid, {}).get("opt") != m.get("tool_opt", "A"):   # artist-supplied photo: only once Colin publishes it in the tool (Nechvatal, 2026-12-15)
             continue
         (OUT_DIR / f"{pid}.jpg").write_bytes((manual_dir / m["file"]).read_bytes())
         new[pid] = {"file": f"{pid}.jpg", "opt": m.get("opt", "manual"), "recording": m.get("recording", ""), "t": m.get("t", 0)}
+        if m.get("credit"):
+            new[pid]["credit"] = m["credit"]
     for pid in set(old) - set(new):          # removed in the tool: drop it here too
         (OUT_DIR / old[pid]["file"]).unlink(missing_ok=True)
     OUT_JSON.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")

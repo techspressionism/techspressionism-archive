@@ -3315,6 +3315,10 @@ def portrait_figure(p):
         return ""
     (SITE_DIR / "artist-images").mkdir(exist_ok=True)
     shutil.copy2(PORTRAIT_DIR / pr["file"], SITE_DIR / "artist-images" / f'portrait-{pr["file"]}')
+    if pr.get("credit"):   # a portrait the artist supplied, credited to its photographer (Joseph Nechvatal, Colin 2026-12-15)
+        return (f'<figure class="person-portrait"><img src="artist-images/portrait-{e(pr["file"])}" width="{PORTRAIT_W}" height="{PORTRAIT_H}" '
+                f'alt="Black-and-white portrait of {e(p["name"])}, photo by {e(pr["credit"])}">'
+                f'<figcaption>{e(p["name"])}. Photo: {e(pr["credit"])}</figcaption></figure>')
     en = next((x for x in NAV_CORPUS if slug(x) == pr["recording"]), None)
     if en is None:
         return ""
