@@ -74,6 +74,9 @@ SITE_CONFIG = json.loads((ROOT / "data" / "site-config.json").read_text()) if (R
 # Recordings discussed in The Techspressionist Journal: slug -> [{title, url}]. See data/journal-mentions.json.
 JOURNAL_MENTIONS = {k: v for k, v in json.loads((ROOT / "data" / "journal-mentions.json").read_text()).items() if k != "_comment"} \
     if (ROOT / "data" / "journal-mentions.json").exists() else {}
+# Press articles about a recording: slug -> [{title, outlet, date, url, language}]. See data/press-mentions.json (Colin 2026-12-15, Salon 113 India).
+PRESS_MENTIONS = {k: v for k, v in json.loads((ROOT / "data" / "press-mentions.json").read_text()).items() if k != "_comment"} \
+    if (ROOT / "data" / "press-mentions.json").exists() else {}
 ARTIST_REDIRECTS = {k: v for k, v in json.loads((ROOT / "data" / "artist-redirects.json").read_text()).items() if k != "_comment"} \
     if (ROOT / "data" / "artist-redirects.json").exists() else {}
 SUGGEST_MAX = 1200  # characters of the passage carried in the address; a longer one is cut at a word boundary
@@ -101,6 +104,10 @@ SITE_PAGES = json.loads(_SITE_PAGES_PATH.read_text()).get("pages", {}) if _SITE_
 
 _LINK_STATUS_PATH = ROOT / "data" / "link-status.json"
 LINK_STATUS = json.loads(_LINK_STATUS_PATH.read_text()) if _LINK_STATUS_PATH.exists() else {}
+
+
+_LINK_OVERRIDES_PATH = ROOT / "data" / "link-overrides.json"
+URL_OVERRIDES = (json.loads(_LINK_OVERRIDES_PATH.read_text()).get("_urls", {}) if _LINK_OVERRIDES_PATH.exists() else {})   # {old address: new, or "" for plain text} in video descriptions
 
 
 def link_ok(url):
@@ -2666,7 +2673,7 @@ def build_session_page(entry, siblings=()):
         curator=curator,
         url=e(url),
         speakers=speakers_html,
-        synopsis=journal_mentions_html(entry) + video_description_html(entry) + synopsis_html(entry),
+        synopsis=journal_mentions_html(entry) + press_mentions_html(entry) + video_description_html(entry) + synopsis_html(entry),
         description=description_html(entry),
         flags=flags_html,
         read_actions=read_actions,
@@ -4234,6 +4241,20 @@ def journal_mentions_html(entry):
     return f'<section class="journal-mentions" data-pagefind-ignore><h2>In the Journal</h2><ul>{rows}</ul></section>'
 
 
+def press_mentions_html(entry):
+    """"Press": articles about this recording, newest first, after "In the Journal" (same plain link style)."""
+    items = PRESS_MENTIONS.get(slug(entry))
+    if not items:
+        return ""
+    def row(m):
+        lang = m.get("language") or ""
+        lang_attr = ' lang="fr"' if lang == "French" else ""
+        note = f" (in {e(lang)})" if lang else ""
+        return f'<li><a href="{e(m["url"])}" target="_blank" rel="noopener"{lang_attr}>{e(m["title"])}</a>, {e(m["outlet"])}, {e(m["date"])}{note}</li>'
+    rows = "".join(row(m) for m in items)
+    return f'<section class="journal-mentions press-mentions" data-pagefind-ignore><h2>Press</h2><ul>{rows}</ul></section>'
+
+
 def video_description_html(entry):
     """"Video Description": the narrative text of the recording's YouTube description (no presenter/time-code lists), above the synopsis."""
     text = VIDEO_DESCRIPTIONS.get(entry.get("video_id"))
@@ -4242,9 +4263,15 @@ def video_description_html(entry):
     def para(p):
         out, pos = [], 0
         for m in re.finditer(r"https?://[^\s<>\"]+", p):
-            url = m.group(0).rstrip(".,;:)")
+            url = m.group(0).rstrip(".,;:")
+            while url.endswith(")") and url.count(")") > url.count("("):      # a closing bracket of the sentence, not of the address (Steve_Miller_(artist) keeps its own; link audit 2026-12-14)
+                url = url[:-1].rstrip(".,;:")
             out.append(e(p[pos:m.start()]))
-            out.append(f'<a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(url)}</a>')
+            shown = URL_OVERRIDES.get(url, url) if url in URL_OVERRIDES else url
+            if not shown or not link_ok(shown):      # dead and nothing to replace it with: the address stays as plain text, not a link
+                out.append(e(url))
+            else:
+                out.append(f'<a href="{e(shown)}" target="_blank" rel="noopener nofollow">{e(shown)}</a>')
             pos = m.start() + len(url)
         out.append(e(p[pos:]))
         return "<p>" + "".join(out) + "</p>"
