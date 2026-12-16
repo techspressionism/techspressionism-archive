@@ -837,6 +837,14 @@
       ],
       "whole_word": true,
       "notes": "Confirmed mishearing by Colin via the Archive: Techspressionism Mishearings note, 29 Sep 2026."
+    },
+    {
+      "canonical": "Brooke Alexander",
+      "category": "organization",
+      "known_asr_variants": [
+        "Brook Alexander"
+      ],
+      "note": "New York gallery (Brooke Alexander Gallery); Joseph Nechvatal's correction via Colin 2026-12-16, Presentation 4"
     }
   ]
 }

@@ -49,7 +49,7 @@ So here here's an example of some of his pseudo code. The idea here is that he i
 
 These are some of the paintings that she created. Cynthia Beth Rubin who's with us today is an early pioneer. She was working in the mid to late 80s with Artronic, creating some of the first computer imaging projects. Cynthia, I owe a debt to because she is the person who got me hooked on this medium early on.
 
-Joseph Nechvatal is an artist whose work I first saw again in 1986, seemed to be a big year at Brook Alexander Gallery. I think it was in New York City. And he fascinated me because he was the first artist that I had seen who really took the underside of computing, the fear, the viruses, the cyberpunk nature and the information overload, and embedded that in his paintings.
+Joseph Nechvatal is an artist whose work I first saw again in 1986, seemed to be a big year at Brooke Alexander Gallery. I think it was in New York City. And he fascinated me because he was the first artist that I had seen who really took the underside of computing, the fear, the viruses, the cyberpunk nature and the information overload, and embedded that in his paintings.
 
 So that really interested me at the time. So my point is that digital painting comes from many disciplines. It's rooted in research into human machine control. It's influenced by electrical engineering, mathematics. It is a research based discipline and it's shaped by computer science. So I would argue that digital painting or digital imaging in general, digital art in general, has as much a debt to this these areas of research as it does to art history or the history of painting.
 
