@@ -20,7 +20,11 @@
  "art": {
   "annette-weintraub": {
    "file": "annette-weintraub.jpg",
-   "wp_media_id": 14997
+   "wp_media_id": 14997,
+   "archive": {
+    "file": "annette-weintraub-jamais-vu-apertures-2026.jpg",
+    "caption": "Annette Weintraub, Jamais Vu: apertures, 2026. Virtual still life. Archival pigment print."
+   }
   },
   "greg-garvey": {
    "file": "greg-garvey.jpg",
