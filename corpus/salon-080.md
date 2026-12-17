@@ -170,7 +170,7 @@ So yeah, that's all from me
 
 ## Renata Janiszewska [23:42](https://www.youtube.com/watch?v=EoF3pT-iZSg&t=1422s)
 
-Meet at 2 25 a pound. That's something something notable. Thank you very much, Colin. Yeah. Now, I'd like to introduce 2 or one speaker from Mona Maudna is the museum of wild and newfangled art. And some of you may have already met Carrie-ann and Joey at the last salon. But one of their mandates of the Museum is that artists should be paid and paid well. So with that little introduction, I'm going to ask either Joey or Carrie Anne to speak. Please
+Meet at 2 25 a pound. That's something something notable. Thank you very much, Colin. Yeah. Now, I'd like to introduce 2 or one speaker from Mona Maudna is the museum of wild and newfangled art. And some of you may have already met cari ann and Joey at the last salon. But one of their mandates of the Museum is that artists should be paid and paid well. So with that little introduction, I'm going to ask either Joey or cari ann to speak. Please
 
 ## cari ann shim sham [24:26](https://www.youtube.com/watch?v=EoF3pT-iZSg&t=1466s)
 
@@ -198,7 +198,7 @@ Of kind of pricing. And
 
 ## joey zaza [31:57](https://www.youtube.com/watch?v=EoF3pT-iZSg&t=1917s)
 
-Who makes how much and what do you price things at? And how do you be successful? How do you sell? How do you try to avoid not selling is kind of based on some of what you see in like traditional art market or traditional business at all. So marketing is a big one, if you're already established. That's going to help out. And so on. So, like all the traditional sort of ways you make money in other industries apply. There's no kind of like secret place you can go to, just, you know, make tons of money, and so on. You have to be thoughtful and maybe have a business plan, or some kind of Strategies, and so on, and try to execute them. Another thing, too, is the space can be risky. So some of those art tokens that Carrie Ann was talking about we bought really small amount as the museum, just to show support for the concept and for the artist.
+Who makes how much and what do you price things at? And how do you be successful? How do you sell? How do you try to avoid not selling is kind of based on some of what you see in like traditional art market or traditional business at all. So marketing is a big one, if you're already established. That's going to help out. And so on. So, like all the traditional sort of ways you make money in other industries apply. There's no kind of like secret place you can go to, just, you know, make tons of money, and so on. You have to be thoughtful and maybe have a business plan, or some kind of Strategies, and so on, and try to execute them. Another thing, too, is the space can be risky. So some of those art tokens that cari ann was talking about we bought really small amount as the museum, just to show support for the concept and for the artist.
 
 And in just 5 weeks, some of them I just checked. They're down 75% and others are up 55%, and then kind of others have stayed the same. So there's a lot of volatility which, if you're an investor. I personally like because. That's opportunity to make or lose a lot which can be interesting to different people. Another approach, instead of just artworks, or these tokens is to write. So there's a platform called Fx Hash, that has articles. People have been writing kind of interesting articles related to mostly generative art or artificial intelligence. And they'll sell, and they'll put a price on an article so prior. It was a little bit hard to kind of sell your articles, and it's still hard. You need to like market it, and so on. But some of those have sold on the secondary market for maybe 100 or $200.
 
@@ -218,7 +218,7 @@ So thank you for the time, and hope everyone's making money and not losing it, I
 
 ## Renata Janiszewska [38:02](https://www.youtube.com/watch?v=EoF3pT-iZSg&t=2282s)
 
-Thank you very much. Both to Carrie, Anne and Jody. And just so you remember the Mount now, website was dropped into the chat by Carrie Anne, and they currently have an exhibition on right now called exit plan. You can access all of their shows through the portal on their website. An artist who's made a different kind of token is Jan Swinburne. Jen lives in Toronto, Canada, and She's done a project that she calls part of an artist multiple series. So I'm gonna hand it over to Jen. She's gonna talk about that now. Thank you.
+Thank you very much. Both to Carrie, Anne and Jody. And just so you remember the Mount now, website was dropped into the chat by cari ann, and they currently have an exhibition on right now called exit plan. You can access all of their shows through the portal on their website. An artist who's made a different kind of token is Jan Swinburne. Jen lives in Toronto, Canada, and She's done a project that she calls part of an artist multiple series. So I'm gonna hand it over to Jen. She's gonna talk about that now. Thank you.
 
 Jenna, are you okay? There? Are you frozen? You're or you're muted. Sometimes Jan has Wi-fi issues. So we'll just maybe just wait 30 s or so. And.
 
@@ -330,7 +330,7 @@ Digital, you know, supporting the Guggenheim. And this was an early show pretty 
 
 ## Renata Janiszewska [01:00:47](https://www.youtube.com/watch?v=EoF3pT-iZSg&t=3647s)
 
-It was our pleasure. Thank you. I wanted to get back to something that Carrie Ann said earlier. The question, Why is the art world not sustainable? Or, as Colin would say, the art industry.
+It was our pleasure. Thank you. I wanted to get back to something that cari ann said earlier. The question, Why is the art world not sustainable? Or, as Colin would say, the art industry.
 
 Any thoughts, anyone.
 

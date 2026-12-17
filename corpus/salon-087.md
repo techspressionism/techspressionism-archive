@@ -18,9 +18,9 @@ flags:
 
 ## Colin Goldberg [00:03](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=3s)
 
-Hello. My name is Colin Goldberg, and today is Thursday, October 3, rd 2024. We are here at the what is it? 87th Salon. 87.th Okay. Had to double check there. And this is a very special salon in that it is coinciding with an exhibition opening that is a collaborative show with the Museum of wild and newfangled art otherwise known as Mauna and we have the co-founders of the Museum here, who are the curators of the exhibition. Carrie Ann Shimsham and Joey Zaza and you know, the Techspressionist community and Mauna, I think, have a lot in common, philosophically, in terms of supporting artists and creating community. And I think it's going to be a really exciting exhibition. And I'm glad that you know, we're able to pull this collaboration together.
+Hello. My name is Colin Goldberg, and today is Thursday, October 3, rd 2024. We are here at the what is it? 87th Salon. 87.th Okay. Had to double check there. And this is a very special salon in that it is coinciding with an exhibition opening that is a collaborative show with the Museum of wild and newfangled art otherwise known as Mauna and we have the co-founders of the Museum here, who are the curators of the exhibition. cari ann shim sham and Joey Zaza and you know, the Techspressionist community and Mauna, I think, have a lot in common, philosophically, in terms of supporting artists and creating community. And I think it's going to be a really exciting exhibition. And I'm glad that you know, we're able to pull this collaboration together.
 
-It also serves the purpose of introducing a lot of the Techspressionist community artists to working on the blockchain to minting. And just general you know, kind of exposure to nfts in the blockchain, which I think is really important. And without further ado. I'm just gonna ask everyone who is not sharing on their work actively, which would be basically everybody to mute your microphones, and then I'll let Carrie Ann and Joey kind of explain the general format for this salon, so I will hand the mic over to them.
+It also serves the purpose of introducing a lot of the Techspressionist community artists to working on the blockchain to minting. And just general you know, kind of exposure to nfts in the blockchain, which I think is really important. And without further ado. I'm just gonna ask everyone who is not sharing on their work actively, which would be basically everybody to mute your microphones, and then I'll let cari ann and Joey kind of explain the general format for this salon, so I will hand the mic over to them.
 
 ## cari ann shim sham [01:51](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=111s)
 
@@ -96,7 +96,7 @@ Missy Boyd Williams, Earth, Tree, Sky Orbs.
 
 ## Lucy Boyd-Wilson [18:25](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1105s)
 
-Hi, hi! Everybody! And thanks Carrie Ann and Joey for doing this, and Colin and everybody. Yeah, earth tree sky. I created it in 2022 as a short 6 and a quarter minute animation for dome display I showed in dome film festivals, and.
+Hi, hi! Everybody! And thanks cari ann and Joey for doing this, and Colin and everybody. Yeah, earth tree sky. I created it in 2022 as a short 6 and a quarter minute animation for dome display I showed in dome film festivals, and.
 
 ## Stephen Carpenter [18:50](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1130s)
 
@@ -114,7 +114,7 @@ Thank you. Yeah. And we should say that when you are in the space, you can click
 
 ## Cynthia DiDonato [21:15](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1275s)
 
-We certainly can. Hello, everyone. Thank you. Joey and Carrie Ann and Colin, for making this experience happen for Techspressionism. I'm zooming in from North Providence, Rhode Island, Rhode Island is the smallest state in the Union, located on the east coast of the United States. We are home to the Rhode Island School of Design. And I'll talk about my work. 1st of all, let me say this about my work. I'm fascinated by the nature of reality. To that end I create, seen and unseen mindscapes and landscapes Overdressed, is part of a continuing 2D sculptural series that began in 2014. It continues to the present.
+We certainly can. Hello, everyone. Thank you. Joey and cari ann and Colin, for making this experience happen for Techspressionism. I'm zooming in from North Providence, Rhode Island, Rhode Island is the smallest state in the Union, located on the east coast of the United States. We are home to the Rhode Island School of Design. And I'll talk about my work. 1st of all, let me say this about my work. I'm fascinated by the nature of reality. To that end I create, seen and unseen mindscapes and landscapes Overdressed, is part of a continuing 2D sculptural series that began in 2014. It continues to the present.
 
 This is an intuitive, Techspressionistic interpretation of fabric-like form and texture. Undulating in a horizontal repose. I thank you for giving me the opportunity to talk about my work. Thank you. Everyone.
 
@@ -156,7 +156,7 @@ Balance. Would you like to talk about your work? Yeah, wonderful.
 
 ## Deann Stein Hasinoff [28:03](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1683s)
 
-Well, thanks again. Like, as everyone has said to Carrie Ann and Joey for organizing this. I mean already. What we've seen is really incredible. This is one of a series of works I've done where I've taken things. I've plants and different objects I find outside, and bring them in. Photograph them and sort of triangulate still life. Sort of feel. This one I particularly love. The simplicity of it I tend to lean towards less is more when I'm doing these types of works.
+Well, thanks again. Like, as everyone has said to cari ann and Joey for organizing this. I mean already. What we've seen is really incredible. This is one of a series of works I've done where I've taken things. I've plants and different objects I find outside, and bring them in. Photograph them and sort of triangulate still life. Sort of feel. This one I particularly love. The simplicity of it I tend to lean towards less is more when I'm doing these types of works.
 
 And so this one I call balance because feel like I struck the right balance in terms of the composition and the overall sense. I feel a sense of calm when.
 
@@ -298,7 +298,7 @@ Karen LaFleur, Fanwaves.
 
 ## Karen LaFleur [47:08](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=2828s)
 
-Hi, everyone! I hope you can hear me. Yes, thank you. Joey and Carrie Ann and Colin, and all the wonderful Techspressionist artists that are here in the exhibit. It's an amazing show. This piece here one summer I live by the ocean. I'm from Cape Cod, Massachusetts, and the ocean has been part of my whole life, because I've lived next to it. In one summer I took one title pool, and I visited every day. I would do no sketches. I would do no filming, nothing. I would just watch it, and then I would go home and do things like sketches, or these small video sketches is what I call them, and when Mona put out the call I saw this piece and I was like The sketch. Is it just entered into the show, and I'm so glad that you both picked this piece because it means a lot to me, but it is my impression of a title pool.
+Hi, everyone! I hope you can hear me. Yes, thank you. Joey and cari ann and Colin, and all the wonderful Techspressionist artists that are here in the exhibit. It's an amazing show. This piece here one summer I live by the ocean. I'm from Cape Cod, Massachusetts, and the ocean has been part of my whole life, because I've lived next to it. In one summer I took one title pool, and I visited every day. I would do no sketches. I would do no filming, nothing. I would just watch it, and then I would go home and do things like sketches, or these small video sketches is what I call them, and when Mona put out the call I saw this piece and I was like The sketch. Is it just entered into the show, and I'm so glad that you both picked this piece because it means a lot to me, but it is my impression of a title pool.
 
 So thank you very much.
 
@@ -326,7 +326,7 @@ Hi! You want to talk about nocturnal sprite.
 
 ## Cindy Hawkins [51:25](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=3085s)
 
-Okay, first, st I just want to thank Colin and Carrie Ann and Joey and all the people involved. I can't even imagine the hours and days and everything, all of you put into creating this space, and I just makes me want to cry. But I won't cry. Sprites! It's something I started working on a few years ago, and I looked they were just kind of fun to make, and I spent a lot of time I moved here. I'm coming from Terre Haute, Indiana, and I'm originally from California, so, as you know, was a big change, and I have. I'm lucky, and I call my backyard area my oasis. And there's all kinds of different kind of critters that I'm you not used to. Anyway, all kinds of things. And so I start making these things to be kind of like.
+Okay, first, st I just want to thank Colin and cari ann and Joey and all the people involved. I can't even imagine the hours and days and everything, all of you put into creating this space, and I just makes me want to cry. But I won't cry. Sprites! It's something I started working on a few years ago, and I looked they were just kind of fun to make, and I spent a lot of time I moved here. I'm coming from Terre Haute, Indiana, and I'm originally from California, so, as you know, was a big change, and I have. I'm lucky, and I call my backyard area my oasis. And there's all kinds of different kind of critters that I'm you not used to. Anyway, all kinds of things. And so I start making these things to be kind of like.
 
 Combination of insects and animals. And. I called them sprites. And I thought, why am I calling them sprites? And I looked up definition for sprites, and you know they're kind of like fairies and all those kind of things. And then I came across this scientific Definition. And there's such a thing as sprites and actually also elves that happened on certain Thunder and lightning storms. And the sprites are like reds. Red lines that come down, or something, I guess they're really hard to see.
 
@@ -428,7 +428,7 @@ Tell us, tell us about this mark.
 
 ## Renata Janiszewska [59:20](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=3560s)
 
-I'm speaking to you from Lion's Head in Canada, where the chill of autumn is in the air. Thank you so much to Carrie Ann, and to Joey. To Colin, to Tommy, to the other Techspressionists. I had a really important moment in my work life when one of my works, called Sildavia, was purchased by Mauna, and I'd never heard of them, and I was completely surprised by the acquisition by an institution. And that was several years ago, and since then I've been in several of their exhibitions.
+I'm speaking to you from Lion's Head in Canada, where the chill of autumn is in the air. Thank you so much to cari ann, and to Joey. To Colin, to Tommy, to the other Techspressionists. I had a really important moment in my work life when one of my works, called Sildavia, was purchased by Mauna, and I'd never heard of them, and I was completely surprised by the acquisition by an institution. And that was several years ago, and since then I've been in several of their exhibitions.
 
 And I must say that I was so happy to meet them, because they have so much integrity in what they do. And when I heard about this exhibition, actually, I was part of sort of getting the ball rolling on it. I had a lot of thinking to do about what kind of work I wanted to put in. And this work. Metaversal Madonna Cyber Saints. Is A reference to the triptychs of Northern European Renaissance. I have a lot of interest in that period of our history. In particular, there's 1 altarpiece called the Ghent Altarpiece, by Anne Van Eyck that made me want to do a triptych, and in real life these were paintings done on panels of wood, with oil paint and the wings of the painting. So, in other words, the 2 Sides with the multiple faces where the wings would have closed.
 
@@ -580,7 +580,7 @@ So here we have Fanny's firearms. By Judith Carlin.
 
 ## Judith Carlin [01:20:41](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=4841s)
 
-Hey! Hi, everyone! I'm from Miami. And I want to thank Carrie Ann and Joey and Colin. I'm thrilled to be in this, and thank you for the opportunity and the experience. My work right now is created using the procreate app. It's narrative. My husband, Roy Lorenz, and I have been doing a lot of road trips through the Southwest and the deep South. He's originally from the deep South. And what always gets me about being in the Bible Belt is how religious it is. All the Evangelicals and family, this and that and church. But yet there's Gun culture, and how violent the violence you can feel right under the surface. And even if you question someone, it's like, Oh, I better pull back because this can accelerate in a bad way.
+Hey! Hi, everyone! I'm from Miami. And I want to thank cari ann and Joey and Colin. I'm thrilled to be in this, and thank you for the opportunity and the experience. My work right now is created using the procreate app. It's narrative. My husband, Roy Lorenz, and I have been doing a lot of road trips through the Southwest and the deep South. He's originally from the deep South. And what always gets me about being in the Bible Belt is how religious it is. All the Evangelicals and family, this and that and church. But yet there's Gun culture, and how violent the violence you can feel right under the surface. And even if you question someone, it's like, Oh, I better pull back because this can accelerate in a bad way.
 
 Anyway. So in Fanny's firearms. I wanted your sort of an older, hyper feminine woman who's very folksy, and Hi come on in. And the name of her store is AR 15. She sells lady guns because people have actually said to me, Oh, you live in a big city. We have a nice gun that would fit your hand perfectly. And I'm of course, horrified. But Lady guns to stick in my head, and I like the a lot of my work, has a lot of symbolism and exaggeration, bright colors.
 
@@ -678,7 +678,7 @@ Thank you. All right. Andrew Quadramid, by Andrew Reeding.
 
 ## Andrew Reach [01:32:29](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=5549s)
 
-Thank you, Carrie Ann and Joey and Colin really honored to be included in this wild exhibition. It's really been wonderful to see everyone's work. So I'm going to just read what I wrote about this. The work was created in the 3D. App blender. My work evolves over time with a constant drive of its connection to architecture, the challenges to merge mathematical aspects of tectonic systems into the constructed form in space. Hovering between arts and architecture, envisioning and making geometric structures and tectonic systems and blur boundaries of constructed space and sculpture.
+Thank you, cari ann and Joey and Colin really honored to be included in this wild exhibition. It's really been wonderful to see everyone's work. So I'm going to just read what I wrote about this. The work was created in the 3D. App blender. My work evolves over time with a constant drive of its connection to architecture, the challenges to merge mathematical aspects of tectonic systems into the constructed form in space. Hovering between arts and architecture, envisioning and making geometric structures and tectonic systems and blur boundaries of constructed space and sculpture.
 
 Different kinds of architectures emerge, that uncovers discovers unexpected three-dimensional patterns forms and dynamics, even electrical kind of plugged in vibrational spaces. Creating complex geometric constructs, engaged simultaneously analytical and synthetic operations. I look to ancient forms for inspiration and great pyramids in Giza being one that I marveled at since I was a boy. These massive solids smoothed out with a cloudy of limestone, covered massive blocks. I would take a cue from these blocks and begin experimenting with using blocks to create new 3D structures like a raster image with a grid of pixels, starting with a grid of squares and a flat plane with only X and Y coordinates.
 
@@ -744,7 +744,7 @@ Oh, thank you, thank you, thank you. You can drop the link in the chat here we h
 
 ## Ann Shapiro [01:41:50](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=6110s)
 
-Unmute my audio and unmute my video. I'm suffering from a cold. So I've tried to stay in the background. 1st of all. I want to thank the 2 of you, Carrie Ann and Joey, so very much for this opportunity, and Joey a little, especially since he encouraged me, I said. I don't have an nft. Don't know how to do it, he said. No, no, you can still still participate, so I'm delighted to. So I keep. I work mainly in climate change, but I keep what I call a daily diary, which is neither daily nor diary but it allows me to get off. The whatever is in my head at the moment is what is what comes out.
+Unmute my audio and unmute my video. I'm suffering from a cold. So I've tried to stay in the background. 1st of all. I want to thank the 2 of you, cari ann and Joey, so very much for this opportunity, and Joey a little, especially since he encouraged me, I said. I don't have an nft. Don't know how to do it, he said. No, no, you can still still participate, so I'm delighted to. So I keep. I work mainly in climate change, but I keep what I call a daily diary, which is neither daily nor diary but it allows me to get off. The whatever is in my head at the moment is what is what comes out.
 
 And normally I keep. I must have responded myself to? Is it because I normally keep things by date? Because they number probably at this point in the thousands. It's just there's no message here other than what I'm thinking at the moment, which, Heaven knows. This looks a little scary, and I'm so happy to participate in this and to what happened. Thank you so very much.
 
@@ -788,7 +788,7 @@ Yes.
 
 ## Nina Sobell [01:47:06](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=6426s)
 
-Hi, I just wanted to say thank you. Thank you very much to Carrie Ann and Joy, whom I just met in real life last Wednesday, at the closing of the expressionist. Hello, Brooklyn Show with Colin. We spoke, and it was very, very nice meeting them. Delighted to get to know them better. I saw them at the opening, but I really got to talk to them there last Wednesday, and I just want to say I used the Camera like a microscope, focusing in as far as possible to make visible the invisible.
+Hi, I just wanted to say thank you. Thank you very much to cari ann and Joy, whom I just met in real life last Wednesday, at the closing of the expressionist. Hello, Brooklyn Show with Colin. We spoke, and it was very, very nice meeting them. Delighted to get to know them better. I saw them at the opening, but I really got to talk to them there last Wednesday, and I just want to say I used the Camera like a microscope, focusing in as far as possible to make visible the invisible.
 
 Revealing a reality within The process of searching into our mind as into our subconscious. Our realm of the creative process. This work investigates the immediacy of the moment in a consulted state of mind, spontaneously generated imagery Appearing without conventional discourse, but with a nonverbal fluid thought process.
 
@@ -838,7 +838,7 @@ Really fun, animation. Colin Goldberg.
 
 ## Colin Goldberg [01:51:09](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=6669s)
 
-Hey, Carrie Ann, I'd like to thank you guys for putting this show together and creating this great VR installation. It was. It was awesome to meet you both at the Museum in Brooklyn, and to be able to get to know you both a little bit. So I'm zooming in from North Bennington, Vermont, which is a world away from the Bronx in New York, where I was born. And this piece is called Organic Gravity. It's moved through multiple media over the last 25 years. And it was originally composed in adobe illustrator back in 1999, as a vector-based digital drawing. When I lived and worked in Manhattan's East village.
+Hey, cari ann, I'd like to thank you guys for putting this show together and creating this great VR installation. It was. It was awesome to meet you both at the Museum in Brooklyn, and to be able to get to know you both a little bit. So I'm zooming in from North Bennington, Vermont, which is a world away from the Bronx in New York, where I was born. And this piece is called Organic Gravity. It's moved through multiple media over the last 25 years. And it was originally composed in adobe illustrator back in 1999, as a vector-based digital drawing. When I lived and worked in Manhattan's East village.
 
 So the piece was animated over 20 years later over the course of the pandemic, and it was minted on the foundation platform to the ethereum blockchain as a 23, second audio visual nft on November 23, rd 2022 Organic gravity is one of 23 pieces in an augmented reality. Art book I recently published called _Metagraphs_, and the book was released on Amazon on September 23, rd 2023. Clearly the number 23 is a significant number that features heavily in my work.
 
@@ -964,7 +964,7 @@ It was great.
 
 ## Colin Goldberg [02:07:50](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=7670s)
 
-Awesome. Thanks. So much, guys. So yeah, you know I will. I will actually have to be leaving fairly soon to pick my daughter up from elementary school have a dad duty. So I'm gonna make Carrie Ann the host of the zoom. If that's okay before we sign off and that way, you know, if anybody has any difficulty logging into the loop room. You guys will be able to you know, still connect through zoom. But again, I really want to thank you guys for putting the show together. It looks amazing.
+Awesome. Thanks. So much, guys. So yeah, you know I will. I will actually have to be leaving fairly soon to pick my daughter up from elementary school have a dad duty. So I'm gonna make cari ann the host of the zoom. If that's okay before we sign off and that way, you know, if anybody has any difficulty logging into the loop room. You guys will be able to you know, still connect through zoom. But again, I really want to thank you guys for putting the show together. It looks amazing.
 
 And you know, as far as next month the salon goes. I've been in correspondence with Malavika, who's in India, and she's been organizing a number of collaborative exhibitions with Indian students, high school students, and around the idea of Techspressionism where they use computers and collaborate together. So she asked me if I'd be interested in bringing them in inviting them in for the November salon to share their work. That they did for a particular project, which I think is a great idea to open it up to younger artists, and maybe have the topic be based around the idea of education.
 

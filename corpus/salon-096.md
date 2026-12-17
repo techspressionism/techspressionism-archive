@@ -467,7 +467,7 @@ Alright. Well, I guess. No, we're now. Do you have anything you'd like to add, a
 
 ## Nina Sobell [01:27:14](https://www.youtube.com/watch?v=VaKW4Gnh9eE&t=5234s)
 
-I'd like to add something I forgot to unmute. That was a suggestion of not only Joey Zaza, but his collaboration with Carrie Ann Shimshan as a close, close collaborator in that coding A couple. And I'd also like to propose a salon collaboration that inspired my thinking. Well, they collaborate on coding together. They should be in this coding salon coming up definitely. But then I said, Well. Maybe I would like to contribute with my team of collaborators on our current gamma time.
+I'd like to add something I forgot to unmute. That was a suggestion of not only Joey Zaza, but his collaboration with cari ann shim sham as a close, close collaborator in that coding A couple. And I'd also like to propose a salon collaboration that inspired my thinking. Well, they collaborate on coding together. They should be in this coding salon coming up definitely. But then I said, Well. Maybe I would like to contribute with my team of collaborators on our current gamma time.
 
 And, by the way, we're doing a gamma time. August 3.rd At Microsoft Gallery. August 30.th At 4 30 gamut time, everybody's welcome to come.
 
