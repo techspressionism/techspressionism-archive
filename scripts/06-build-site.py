@@ -2479,6 +2479,8 @@ def build_participants_and_flags(entry):
     else:
         speakers_html = ""
 
+    speakers_html += interviewee_exhibitions(entry)
+
     shares = SCREENSHARES.get(entry.get("video_id")) or []
     if shares:      # Colin 2026-09-23: where each screen share starts and who shared, right under the participants, styled the same
         share_items = "".join(
@@ -2548,6 +2550,32 @@ def build_actions_and_cite(entry, link_to=None):
                      f'<div data-cite="{e(cite_data)}"><blockquote class="cite-text" translate="no">{citation_html}</blockquote>'
                      f'<div class="cite-actions"><button type="button" class="copy-cite">Copy citation</button>{cite_format_select_html()}</div></div></section>')
     return read_actions, watch_yt, cite_section
+
+
+def interviewee_exhibitions(entry):
+    """On an interview page: the exhibitions of the person interviewed, newest (Paris) first, linked to the shows and to
+    the Exhibitions list on their artist page (Colin 2026-12-17: Paris listed on interview pages too)."""
+    who = entry.get("interviewee") if entry.get("type") == "interview" else None
+    p = PERSON_BY_NORM.get(person_key(who)) if who else None
+    if not p or not p.get("heard"):
+        return ""
+    exhibitions = dict(p["exhibitions"])
+    if p.get("ts_profile") and link_ok(p["ts_profile"]) and "southampton" not in exhibitions:
+        exhibitions["southampton"] = []
+    if not exhibitions:
+        return ""
+    labels = p["exhibition_labels"]
+    items = []
+    for slug_ in exhibitions:
+        info = labels.get(slug_, {})
+        title = e(info.get("label", slug_.title()))
+        link = (f'<a class="name" href="{e(info["url"])}" target="_blank" rel="noopener">{title}</a>'
+                if link_ok(info.get("url", "")) else title)
+        note = {"gallery": "gallery exhibition", "reel": "exhibition video reel"}.get(p.get("paris_role")) if slug_ == "paris" else ""
+        items.append(f'<li>{link}' + (f' <span class="country">{e(note)}</span>' if note else "") + '</li>')
+    return (f'<section class="people interviewee-exhibitions" data-pagefind-ignore><h2>{e(p["name"])}: Exhibitions ({len(items)})</h2>'
+            f'<ul class="speakers">{"".join(items)}</ul>'
+            f'<p class="note"><a href="artist-{e(p["id"])}.html#exhibitions">Details on the artist page</a></p></section>')
 
 
 def build_session_page(entry, siblings=()):
@@ -3186,6 +3214,38 @@ def clean_credits(credits):
     return out
 
 
+def add_paris_show(exhibitions):
+    """The Paris show (data/paris-show.json, Colin 2026-12-17): it has no WordPress artist list that build-people.py reads,
+    so it is merged here. Gallery artists get their group and dates, reel artists a line saying their work is in the
+    exhibition video reel screened at the show. Listed first: it is the newest show."""
+    path = ROOT / "data" / "paris-show.json"
+    if not path.exists():
+        return
+    show = json.loads(path.read_text())
+    slug_ = show["slug"]
+    exhibitions[slug_] = {"label": show["label"], "url": show["url"], "reel_video": "", "n_artists": 0}
+    credits = {}
+    for group, g in show["groups"].items():
+        for n in g["artists"]:
+            credits.setdefault(n, []).append(f"Gallery exhibition, {group}: {g['dates']}")
+    for n in show["reel"]["artists"]:
+        credits.setdefault(n, []).append(f"Work in the exhibition video reel, screened at the show: {show['reel']['dates']}")
+    missing = []
+    for n, lines in credits.items():
+        p = PERSON_BY_NORM.get(person_key(show.get("aliases", {}).get(n, n)))
+        if p is None:
+            missing.append(n)
+            continue
+        as_ = show.get("credit_as", {}).get(p["name"])
+        if as_:
+            lines = [ln.replace("video reel,", f"video reel (as {as_}),") for ln in lines]
+        p["exhibitions"] = {slug_: lines, **{k: v for k, v in p["exhibitions"].items() if k != slug_}}
+        p.setdefault("paris_role", "gallery" if any(ln.startswith("Gallery") for ln in lines) else "reel")
+        exhibitions[slug_]["n_artists"] += 1
+    print(f"Paris show: {exhibitions[slug_]['n_artists']} of {len(credits)} artists matched in the directory "
+          f"({len(missing)} not in it: they have no artist page)")
+
+
 def load_people(corpus):
     """People from data/people.json plus what the recordings say about them: where they speak (identified
     speaker only) and where others name them (whole full name, in a passage whose speaker is identified)."""
@@ -3216,6 +3276,7 @@ def load_people(corpus):
                 PERSON_BY_NORM[k] = p
         for kind in list(p["links"]):               # links found broken or parked are left out (listed in review/broken-links.csv)
             p["links"][kind] = [u for u in p["links"][kind] if status.get(u, {}).get("status") not in ("broken", "parked")]
+    add_paris_show(exhibitions)
     # who has an interview video of their own (the person interviewed, not the interviewer)
     for ent in corpus:
         who = ent.get("interviewee") if ent.get("type") == "interview" else None
