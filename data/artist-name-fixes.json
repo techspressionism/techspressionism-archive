@@ -748,5 +748,23 @@
     "pattern": "\\bSAHAR\\b",
     "replacement": "Sahar",
     "seen": 4
+  },
+  {
+    "pattern": "\\bCarry on\\. Shim sham\\b",
+    "replacement": "cari ann shim sham",
+    "seen": 1,
+    "note": "Salon 94; she asked for her name in all lower case everywhere (Colin 2026-12-17)"
+  },
+  {
+    "pattern": "(?<![\\w/-])(?:Carr?(?:ie|y|i)?[- ]?Ann?e?|Carian(?:ne)?)[,.]?\\s+Shim[- ]?sha[mn](?![\\w/-])",
+    "replacement": "cari ann shim sham",
+    "seen": 6,
+    "note": "all lower case, at her request (Colin 2026-12-17)"
+  },
+  {
+    "pattern": "(?<![\\w/-])(?:Carr?ie[- ]Ann?e?|Cari[- ]Ann?e?|Carianne?)(?![\\w/-])",
+    "replacement": "cari ann",
+    "seen": 30,
+    "note": "cari ann shim sham, all lower case at her request (Colin 2026-12-17)"
   }
 ]

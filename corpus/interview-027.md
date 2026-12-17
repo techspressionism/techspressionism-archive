@@ -23,7 +23,7 @@ languages: ["en"]
 
 ## Colin Goldberg [00:03](https://www.youtube.com/watch?v=Jj66toeEM0Q&t=3s)
 
-Hello! Today is Monday, September 32,024, and my name is Colin Goldberg. And I'm here with the artist, Carrie Ann Shimsham. Who is going to be curating a an upcoming exhibition? Which is going to be done in collaboration with the Techspressionist community. And I'll just hand it off to Carrie Ann, if you want to tell us a little bit about the show and about your museum and you know. Kind of. However, you want to frame it.
+Hello! Today is Monday, September 32,024, and my name is Colin Goldberg. And I'm here with the artist, cari ann shim sham. Who is going to be curating a an upcoming exhibition? Which is going to be done in collaboration with the Techspressionist community. And I'll just hand it off to cari ann, if you want to tell us a little bit about the show and about your museum and you know. Kind of. However, you want to frame it.
 
 ## cari ann shim sham [00:35](https://www.youtube.com/watch?v=Jj66toeEM0Q&t=35s)
 
@@ -419,4 +419,4 @@ Yeah, thank you so much.
 
 ## Colin Goldberg [01:23:25](https://www.youtube.com/watch?v=Jj66toeEM0Q&t=5005s)
 
-Thank you so much. Thank you. Carrie Ann. Alright. Well. With that we will stop recording. And in 3, 2, 1, and cut.
+Thank you so much. Thank you. cari ann. Alright. Well. With that we will stop recording. And in 3, 2, 1, and cut.

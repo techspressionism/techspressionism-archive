@@ -276,7 +276,7 @@ All right, so it was just wonderful to have that opportunity to play in the spac
 
 Very much put together by Cynthia Beth Rubin, and several Techspressionist artists went over to Ergench, curated by Shirin Tashova, who's the director of Camus. And part of the… part of the exhibition was a digital reel that was put together showing 28… Techspressionist artist. The full runtime of the digital reel is 8 min. The reel was created by Michael Woodruff and music by Stephen Pare. I won't be showing the reel here, but it was really great to have it at in this Lacta exhibition.
 
-And. So… this is the monitor on the pillar, where the digital reel was… was playing, and here's a couple of images of artists who are on the… on the reel. This is… this one is Verneda Lights, one of… The Techspressionist in our community. Carrie Ann Shimsham. And Yeohyun Ahn. And just congratulations, everybody, all your artists for your amazing and beautiful images that got printed and your videos and audio and music and all of everything. And especially thank you to my… to co… curators, co-moderators, partners in crime, Randy and Victor.
+And. So… this is the monitor on the pillar, where the digital reel was… was playing, and here's a couple of images of artists who are on the… on the reel. This is… this one is Verneda Lights, one of… The Techspressionist in our community. cari ann shim sham. And Yeohyun Ahn. And just congratulations, everybody, all your artists for your amazing and beautiful images that got printed and your videos and audio and music and all of everything. And especially thank you to my… to co… curators, co-moderators, partners in crime, Randy and Victor.
 
 ## Cynthia Beth Rubin [41:35](https://www.youtube.com/watch?v=RSGBYaBbWgg&t=2495s)
 
