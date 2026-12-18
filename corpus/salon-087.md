@@ -134,7 +134,7 @@ All right. We have timber, tapestry. Vanity, Avila, are you here?
 
 I really love this work. You can really get up into it and see the details here. It reminds me of abalone and shell and crustacean and very see Oriented work. Yeah, some of the detail and the work in the exhibition is just fantastic. And I can't say enough. The quality of the artist coming from the Techspressionism Community. It's just it's like world class down to the down to the pixel and it's why I need so much time to sit with the exhibition and just really take it in and get into some of the detail. And so on.
 
-Night swatch by Adrienne Wortzel. Yeah, Adrian is on the zoom. I'm not sure if going to speak or not. Would you like to speak, Adrian? 2 min.
+Night swatch by Adrianne Wortzel. Yeah, Adrian is on the zoom. I'm not sure if going to speak or not. Would you like to speak, Adrian? 2 min.
 
 It might be. Are they coming.
 
@@ -164,7 +164,7 @@ And so this one I call balance because feel like I struck the right balance in t
 
 Thank you, Deanne. Adrian, did you want to speak to your work?
 
-## Adrienne Wortzel [29:04](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1744s)
+## Adrianne Wortzel [29:04](https://www.youtube.com/watch?v=RFWaEX_2QPk&t=1744s)
 
 Yeah, thank you very much. I was just frozen like but anyway, that piece is part of a series called Companion, and these are the faces in the Rembrandt are actual robots that are manufactured in the world to be Companions to people. And they're all different ones, and I've done a lot of robotics for many, many years, and I use robots to kind of act as avatars for humans expressing feelings. So this series is about The robot's yearning to be included in great masterworks.
 

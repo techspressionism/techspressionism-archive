@@ -21,7 +21,7 @@ speakers:
   - name: Nina Sobell
     country: null
     start: 2901
-  - name: Adrienne Wortzel
+  - name: Adrianne Wortzel
     country: null
     start: 3759
 transcript_source: zoom-transcript
@@ -298,7 +298,7 @@ Thank you. Thank you.
 
 Thank you. All right. Next up we have Adrianne Wortzel.
 
-## Adrienne Wortzel [01:02:45](https://www.youtube.com/watch?v=o7pyuyo35iU&t=3765s)
+## Adrianne Wortzel [01:02:45](https://www.youtube.com/watch?v=o7pyuyo35iU&t=3765s)
 
 Hi,. Yeah. So thank you for this opportunity to talk about some work I did between 1969 and 1974 of which, unfortunately, I have very little documentation, because the idea of posterity had never entered my mind at that age so, but I was Solely an abstract painter. I was religious about being an abstract painter, probably because I was trained 1st at the Brooklyn Museum Art School with painters, Isaac Sawyer, Reuben Tam, and Tom Doyle, the sculptor, and then at Brooklyn College, which I fell into. My teachers were at Reinhart, Jim Ernst, Burgoyne, Diller, and Louise bourgeois.
 
@@ -318,7 +318,7 @@ Which was, let's see, I want to get to the right, Powerpoint. I have 2 of them. 
 
 No, you're not sharing your screen.
 
-## Adrienne Wortzel [01:08:06](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4086s)
+## Adrianne Wortzel [01:08:06](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4086s)
 
 Oh, sorry.
 
@@ -330,7 +330,7 @@ Okay, how about now? Yes.
 
 Yes.
 
-## Adrienne Wortzel [01:08:38](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4118s)
+## Adrianne Wortzel [01:08:38](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4118s)
 
 Okay, thank you. So, these were at Ok. Harris. And that's where I used to show these modules that this had has a wire extending from it, and it would just these simple motors that would move up and down, and so, very usually very subtly, not as drastic as this you would see these very, very stiff, rigid modules breathe. And for me this was like, you know, going from 2 to 3D. And then, having 3D activated mechanically, was for me like a religious experience. You know, it was like A growth both Blossoming and also cancerous. And also it was a metamorphosis. It was so out of extraordinary to me to experience that wait. Sorry didn't mean to do that. Yeah. So. This was a 1974 book on Kinetic Sculpture that contained images of several stage, you know, 3 stages of one particular piece, and this was Flatland, which I'm sure most of you are familiar with. It's the 1st edition which did not have Edward Abbott's name on it. It was done by a square, and I'm sure everybody knows it's a novella that made fun of Victorian mores by picturing a land of wait. I have a. Of two-dimensional figure people. The population consisted of two-dimensional figures. Men had many sides, and the more sides they had as polygons, the more powerful they were. Women were pictured as straight lines, so that if they turned towards you they were very dangerous. There's a high danger of impalement. And so they constructed their houses so that there wouldn't be any accidents when the woman turned and could hardly be seen how this segued into robotics. Well. I was always interested in avatars, and actually early on I did theatrical work in Moos, which were text-based worlds. They were object-oriented multi-user dungeons, and in them we all created worlds. It was just marvelous because it was all text-based, and so very easy to create worlds where you could do anything because it was text-based, and in that I did one in Finland. That was the story of the Kalavala, and everybody participates and comes in, and by the end it's pretty destroyed. But it was really interesting, because there were no boundaries. As to characters, nobody actually kept playing the characters they were assigned, and everybody went wild, and the story would multiply and change and have branches. So basically, I loved the idea of avatars. You could be anything or anyone you wanted. But I wanted to make the avatars real. So this is a, you know a concept where I'm making them real. But I'm also making them artificial because I'm making them robots.
 
@@ -348,7 +348,7 @@ Okay, I'm going to segue into another Powerpoint. But just tell me, when, how mu
 
 If you can wrap it up in the next minute or 2, that would be great.
 
-## Adrienne Wortzel [01:18:16](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4696s)
+## Adrianne Wortzel [01:18:16](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4696s)
 
 Okay. Just about.
 
@@ -364,7 +364,7 @@ I'll stop sharing, sharing.
 
 Thank you, Adrian, very much. Really, really fascinating work.
 
-## Adrienne Wortzel [01:21:17](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4877s)
+## Adrianne Wortzel [01:21:17](https://www.youtube.com/watch?v=o7pyuyo35iU&t=4877s)
 
 Here we go. Okay. I stopped.
 

@@ -686,7 +686,7 @@
   },
   {
     "pattern": "\\bAdrian[,.]?\\s+Wartzel\\b",
-    "replacement": "Adrienne Wortzel",
+    "replacement": "Adrianne Wortzel",
     "seen": 1
   },
   {
@@ -766,5 +766,10 @@
     "replacement": "cari ann",
     "seen": 30,
     "note": "cari ann shim sham, all lower case at her request (Colin 2026-12-17)"
+  },
+  {
+    "pattern": "\\bAdrienne[,.]?\\s+Wortzel\\b",
+    "replacement": "Adrianne Wortzel",
+    "seen": 1
   }
 ]

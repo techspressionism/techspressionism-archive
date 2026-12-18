@@ -2,7 +2,7 @@
  "_comment": "Archive artist-page locations. RULE (Colin 2026-12-10): the Artist Index is the authority in all cases. Format 'City, ST, USA' / 'City, PR, Canada' / 'City, Country'. Checked against live /artists/ 2026-12-10 (rows link to /archive/artist/<id>/). Applied by 06-build-site.py load_people().",
  "locations": {
   "adelfino-corino": "NYC, NY, USA",
-  "adrianne-wortzel": "Astoria, NY, USA",
+  "adrianne-wortzel": "Brooklyn, NY, USA",
   "alan-kinnard": "Columbus, OH, USA",
   "allen-hirsh": "Chevy Chase, MD, USA",
   "andrew-reach": "Cleveland, OH, USA",

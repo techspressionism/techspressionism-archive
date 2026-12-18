@@ -3482,7 +3482,7 @@ def build_person_page(p, variant=False):
     if mine and mine.get("bio"):      # the artist's own words (approved by the archive's editor), credited as such
         paras_m = "".join(f"<p>{e(t)}</p>" for t in mine["bio"].split("\n") if t.strip())
         parts.append(f'<section class="about-artist" data-pagefind-ignore><h2>About this artist</h2>{paras_m}'
-                     '<p class="note wiki-credit">Written by the artist.</p></section>')
+                     f'<p class="note wiki-credit">{e(mine.get("credit") or "Written by the artist.")}</p></section>')
     elif wiki and wiki.get("text"):      # "About this artist": Wikipedia's introduction, no links, credited with the retrieval date (Colin 2026-09-24)
         when = datetime.date.fromisoformat(wiki["retrieved"])
         paras_w = "".join(f"<p>{e(t)}</p>" for t in wiki["text"].split("\n\n") if t.strip())
