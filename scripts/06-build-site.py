@@ -2879,15 +2879,24 @@ async function enhanceCitations(root) {{
     if (gi < 0) {{ el.setAttribute("data-enhanced", "1"); c.busy = false; continue; }}   // no exact match: keep the paragraph-level result
     const speaker = data.p[pi][1];
     const same = (i) => list[i] && data.p[list[i][2]][1] === speaker;
-    const prior = same(gi - 1) ? list[gi - 1] : null;
-    const next = same(gi + 1) ? list[gi + 1] : null;
-    const lastIdx = next ? gi + 1 : gi;
-    const after = list[lastIdx + 1];
-    c.at = (prior || list[gi])[0];
-    c.to = after ? after[0] : list[lastIdx][0] + 8;
-    if (prior) c.anchor = data.p[prior[2]][0] || c.anchor;
+    // the full sentence with the match; a short one is joined to its neighbours in the same turn (next first, then the one
+    // before) until the quote has about 20 words (Colin 2026-12-18: every result a full sentence, never a fragment)
+    const words = (i) => list[i][1].split(/\s+/).filter(Boolean).length;
+    let lo = gi, hi = gi, n = words(gi);
+    while (n < 20) {{
+      if (same(hi + 1) && hi - gi < 2) {{ hi++; n += words(hi); }}
+      else if (same(lo - 1) && gi - lo < 2) {{ lo--; n += words(lo); }}
+      else break;
+    }}
+    const after = list[hi + 1];
+    c.at = list[lo][0];
+    c.to = after ? after[0] : list[hi][0] + 8;
+    if (lo < gi) c.anchor = data.p[list[lo][2]][0] || c.anchor;
     c.done = true;
-    const html = (prior ? markHits(prior[1], c.hits) + " " : "") + c.sentenceHtml + (next ? " " + markHits(next[1], c.hits) : "");
+    let html = "";
+    for (let i = lo; i < gi; i++) html += markHits(list[i][1], c.hits) + " ";
+    html += c.sentenceHtml;
+    for (let i = gi + 1; i <= hi; i++) html += " " + markHits(list[i][1], c.hits);
     el.parentElement.innerHTML = html + citationBlock(c);
     c.busy = false;
   }}
@@ -3304,11 +3313,18 @@ def load_people(corpus):
                 if p is None or person_key(who) in NO_ARTIST_PAGE:
                     continue
                 key = (ent.get("type", "salon"), ent["number"])
-                r = p["speaks"].setdefault(key, {"ent": ent, "turns": 0, "words": 0, "first": seg["start"], "first_text": seg["text"]})
+                r = p["speaks"].setdefault(key, {"ent": ent, "turns": 0, "words": 0, "first": seg["start"], "first_text": seg["text"], "quote_at": None, "quote_text": None, "longest": (0, None, None)})
                 r["turns"] += 1
-                r["words"] += len(seg["text"].split())
+                nw = len(seg["text"].split())
+                r["words"] += nw
                 if seg["start"] < r["first"]:
                     r["first"], r["first_text"] = seg["start"], seg["text"]
+                # the quote: their earliest turn that says something (12+ words), else their longest; a bare fragment such as
+                # "3 retrograde." or "Thank you." is never quoted (Colin 2026-12-18, Cristina Ballesteros, Salon 112)
+                if nw >= 12 and (r["quote_at"] is None or seg["start"] < r["quote_at"]):
+                    r["quote_at"], r["quote_text"] = seg["start"], seg["text"]
+                if nw > r["longest"][0]:
+                    r["longest"] = (nw, seg["start"], seg["text"])
     # where others name them
     names = {}
     for p in PEOPLE:
@@ -3325,6 +3341,10 @@ def load_people(corpus):
                 if not sp or is_not_speaker(sp):
                     continue
                 st = seg.get("sentence_times") or []
+                turn_spans, turn_at = [], {}      # every sentence of the whole turn, so a short one can take its neighbours from the next paragraph too
+                for k_, para_ in enumerate(seg["text"].split("\n\n")):
+                    for i_, sp_ in enumerate(split_sentences(para_)):
+                        turn_at[(k_, i_)] = len(turn_spans); turn_spans.append(sp_)
                 for k, para in enumerate(seg["text"].split("\n\n")):
                     if not rx.search(para):
                         continue
@@ -3337,7 +3357,7 @@ def load_people(corpus):
                                 continue
                             tm = (times[i] if times else (seg.get("para_starts") or [seg["start"]])[k] or seg["start"])
                             if not any(x[3] == tm and x[0] is ent for x in p["mentions"]):
-                                p["mentions"].append((ent, sp, txt, tm, spans, i))      # the paragraph's sentences + this one's index: short sentences get their neighbours on the artist page
+                                p["mentions"].append((ent, sp, txt, tm, turn_spans, turn_at.get((k, i), 0)))      # the paragraph's sentences + this one's index: short sentences get their neighbours on the artist page
     ARTIST_COUNT = sum(1 for p in PEOPLE if p["speaks"] or p["mentions"])
     for p in PEOPLE:
         p["heard"] = bool(p["speaks"] or p["mentions"])
@@ -3517,18 +3537,18 @@ def build_person_page(p, variant=False):
                      '<p class="note">From the exhibition pages on techspressionism.com. "Watch on YouTube" opens the exhibition reel at this artist\'s entry (a separate video from the archive recordings, so it opens on YouTube itself).</p>')
     if p["speaks"]:
         items = sorted(p["speaks"].values(), key=lambda r: (r["ent"].get("date_recorded") or "", r["ent"]["number"]), reverse=True)
-        def first_sentence(text, cap=260, min_len=80):
+        def first_sentence(text, cap=320, min_len=20):      # min_len in WORDS (Colin 2026-12-18: full sentences, about 20 words)
             # enough of the turn the WATCH button opens to give real context (Colin, 28 Sep 2026: a lone short
             # sentence like "Great." or "Thank you, Michael." reads as no quote at all) -- keep adding sentences
             # while the quote so far is under min_len, up to cap; a run-on with no punctuation is cut at a word boundary
-            para = re.sub(r"_([^_]+)_", r"\1", (text or "").split("\n\n")[0]).strip()
+            para = re.sub(r"_([^_]+)_", r"\1", " ".join((text or "").split("\n\n"))).strip()      # the whole turn, so a short first paragraph continues into the next
             spans = split_sentences(para)
             if not spans:
                 sent = para
             else:
                 sent = spans[0][2]
                 for _s0, _e0, more in spans[1:]:
-                    if len(sent) >= min_len:
+                    if len(sent.split()) >= min_len or len(sent) + len(more) > cap:
                         break
                     sent = sent + " " + more
             if len(sent) > cap:
@@ -3538,12 +3558,16 @@ def build_person_page(p, variant=False):
         def row(r):
             en = r["ent"]
             slug_ = f"{en.get('type', 'salon')}-{int(en['number']):03d}"
-            quote = first_sentence(r.get("first_text"))
+            q_text = r.get("quote_text") or r["longest"][2]
+            q_at = r.get("quote_at") if r.get("quote_text") else r["longest"][1]
+            quote = first_sentence(q_text)
+            if len(re.sub(r"[^A-Za-z]", "", quote or "")) < 25:      # still a fragment: no quote rather than a meaningless one
+                quote, q_at = "", r["first"]
             quote_html = f'<br>&ldquo;{e(quote)}&rdquo;' if quote else ""
             title = en.get("session_title") or ""
             return (f'<li class="rowitem"><div><a href="{slug_}.html"><strong>{e(label(en))}</strong></a> &middot; {e(fmt_date(en.get("date_recorded")))}'
                     f'<br><span class="sub">{e(title)}{" &middot; " if title else ""}spoke {r["turns"]} time{"s" if r["turns"] != 1 else ""}</span>{quote_html}</div>'
-                    f'{archive_moment_pill(en, r["first"])}</li>')
+                    f'{archive_moment_pill(en, q_at)}</li>')      # WATCH opens the turn that is quoted
         first, rest = items[:3], items[3:]
         more = f'<details><summary>Show {len(rest)} more recordings</summary><ul>{"".join(row(r) for r in rest)}</ul></details>' if rest else ""
         parts.append(f'<h2 id="recordings">Speaking in the archive</h2><ul>{"".join(row(r) for r in first)}</ul>{more}'
@@ -3551,7 +3575,7 @@ def build_person_page(p, variant=False):
     if p["mentions"]:
         ms = sorted(p["mentions"], key=lambda m: (m[0].get("date_recorded") or "", m[3]), reverse=True)
         name_rx = re.compile("|".join(re.escape(n) for n in sorted([p["name"]] + p.get("aliases", []), key=len, reverse=True)), re.I)
-        def snippet(txt, spans, k, min_len=80, cap=420, runon=600, span=250):
+        def snippet(txt, spans, k, min_len=20, cap=420, runon=600, span=250):      # min_len in WORDS (Colin 2026-12-18)
             # the full sentence that names them, never a fixed-length window (Colin 2026-12-14, after Roz Dimon found the short
             # mentions hard to follow: "it should be the full sentence containing the search term"). A sentence that is still
             # very short or broken ("Roz Dimon, she actually came up with.") takes a neighbouring sentence, whole, until it
@@ -3561,14 +3585,15 @@ def build_person_page(p, variant=False):
             if spans and k is not None and k < len(spans):
                 lo = hi = k
                 def size(l, h): return sum(len(spans[j][2]) + 1 for j in range(l, h + 1))
+                def nwords(l, h): return sum(len(spans[j][2].split()) for j in range(l, h + 1))
                 trails = spans[k][2].rstrip("\"'\u201d\u2019)]").endswith(("\u2026", "..."))
-                while size(lo, hi) < min_len:
+                while nwords(lo, hi) < min_len:
                     nxt = hi + 1 < len(spans) and size(lo, hi + 1) <= cap
                     prv = lo > 0 and size(lo - 1, hi) <= cap
-                    if prv and not (trails and nxt):
-                        lo -= 1
-                    elif nxt:
+                    if nxt:      # the next sentence first, then the one before (Colin 2026-12-18)
                         hi += 1
+                    elif prv:
+                        lo -= 1
                     else:
                         break
                 txt = " ".join(spans[j][2] for j in range(lo, hi + 1))
