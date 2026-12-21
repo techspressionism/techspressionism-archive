@@ -112,8 +112,15 @@ def video_graph(*, base, brand, org_name, org_url, page_url, name, description, 
     return {"@context": "https://schema.org", "@graph": graph}
 
 
-def person_graph(*, base, brand, org_name, org_url, page_url, name, description, aliases, same_as, appearances, trail):
+def person_graph(*, base, brand, org_name, org_url, page_url, name, description, aliases, same_as, appearances, trail,
+                 job_title="", location="", page_name=""):
     person = {"@type": "Person", "@id": page_url + "#person", "name": name, "url": page_url}
+    if job_title:
+        person["jobTitle"] = job_title
+    if description:
+        person["description"] = description
+    if location:
+        person["homeLocation"] = {"@type": "Place", "name": location}
     if aliases:
         person["alternateName"] = aliases
     if same_as:
@@ -121,7 +128,7 @@ def person_graph(*, base, brand, org_name, org_url, page_url, name, description,
     if appearances:
         person["subjectOf"] = [{"@type": "VideoObject", "name": n, "url": u} for n, u in appearances]
     graph = site_nodes(base, brand, org_name, org_url) + [
-        {"@type": "ProfilePage", "@id": page_url + "#webpage", "url": page_url, "name": name, "description": description,
+        {"@type": "ProfilePage", "@id": page_url + "#webpage", "url": page_url, "name": page_name or name, "description": description,
          "inLanguage": "en", "isPartOf": {"@id": base + "#website"}, "breadcrumb": {"@id": page_url + "#breadcrumb"},
          "mainEntity": {"@id": page_url + "#person"}},
         breadcrumb(page_url, trail), person]

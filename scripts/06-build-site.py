@@ -4617,36 +4617,83 @@ def seo_for_entry(entry):
                 og_type="video.other", jsonld=ld, meta=meta, alternates=alt, video_embed=f"https://www.youtube.com/embed/{entry['video_id']}")
 
 
+PERSON_ROLES_FILE = ROOT / "data" / "person-roles.json"
+_PERSON_ROLES = None
+
+
+def person_role(p):
+    """'Artist' for everyone with an artist page unless data/person-roles.json says otherwise ("" = no role shown)."""
+    global _PERSON_ROLES
+    if _PERSON_ROLES is None:
+        _PERSON_ROLES = json.loads(PERSON_ROLES_FILE.read_text()).get("roles", {}) if PERSON_ROLES_FILE.exists() else {}
+    return _PERSON_ROLES.get(p["id"], "Artist")
+
+
+def person_role_sentence(name, role, location):
+    """'Lee Day is an artist based in Bearsville, NY, USA.' -- the opening of an artist page's meta description."""
+    plural = role.endswith("s") and not role.endswith("ss")
+    noun = role[0].lower() + role[1:]       # "Art historian" -> "art historian"; the name keeps its own styling (cari ann shim sham)
+    if plural:
+        lead = f"{name} are {noun}"
+    else:
+        lead = f"{name} is {'an' if noun[:1] in 'aeiou' else 'a'} {noun}"
+    return f"{lead} based in {location}." if location else f"{lead}."
+
+
 def seo_for_person(p):
     page = canonical_url(f"artist-{p['id']}.html")
     n_rec, n_men = len(p["speaks"]), len(p["mentions"])
-    bits = []
-    if n_rec:
-        bits.append(f"speaks in {n_rec} recording{'s' if n_rec != 1 else ''}")
-    if n_men:
-        bits.append(f"is named in {n_men} passage{'s' if n_men != 1 else ''}")
-    if p["exhibitions"]:
-        bits.append(f"appears in {len(p['exhibitions'])} exhibition{'s' if len(p['exhibitions']) != 1 else ''} on techspressionism.com")
-    lead = p["name"] + (f" ({p['location']})" if p.get("location") else "")
-    desc = _ensure_brand_mention(lib_seo.clip_text(
-        f"{lead} {' and '.join(bits) if bits else 'appears in the Techspressionism Video Archive'}. "
-        "Timestamped transcript passages with links to the video, and links to their website and social pages."),
-        "In the Techspressionism Video Archive,")
+    role = person_role(p)
+    name = seo_display_name(p["name"])      # the name people search ("DJ Spooky aka Paul D. Miller"); the visible H1 is unchanged
+    if role:
+        # Colin 2026-12-21: "Name, Artist" in the title and an "is an artist based in ..." description, so a search for
+        # "Lee Day artist" finds the page as well as "Lee Day". Counts follow while there is room (about 158 characters).
+        plural = role.endswith("s") and not role.endswith("ss")
+        bits = []
+        if n_rec:
+            bits.append(f"{'Speak' if plural else 'Speaks'} in {n_rec} recording{'s' if n_rec != 1 else ''}")
+        if n_men:
+            bits.append(f"{'are' if plural else 'is'} named in {n_men} passage{'s' if n_men != 1 else ''}" if bits
+                        else f"Named in {n_men} passage{'s' if n_men != 1 else ''}")
+        counts = " and ".join(bits)
+        lead = person_role_sentence(name, role, p.get("location"))
+        options = ([f"{lead} {counts} in the Techspressionism Video Archive, with timestamped quotes and links.",
+                    f"{lead} {counts} in the Techspressionism Video Archive."] if counts else []) + \
+                  [f"{lead} Talks, quotes and links in the Techspressionism Video Archive.",
+                   f"{lead} In the Techspressionism Video Archive."]
+        desc = next((o for o in options if len(o) <= 158), lib_seo.clip_text(options[-1]))
+        title_name = f"{name}, {role}"
+    else:
+        bits = []
+        if n_rec:
+            bits.append(f"speaks in {n_rec} recording{'s' if n_rec != 1 else ''}")
+        if n_men:
+            bits.append(f"is named in {n_men} passage{'s' if n_men != 1 else ''}")
+        if p["exhibitions"]:
+            bits.append(f"appears in {len(p['exhibitions'])} exhibition{'s' if len(p['exhibitions']) != 1 else ''} on techspressionism.com")
+        lead = name + (f" ({p['location']})" if p.get("location") else "")
+        desc = _ensure_brand_mention(lib_seo.clip_text(
+            f"{lead} {' and '.join(bits) if bits else 'appears in the Techspressionism Video Archive'}. "
+            "Timestamped transcript passages with links to the video, and links to their website and social pages."),
+            "In the Techspressionism Video Archive,")
+        title_name = name
     same_as = [u for k in ("website", "instagram", "wikipedia", "twitter", "nft") for u in p["links"].get(k, [])]
     ld = None
     if page:
         base_home = canonical_url("")
         apps = [(entry_heading(r["ent"]), canonical_url(f"{slug(r['ent'])}.html")) for r in
                 sorted(p["speaks"].values(), key=lambda r: r["ent"].get("date_recorded") or "", reverse=True)[:10]]
+        # jobTitle only for one person (a duo or pair is not one Person with a job title)
+        job = role if role and not (role.endswith("s") and not role.endswith("ss")) and "duo" not in role.lower() else ""
         ld = lib_seo.person_graph(base=base_home, brand=BRAND, org_name=ORG_NAME, org_url=ORG_URL, page_url=page, name=p["name"], description=desc,
                                   aliases=p.get("aliases") or [], same_as=same_as, appearances=apps,
-                                  trail=[(BRAND, base_home), ("Artists", canonical_url("artists.html")), (p["name"], page)])
-    iv = p["interviews"][-1] if p.get("interviews") else None      # their interview's picture, else the site's default share image
+                                  trail=[(BRAND, base_home), ("Artists", canonical_url("artists.html")), (p["name"], page)],
+                                  job_title=job, location=p.get("location") or "", page_name=title_name)
     if not page:
         image, size = "", ("1280", "720")
     else:
         image, size = default_share_image()
-    return dict(title=f"{p['name']} · {TITLE_BRAND}", social_title=f"{p['name']} · {BRAND}", description=desc,
+    return dict(title=f"{title_name} · {TITLE_BRAND}", social_title=f"{title_name} · {BRAND}", description=desc,
                 url=page, image=image, image_size=size, image_alt=f"{p['name']}: {BRAND}", og_type="profile", jsonld=ld, meta=[], alternates=[], video_embed="")
 
 

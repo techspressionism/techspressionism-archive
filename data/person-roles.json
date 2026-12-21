@@ -1,0 +1,28 @@
+{
+  "_comment": "Role shown in an archive artist page's <title>, meta description, share tags and Person JSON-LD jobTitle (Colin 2026-12-21: titles read 'Name, Artist' so searches for 'Name artist' find the page). Every person with a page is 'Artist' unless listed here. A different role replaces it; \"\" means no role at all (people not in the Artist Index whose work could not be confirmed: add 'Artist' here, or delete the line, once confirmed). The visible H1 always stays the plain name.",
+  "roles": {
+    "christiane-paul": "Curator",
+    "helen-a-harrison": "Art historian",
+    "catherine-mason": "Art historian",
+    "tom-dunn": "",
+    "lovid": "Artist duo",
+    "max-dali-kamilla-kulova": "Artist duo",
+    "renata-janiszewska-and-karen-lafleur": "Artists",
+    "andy-l": "",
+    "bob-prata": "",
+    "chanhee-choi": "",
+    "david-godefroy": "",
+    "ellis-eclipse": "",
+    "gavin-farrell": "",
+    "j-eric-cook": "",
+    "jennifer-hrabota-lesser": "",
+    "kristen-doner": "",
+    "larry-akers": "",
+    "lineadeluz": "",
+    "mark-strodl": "",
+    "matt-semke": "",
+    "molly-caldwell": "",
+    "paul-kroner": "",
+    "tam-benjamin": ""
+  }
+}
