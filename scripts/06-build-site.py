@@ -3203,7 +3203,8 @@ def person_key(name):
 
 
 NO_ARTIST_PAGE = {"chatgpt",       # a voice heard in a recording that is not a person with an artist page
-                  "james dawson"}  # asked not to be listed (Colin 2026-12-14): transcripts keep his words, no artist page or links
+                  "james dawson",  # asked not to be listed (Colin 2026-12-14): transcripts keep his words, no artist page or links
+                  "sue beyer"}     # asked to be removed (Colin 2026-12-24): no artist page or links; never re-add
 
 
 def clean_credits(credits):
