@@ -3231,6 +3231,9 @@ def clean_credits(credits):
     return out
 
 
+PARIS_PAGES = {}     # archive artist id -> their page on techspressionism.com/paris/ (data/paris-show.json "artist_pages")
+
+
 def add_paris_show(exhibitions):
     """The Paris show (data/paris-show.json, Colin 2026-12-17): it has no WordPress artist list that build-people.py reads,
     so it is merged here. Gallery artists get their group and dates, reel artists a line saying their work is in the
@@ -3241,6 +3244,8 @@ def add_paris_show(exhibitions):
     show = json.loads(path.read_text())
     slug_ = show["slug"]
     exhibitions[slug_] = {"label": show["label"], "url": show["url"], "reel_video": "", "n_artists": 0}
+    for pid, page in show.get("artist_pages", {}).items():     # featured artists' own Paris pages (Colin 2026-12-28)
+        PARIS_PAGES[pid] = show["url"].rstrip("/") + f"/{page}/"
     credits = {}
     for group, g in show["groups"].items():
         for n in g["artists"]:
@@ -3462,6 +3467,8 @@ def build_person_page(p, variant=False):
         links.append(f'<a href="{en.get("type", "interview")}-{int(en["number"]):03d}.html">Artist Interview{many} &#8599;</a>')   # the interview's page in this archive
     if p["id"] in PIONEERS.get("ids", []):     # two-way link with the Pioneers page (Colin 2026-12-13)
         links.append(f'<a href="{e(PIONEERS["page"])}#{e(p["id"])}">Pioneers &#8599;</a>')
+    if PARIS_PAGES.get(p["id"]):               # their featured-artist page for the Paris show (Colin 2026-12-28)
+        links.append(f'<a href="{e(PARIS_PAGES[p["id"]])}" target="_blank" rel="noopener">Paris 2027 &#8599;</a>')
     for kind, text in (("website", "Website"), ("instagram", "Instagram"), ("wikipedia", "Wikipedia"), ("nft", "NFT"), ("twitter", "Twitter")):
         for u in p["links"].get(kind, [])[:2]:
             links.append(f'<a href="{e(u)}" target="_blank" rel="noopener">{text} &#8599;</a>')
@@ -3529,6 +3536,8 @@ def build_person_page(p, variant=False):
             link = (f'<a href="{e(info.get("url", "#"))}" target="_blank" rel="noopener">{title}</a>'
                     if link_ok(info.get("url", "")) else title)
             sub = "".join(f'<span class="sub">{e(c)}</span><br>' for c in clean_credits(credits)[:3])
+            if slug == "paris" and PARIS_PAGES.get(p["id"]):
+                sub += f'<span class="sub"><a href="{e(PARIS_PAGES[p["id"]])}" target="_blank" rel="noopener">Exhibition artist page &#8599;</a></span><br>'
             if slug == "southampton" and profile:
                 sub += f'<span class="sub"><a href="{e(profile)}" target="_blank" rel="noopener">Exhibition artist profile &#8599;</a></span><br>'
             reel = [r for r in p["reels"] if r["exhibition"] == slug]

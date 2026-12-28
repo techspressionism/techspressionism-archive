@@ -125,5 +125,22 @@
  },
  "credit_as": {
   "Nina Kuo": "KuoRoser Studio"
+ },
+ "artist_pages_note": "Archive artist id -> featured-artist page at techspressionism.com/paris/<slug>/ (Colin 2026-12-28: link each featured artist's archive page to their Paris page). Every page was checked to load before it was added.",
+ "artist_pages": {
+  "moritz-albrecht": "moritz-albrecht",
+  "colin-goldberg": "colin-goldberg",
+  "renata-janiszewska": "renata-janiszewska",
+  "tikoi-kuitenbrouwer": "tikoi-kuitenbrouwer",
+  "tommy-mintz": "tommy-mintz",
+  "philippe-ormieres": "philippe-ormieres",
+  "lee-day": "lee-day",
+  "roz-dimon": "roz-dimon",
+  "greg-garvey": "gregory-patrick-garvey",
+  "gregory-little": "gregory-little",
+  "stephen-pare": "stephen-pare",
+  "cynthia-beth-rubin": "cynthia-beth-rubin",
+  "annette-weintraub": "annette-weintraub",
+  "michael-woodruff": "michael-woodruff"
  }
 }
